@@ -1,0 +1,126 @@
+<title>Hausverwaltungswebsite Aufbau und Umfang</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
+<style>
+/* Layout: one short reading column; sections separated by hairlines, directions as a 2x2 grid, link to the full report at the end. */
+:root {
+  --bg: #f4f6f5; --surface: #ffffff; --fg: #17201e; --muted: #59645f; --line: #d8dfdb;
+  --accent: #1d6a60; --accent-soft: #e0eeea; --on-accent: #ffffff;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121816; --surface: #1a2220; --fg: #e4ebe8; --muted: #9aa8a2; --line: #2e3a37;
+    --accent: #6cc2b4; --accent-soft: #1d3531; --on-accent: #0f1715; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121816; --surface: #1a2220; --fg: #e4ebe8; --muted: #9aa8a2; --line: #2e3a37;
+  --accent: #6cc2b4; --accent-soft: #1d3531; --on-accent: #0f1715; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.page {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 3.5rem;
+}
+.eyebrow { margin: 0 0 .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.12; text-wrap: balance; }
+.meta { margin: .6rem 0 0; color: var(--muted); font-size: .92rem; }
+h2 { margin: 2.4rem 0 .7rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25; text-wrap: balance; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.3rem; display: grid; gap: .35rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.lead { background: var(--accent-soft); border-radius: 8px; padding: .9rem 1.1rem; }
+.directions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+@media (min-width: 600px) { .directions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.direction { display: flex; gap: .75rem; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .75rem .9rem; }
+.direction b { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent); line-height: 1; }
+dl { margin: 0; display: grid; gap: .6rem; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+.more { display: grid; gap: .8rem; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem; }
+.more a.button { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; padding: .6rem 1rem; border-radius: 6px; }
+</style>
+
+<div class="page">
+<header>
+  <p class="eyebrow">Hausverwaltungswebsite · Kurzfassung</p>
+  <h1>Ideen für eine Hausverwaltungswebsite</h1>
+  <p class="meta">Stand 01.12.2026, Deutschland. Vorschläge auf Basis einer Recherche, keine Rechtsberatung. Nachgeprüft am 01.12.2026.</p>
+</header>
+
+<h2>Kernidee</h2>
+<p class="lead">Es gibt zu wenige Verwalter: Laut VDIV-Branchenbarometer 2026 lehnen 45,9 % der Verwaltungen mehr als die Hälfte der Anfragen von Eigentümergemeinschaften (WEG) ab oder machen ein Gegenangebot. Eigentümer suchen also aktiv. Die Website muss vor allem klar sagen, welche Objekte in welcher Region übernommen werden und welche nicht, und Vertrauen mit prüfbaren Nachweisen belegen. Reichweite ist zweitrangig.</p>
+
+<h2>Mögliche Richtungen</h2>
+<div class="directions">
+  <div class="direction"><b>A</b><span>Kleine WEGs in der Region, die große Verwalter abgeben (jede fünfte Verwaltung nimmt nur noch Objekte ab ca. 16 Einheiten an)</span></div>
+  <div class="direction"><b>B</b><span>Kapitalanleger (Vermietung einzelner Eigentumswohnungen) und kleine Mietshäuser</span></div>
+  <div class="direction"><b>C</b><span>Kombination aus A und B, als Start naheliegend. Kleine WEGs zahlen pro Einheit mehr, bringen pro Objekt aber wenig (Rechenbeispiel: 6 Einheiten × 40 € ≈ 2.900 € im Jahr). Deshalb eine Mindestvergütung je WEG festlegen</span></div>
+  <div class="direction"><b>D</b><span>Neubau-WEGs über Bauträger, die einen ersten Verwalter brauchen (Bestellung höchstens 3 Jahre)</span></div>
+</div>
+
+<h2>Umfang zum Start</h2>
+<ul>
+  <li>Lange Startseite plus Unterseiten: WEG-Verwaltung, Miet- und Sondereigentumsverwaltung, Verwalterwechsel, Über mich, FAQ, Kontakt, Impressum, Datenschutz</li>
+  <li>Anfrageformular in 3 Schritten: Anliegen, Objekt (Einheiten, PLZ, Termin der nächsten Eigentümerversammlung), Kontakt. Der Termin zählt, weil das Angebot mit der Einladung bei den Eigentümern sein soll und die Einladung mindestens 3 Wochen Vorlauf braucht</li>
+  <li>Google-Unternehmensprofil: mit Büroadresse; ohne Kundenempfang (Homeoffice) als Einzugsgebiet mit ausgeblendeter Adresse, kein virtuelles Büro</li>
+  <li>Später: ab dem ersten Mandat Seite „Schaden melden“ mit Notfallnummern und Link zum Kundenportal; mit Vertrieblern Teamseite und Partnerseite für Makler und Bauträger</li>
+</ul>
+
+<h2>Womit man sich abhebt</h2>
+<ul>
+  <li>Preise offen zeigen (gegenüber Verbrauchern als Bruttopreis); klassische Großverwalter tun das nicht</li>
+  <li>Verwalterwechsel erklären: Abberufung jederzeit möglich, der alte Vertrag endet spätestens 6 Monate danach; Ablauf in 4 Schritten mit Dauer</li>
+  <li>Feste Antwortzusage, z. B. innerhalb von 24 Stunden, aber nur, wenn sie allein haltbar ist</li>
+  <li>Nachweise statt Floskeln: Erlaubnis nach § 34c GewO, zertifizierter Verwalter, Haftpflicht mit Deckungssumme, getrennte Konten, echtes Foto des Inhabers</li>
+</ul>
+
+<h2>Begriffe, die man kennen muss</h2>
+<dl>
+  <dt>Erlaubnis nach § 34c GewO</dt><dd>Pflicht für gewerbliche WEG- und Mietverwaltung von Wohnraum. Setzt u. a. eine Berufshaftpflicht mit mindestens 500.000 € je Fall und 1 Mio. € pro Jahr voraus; danach 20 Stunden Weiterbildung in 3 Kalenderjahren.</dd>
+  <dt>Zertifizierter Verwalter (§ 26a WEG)</dt><dd>Eigentümer können ihn verlangen; stärkstes Argument, gilt aber nur für die WEG-Verwaltung.</dd>
+  <dt>Sondereigentumsverwaltung (SEV)</dt><dd>Mietverwaltung einer einzelnen Eigentumswohnung für deren Eigentümer, keine eigene dritte Sparte.</dd>
+  <dt>„Vertrieb“ = Mandatsakquise</dt><dd>Kontakte zu Maklern, Bauträgern und Beiräten pflegen und Anfragen prüfen.</dd>
+</dl>
+
+<h2>Vor dem Livegang</h2>
+<ul>
+  <li>Impressum mit Erlaubnis nach § 34c GewO, Aufsichtsbehörde, Telefonnummer und Berufshaftpflicht-Versicherer</li>
+  <li>Datenschutzerklärung, Auftragsverarbeitungsvertrag mit dem Hoster, Tracking und Drittdienste nur mit Einwilligung, Schriften lokal einbinden</li>
+  <li>Kein Link auf die EU-Streitschlichtungsplattform (seit 20.07.2025 abgeschaltet)</li>
+  <li>Zum Start nicht nötig: Datenschutzbeauftragter (in der Regel erst ab 20 Personen), Barrierefreiheit nach BFSG und Schlichtungshinweis (bei unter 10 Beschäftigten). Kein Chatbot; falls doch, muss er als KI gekennzeichnet sein</li>
+</ul>
+
+<h2>Kosten</h2>
+<p>Baukasten ca. 10–35 € pro Monat; Freelancer ca. 1.000–5.000 € einmalig; spezialisierte Agenturen ab ca. 1.950 €, Einstiegspaket mit Betreuung z. B. 3.490 € plus 79 € pro Monat (Anbieterangaben).</p>
+
+<h2>Noch offen</h2>
+<ul>
+  <li>Eigene Kalkulation: Lohnen sich kleine WEGs, und welche Mindestvergütung je WEG?</li>
+  <li>Bei der IHK klären: Versicherer im Impressum; Weiterbildungspflicht für Akquise-Mitarbeiter</li>
+  <li>Vor Google-Werbung das Suchvolumen im Google Keyword-Planer prüfen</li>
+</ul>
+
+<h2>Offene Fragen an den Gründer</h2>
+<ol>
+  <li>Welche Objekte (WEGs, Mietshäuser, einzelne Wohnungen), welche Größe, und wie viele Einheiten im ersten Jahr?</li>
+  <li>Welche Region bzw. welcher Umkreis? Gibt es ein Büro mit Kundenempfang oder nur Homeoffice?</li>
+  <li>Wie ist der Stand bei § 34c-Erlaubnis, Berufshaftpflicht und Zertifizierung nach § 26a WEG?</li>
+  <li>Sollen Preise auf die Website?</li>
+  <li>Woher sollen die ersten Mandate kommen, und was genau sollen die Vertriebler tun?</li>
+  <li>Budget, Zeitplan, und wer pflegt die Seite? Gibt es schon Name, Logo, Domain und Fotos?</li>
+</ol>
+
+<h2>Ausführlicher Bericht</h2>
+<div class="more">
+  <p>Mit allen Quellen, dem Vergleich großer und kleiner Verwaltungen, Seitenaufbau, Phasenplan, Rechtscheckliste und der Nachprüfung vom 01.12.2026.</p>
+  <a class="button" href="bericht.html">Ausführlichen Bericht öffnen →</a>
+</div>
+</div>

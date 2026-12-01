@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hausverwaltungswebsite Bericht</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Layout: research document. Full-width hero, then sticky contents sidebar + reading column; tables scroll inside their own frame. */
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.back { margin: 0 0 1.5rem; font-size: .95rem; font-weight: 600; }
+:root {
+  --bg: #f4f6f5; --surface: #ffffff; --fg: #17201e; --muted: #59645f; --line: #d8dfdb;
+  --accent: #1d6a60; --accent-soft: #e0eeea; --on-accent: #ffffff; --code-bg: #eef2f0;
+  --amber-bg: #fbeed3; --amber-fg: #744800; --violet-bg: #ebe5f5; --violet-fg: #4d3878;
+  --grey-bg: #e8ebea; --grey-fg: #45504c; --red-bg: #f9e1de; --red-fg: #8b2b20;
+  --blue-bg: #e0eaf6; --blue-fg: #1e4c7c;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121816; --surface: #1a2220; --fg: #e4ebe8; --muted: #9aa8a2; --line: #2e3a37;
+    --accent: #6cc2b4; --accent-soft: #1d3531; --on-accent: #0f1715; --code-bg: #18201e;
+    --amber-bg: #3a2d12; --amber-fg: #f2c977; --violet-bg: #2d2540; --violet-fg: #c9b6f0;
+    --grey-bg: #262e2c; --grey-fg: #c2ccc8; --red-bg: #3d1f1b; --red-fg: #f0a59a;
+    --blue-bg: #1b2d42; --blue-fg: #a6c8ef;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121816; --surface: #1a2220; --fg: #e4ebe8; --muted: #9aa8a2; --line: #2e3a37;
+  --accent: #6cc2b4; --accent-soft: #1d3531; --on-accent: #0f1715; --code-bg: #18201e;
+  --amber-bg: #3a2d12; --amber-fg: #f2c977; --violet-bg: #2d2540; --violet-fg: #c9b6f0;
+  --grey-bg: #262e2c; --grey-fg: #c2ccc8; --red-bg: #3d1f1b; --red-fg: #f0a59a;
+  --blue-bg: #1b2d42; --blue-fg: #a6c8ef;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.page {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+.hero { display: grid; gap: .9rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; max-width: 22ch; }
+.lede { margin: 0; font-size: 1.15rem; max-width: 62ch; }
+.meta { margin: 0; color: var(--muted); font-size: .92rem; }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1rem; }
+@media (min-width: 640px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fact { border-top: 3px solid var(--accent); padding-top: .7rem; font-size: .92rem; color: var(--muted); }
+.fact b { display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1.15; color: var(--fg); font-variant-numeric: tabular-nums; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; margin-top: 2rem; }
+@media (min-width: 1080px) { .layout { grid-template-columns: 240px minmax(0, 1fr); } }
+.toc-side { display: none; }
+@media (min-width: 1080px) { .toc-side { display: block; } .toc-mobile { display: none; } }
+.toc-side nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); max-height: calc(100vh - 3rem); overflow: auto; }
+.toc-title { margin: 0 0 .6rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; font-size: .9rem; line-height: 1.35; }
+.toc-list a { display: block; padding: .35rem .6rem; border-radius: 6px; color: var(--fg); text-decoration: none; border-left: 2px solid transparent; }
+.toc-list a:hover { background: var(--accent-soft); }
+.toc-list a.own { color: var(--accent); font-weight: 600; }
+.toc-mobile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; }
+.toc-mobile summary { cursor: pointer; font-weight: 700; }
+.toc-mobile .toc-list { margin-top: .6rem; }
+main { min-width: 0; }
+main > p, main li, .prose p { max-width: 72ch; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1.2; text-wrap: balance; margin: 3.5rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+main > h2:first-child, main > section:first-child > h2 { margin-top: 0; border-top: 0; padding-top: 0; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2.2rem 0 .7rem; text-wrap: balance; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+strong { font-weight: 700; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: .05em .3em; border-radius: 4px; }
+pre { margin: 1.25rem 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; overflow-x: auto; font-family: var(--font-mono); font-size: .8rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .92rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+th { background: var(--accent-soft); font-size: .8rem; font-weight: 700; letter-spacing: .02em; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; padding: .02rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; vertical-align: .1em; }
+.tag-ableitung { background: var(--amber-bg); color: var(--amber-fg); }
+.tag-anbieter { background: var(--violet-bg); color: var(--violet-fg); }
+.tag-snippet { background: var(--grey-bg); color: var(--grey-fg); }
+.tag-widerspruch { background: var(--red-bg); color: var(--red-fg); }
+.tag-berater { background: var(--blue-bg); color: var(--blue-fg); }
+.status { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.7rem; padding: 0 .35rem; border-radius: 5px; font-weight: 700; font-size: .8rem; }
+.status-p { background: var(--accent); color: var(--on-accent); }
+.status-b { background: var(--amber-bg); color: var(--amber-fg); }
+.status-e { background: var(--grey-bg); color: var(--grey-fg); }
+.status-note { display: block; margin-top: .2rem; font-size: .8rem; color: var(--muted); }
+.note { background: var(--accent-soft); border-radius: 8px; padding: .8rem 1rem; max-width: 72ch; }
+.directions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
+@media (min-width: 680px) { .directions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.direction { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem; display: grid; gap: .6rem; align-content: start; }
+.direction-head { display: flex; gap: .7rem; align-items: baseline; }
+.direction-head span { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.direction-head h4 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.direction dl { margin: 0; display: grid; gap: .45rem; font-size: .93rem; }
+.direction dt { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.direction dd { margin: 0; }
+footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+</style>
+</head>
+<body>
+<div class="page">
+<p class="back"><a href="index.html">← Zur Kurzfassung</a></p>
+<header class="hero">
+  <p class="eyebrow">Hausverwaltungswebsite · Recherchebericht</p>
+  <h1>Eine schlanke Website filtert die passenden Mandate</h1>
+  <p class="lede">Wie eine neu gegründete Hausverwaltung ihre Website aufbauen kann: vom Solo-Start bis zum Team mit 2–4 Akquise-Mitarbeitern, im Vergleich mit großen Verwaltungen, mit Rechtscheckliste und Technikkosten.</p>
+  <p class="meta">Stand 01.12.2026 · Deutschland · WEG-, Miet- und Sondereigentumsverwaltung · keine Rechtsberatung</p>
+  <div class="facts">
+    <div class="fact"><b>45,9 %</b>der Verwaltungen lehnen mehr als die Hälfte der WEG-Anfragen ab (VDIV-Branchenbarometer 2026)</div>
+    <div class="fact"><b>9 Seiten</b>reichen zum Start: lange Startseite plus acht Unterseiten</div>
+    <div class="fact"><b>31,77 €</b>geplante WEG-Vergütung 2026, netto pro Einheit und Monat (VDIV)</div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc-side"><nav aria-label="Inhalt"><p class="toc-title">Inhalt</p><ol class="toc-list"><li><a href="#zusammenfassung">Zusammenfassung</a></li><li><a href="#nachprufung-vom-01122026">Nachprüfung vom 01.12.2026</a></li><li><a href="#begriffe-und-abgrenzungen-die-der-grunder-zuerst-kennen-muss">Begriffe und Abgrenzungen, die der Gründer zuerst kennen muss</a></li><li><a href="#der-engpass-liegt-beim-verwalter-nicht-beim-eigentumer">Der Engpass liegt beim Verwalter, nicht beim Eigentümer</a></li><li><a href="#was-machen-die-groen-was-davon-lohnt-sich-klein">Was machen die Großen – was davon lohnt sich klein?</a></li><li><a href="#gute-kleine-verwaltungen-uberzeugen-mit-prufbaren-angaben-statt-mit-design">Gute kleine Verwaltungen überzeugen mit prüfbaren Angaben statt mit Design</a></li><li><a href="#phase-1-startet-mit-neun-fertigen-seiten-und-einem-filter">Phase 1 startet mit neun fertigen Seiten und einem Filter</a></li><li><a href="#die-website-wachst-in-drei-phasen-mit-dem-bestand">Die Website wächst in drei Phasen mit dem Bestand</a></li><li><a href="#fur-den-start-reichen-150-bis-5000-euro-technik">Für den Start reichen 150 bis 5.000 Euro Technik</a></li><li><a href="#rechtliche-checkliste-pflicht-pflicht-unter-bedingung-empfehlung">Rechtliche Checkliste: Pflicht, Pflicht unter Bedingung, Empfehlung</a></li><li><a href="#widerspruche-werbeaussagen-und-lucken-in-den-notizen">Widersprüche, Werbeaussagen und Lücken in den Notizen</a></li><li><a href="#fazit">Fazit</a></li></ol></nav></aside>
+<main>
+<details class="toc-mobile"><summary>Inhalt</summary><ol class="toc-list"><li><a href="#zusammenfassung">Zusammenfassung</a></li><li><a href="#nachprufung-vom-01122026">Nachprüfung vom 01.12.2026</a></li><li><a href="#begriffe-und-abgrenzungen-die-der-grunder-zuerst-kennen-muss">Begriffe und Abgrenzungen, die der Gründer zuerst kennen muss</a></li><li><a href="#der-engpass-liegt-beim-verwalter-nicht-beim-eigentumer">Der Engpass liegt beim Verwalter, nicht beim Eigentümer</a></li><li><a href="#was-machen-die-groen-was-davon-lohnt-sich-klein">Was machen die Großen – was davon lohnt sich klein?</a></li><li><a href="#gute-kleine-verwaltungen-uberzeugen-mit-prufbaren-angaben-statt-mit-design">Gute kleine Verwaltungen überzeugen mit prüfbaren Angaben statt mit Design</a></li><li><a href="#phase-1-startet-mit-neun-fertigen-seiten-und-einem-filter">Phase 1 startet mit neun fertigen Seiten und einem Filter</a></li><li><a href="#die-website-wachst-in-drei-phasen-mit-dem-bestand">Die Website wächst in drei Phasen mit dem Bestand</a></li><li><a href="#fur-den-start-reichen-150-bis-5000-euro-technik">Für den Start reichen 150 bis 5.000 Euro Technik</a></li><li><a href="#rechtliche-checkliste-pflicht-pflicht-unter-bedingung-empfehlung">Rechtliche Checkliste: Pflicht, Pflicht unter Bedingung, Empfehlung</a></li><li><a href="#widerspruche-werbeaussagen-und-lucken-in-den-notizen">Widersprüche, Werbeaussagen und Lücken in den Notizen</a></li><li><a href="#fazit">Fazit</a></li></ol></details>
+
+<div class="prose">
+<h2 id="zusammenfassung">Zusammenfassung</h2>
+<p>Eine neu gegründete Solo-Hausverwaltung braucht zum Start keine große Website. Es reicht eine <strong>Hybrid-Website aus einer langen Startseite und sieben bis neun fertigen Unterseiten</strong>, die vor allem als <strong>Filter</strong> arbeitet: Sie sagt, welche Objekte nach Art und Größe in welcher Region übernommen werden, belegt die Seriosität mit prüfbaren Nachweisen und führt Interessenten über ein strukturiertes Formular zum Erstgespräch. Der Grund liegt im Markt. Er ist <strong>angebotsbeschränkt</strong>: <strong>45,9 %</strong> der Verwaltungen lehnen mehr als die Hälfte der WEG-Anfragen ab, <strong>21 %</strong> nehmen nur noch Objekte ab durchschnittlich etwa 16 Einheiten an (<a href="https://vdiv.de/presse/details/vdiv-branchenbarometer-2026-immobilienverwaltungen-zunehmend-ueberlastet-trennung-von-unrentablen-eigentuemergemeinschaften-unvermeidlich" target="_blank" rel="noopener">VDIV-Branchenbarometer 2026</a>). Kunden zu finden ist also nicht das Kernproblem. Knapp ist die Zeit des Gründers, und die Website muss unpassende Anfragen aussortieren und ohne Referenzen Vertrauen aufbauen. Von den Großen lohnt sich die Struktur: Leistungen getrennt nach WEG und Miete, Kontakt gut sichtbar, Kundenportal-Login. Größe, Tradition, Karriereportal und Standortnetz lassen sich dagegen nicht kopieren. Die Schwächen der Großen sind die Chancen des Gründers: Sie nennen keine Preise, bieten kaum strukturierte Wechselstrecken und zeigen keine Notdienstseite. Der rechtliche Pflichtkern ist überschaubar: ein Impressum mit § 34c-Erlaubnis, Aufsichtsbehörde und Berufshaftpflichtversicherer, eine Datenschutzerklärung und kein OS-Plattform-Link mehr. BFSG und VSBG-Hinweis greifen beim Solo-Start nicht. Die § 34c-Erlaubnis deckt WEG-, Miet- und Sondereigentumsverwaltung gemeinsam ab, deshalb kann die Verwaltungsart rechtlich offen bleiben. Für die Website gilt das nicht, denn ohne ein festgelegtes Zielsegment funktioniert der Filter nicht. Kommen später 2–4 Akquise-Mitarbeiter hinzu, wächst die Website um eine Teamseite, die Weiterleitung der Anfragen an die zuständige Person, einen Unterlagenbereich für Beiräte und die Erfassung der Anfragequelle im CRM. Breites Marketing für mehr Anfragen ist auch dann nicht nötig.</p>
+<p><strong>Lesehilfe.</strong> Stand aller Angaben ist der 01.12.2026. Die Website-Analysen beruhen auf extrahiertem Seitentext ohne Browser-Darstellung. „Nicht gefunden“ heißt deshalb nur „im Text nicht sichtbar“; per JavaScript geladene Chat-, Buchungs- oder Bewertungs-Widgets können fehlen. Dieser Bericht ist <strong>keine Rechtsberatung</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kennzeichnung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ohne Zusatz, mit Quellenlink</td>
+<td>belegte Aussage aus Gesetz, Behörde, Verband, Fachpresse oder abgerufener Website</td>
+</tr>
+<tr>
+<td><span class="tag tag-ableitung">Ableitung</span></td>
+<td>Schlussfolgerung oder Empfehlung aus der Synthese, nicht direkt belegt</td>
+</tr>
+<tr>
+<td><span class="tag tag-anbieter">Anbieter</span></td>
+<td>Werbe- oder Preisangabe eines Dienstleisters über sich selbst, nicht unabhängig geprüft</td>
+</tr>
+<tr>
+<td><span class="tag tag-berater">Berater</span></td>
+<td>Erfahrungsbericht eines Beraters (Einzelfall, Methode nicht offengelegt)</td>
+</tr>
+<tr>
+<td><span class="tag tag-snippet">Snippet</span></td>
+<td>nur aus einer Suchtreffer-Zusammenfassung, Seite nicht im Volltext geprüft</td>
+</tr>
+<tr>
+<td><span class="tag tag-widerspruch">Widerspruch</span></td>
+<td>Quellen widersprechen sich (Übersicht im vorletzten Abschnitt)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nachprufung-vom-01122026">Nachprüfung vom 01.12.2026</h2>
+<p>Die Kurzfassung wurde mit diesem Bericht und seinen Recherchenotizen abgeglichen. Offene Punkte, die für den Start wichtig sind, wurden zusätzlich nachrecherchiert. Die Kurzfassung enthält die Änderungen bereits.</p>
+<p><strong>Korrigiert oder konkretisiert</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Punkt</th>
+<th>Vorher</th>
+<th>Jetzt</th>
+<th>Grundlage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ablehnungsquote</td>
+<td>„lehnen mehr als die Hälfte ab“</td>
+<td>„lehnen mehr als die Hälfte ab <strong>oder machen ein Gegenangebot</strong>“</td>
+<td><a href="https://vdiv.de/presse/details/vdiv-branchenbarometer-2026-immobilienverwaltungen-zunehmend-ueberlastet-trennung-von-unrentablen-eigentuemergemeinschaften-unvermeidlich" target="_blank" rel="noopener">VDIV 2026</a></td>
+</tr>
+<tr>
+<td>Kleine WEGs (Richtung C)</td>
+<td>„Wirtschaftlichkeit vorher durchrechnen“</td>
+<td>Kleine WEGs zahlen pro Einheit mehr, bei unter 10 Einheiten bis ca. 48 € brutto pro Monat <span class="tag tag-snippet">Snippet</span>, bringen pro Objekt aber wenig. Rechenbeispiel: 6 Einheiten × 40 € ≈ 2.900 € im Jahr. Daraus folgt: eine Mindestvergütung je WEG festlegen <span class="tag tag-ableitung">Ableitung</span></td>
+<td><a href="https://www.haufe.de/immobilien/verwaltung/welche-gehaelter-und-bedingungen-bieten-immobilienverwaltungen_258_568998.html" target="_blank" rel="noopener">Haufe</a></td>
+</tr>
+<tr>
+<td>Google-Unternehmensprofil</td>
+<td>„am echten Bürostandort“</td>
+<td>Ohne Kundenempfang, z. B. im Homeoffice, das Profil als Einzugsgebiet anlegen und die Adresse ausblenden. Virtuelle Büros und Postfächer sind unzulässig</td>
+<td><a href="https://support.google.com/business/answer/2853879?hl=de" target="_blank" rel="noopener">Google-Hilfe</a>; <a href="https://support.google.com/business/answer/3038177?hl=de" target="_blank" rel="noopener">Google-Richtlinien</a></td>
+</tr>
+<tr>
+<td>Formularfeld „nächste Eigentümerversammlung“</td>
+<td>ohne Begründung</td>
+<td>Die Einladung braucht mindestens 3 Wochen Vorlauf, und die Vergleichsangebote sollen mit ihr vorliegen. Der Termin zeigt also, bis wann das Angebot fertig sein muss</td>
+<td><a href="https://www.gesetze-im-internet.de/woeigg/__24.html" target="_blank" rel="noopener">§ 24 Abs. 4 WEG</a>; BGH V ZR 110/19</td>
+</tr>
+<tr>
+<td>Verwalterwechsel</td>
+<td>„Ablauf in 4 Schritten mit Dauer“</td>
+<td>ergänzt: Abberufung jederzeit mit einfacher Mehrheit, der alte Vertrag endet spätestens 6 Monate danach; Übergabe ca. 4–8 Wochen <span class="tag tag-anbieter">Anbieter</span></td>
+<td>§ 26 Abs. 3 WEG; Jaeger</td>
+</tr>
+<tr>
+<td>Weiterbildung</td>
+<td>fehlte</td>
+<td>20 Zeitstunden in 3 Kalenderjahren bleiben für Verwalter Pflicht; 2026 nur für Makler gestrichen</td>
+<td><a href="https://www.ihk.de/braunschweig/branchen/vermittlergewerbe/-34-c-gewo/weiterbildungspflicht34c-5187742" target="_blank" rel="noopener">IHK Braunschweig</a>; <a href="https://vdiv.de/presse/details/bundestag-korrigiert-buerokratierueckbaugesetz-weiterbildungspflicht-fuer-immobilienverwalter-bleibt-erhalten" target="_blank" rel="noopener">VDIV, 10.06.2026</a></td>
+</tr>
+<tr>
+<td>Vor dem Livegang</td>
+<td>ohne Auftragsverarbeitung</td>
+<td>Auftragsverarbeitungsvertrag (AVV) mit dem Hoster ergänzt; Pflichten, die zum Start entfallen, ausdrücklich genannt</td>
+<td>Art. 28 DSGVO</td>
+</tr>
+<tr>
+<td>Agenturkosten</td>
+<td>„ca. 2.000–3.500 € plus Monatsgebühr“</td>
+<td>ab ca. 1.950 €; Einstiegspaket mit Betreuung z. B. 3.490 € plus 79 € pro Monat; größere Pakete bis ca. 8.000 € <span class="tag tag-anbieter">Anbieter</span></td>
+<td><a href="https://hausverwaltung-webdesign.de/" target="_blank" rel="noopener">hausverwaltung-webdesign.de</a>; <a href="https://haus-8.de/website-hausverwaltung/" target="_blank" rel="noopener">haus-8.de</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Offene Punkte, jetzt nachgeprüft</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Punkt</th>
+<th>Ergebnis</th>
+<th>Bedeutung für den Start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Einladungsfrist Eigentümerversammlung</td>
+<td>mindestens 3 Wochen, außer bei besonderer Dringlichkeit; gilt seit der WEG-Reform 2020</td>
+<td>Angebote früh genug liefern</td>
+</tr>
+<tr>
+<td>Datenschutzbeauftragter</td>
+<td>Pflicht in der Regel erst, wenn mindestens 20 Personen ständig personenbezogene Daten automatisiert verarbeiten; Teilzeitkräfte zählen mit (<a href="https://www.gesetze-im-internet.de/bdsg_2018/__38.html" target="_blank" rel="noopener">§ 38 BDSG</a>)</td>
+<td>nicht nötig</td>
+</tr>
+<tr>
+<td>KI-Chatbot auf der Website</td>
+<td>Die Hinweispflicht nach Art. 50 Abs. 1 KI-Verordnung gilt seit 02.08.2026. Der Digital Omnibus hat nur die maschinenlesbare Kennzeichnung (Abs. 2) verschoben (<a href="https://www.ihk.de/schleswig-holstein/standortpolitik/sicherheit/kuenstliche-intelligenz/ki-kennzeichnungspflicht-7130534" target="_blank" rel="noopener">IHK Schleswig-Holstein</a>; <a href="https://www.ropesgray.com/en/insights/viewpoints/2026/08/102nfqm/you-talkin-to-me-operationalising-the-eu-ai-acts-transparency-obligations" target="_blank" rel="noopener">Ropes &amp; Gray</a>). Nur Sekundärquellen, Verordnungstext nicht gelesen</td>
+<td>zum Start keinen Chatbot; falls doch, als KI kennzeichnen</td>
+</tr>
+<tr>
+<td>Weiterbildung für Akquise-Mitarbeiter</td>
+<td>Pflicht für Beschäftigte, die unmittelbar an der Verwaltung mitwirken; rein administrative Hilfstätigkeiten sind ausgenommen. Reine Akquise ist nicht ausdrücklich geregelt</td>
+<td>vor der ersten Einstellung die IHK fragen</td>
+</tr>
+<tr>
+<td>Mindestvergütung kleiner WEGs</td>
+<td>keine gesetzliche Mindest- oder Höchstvergütung gefunden; Marktwerte nur aus Auszügen kostenpflichtiger Studien <span class="tag tag-snippet">Snippet</span></td>
+<td>eigene Kalkulation nötig</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Weiterhin offen</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Punkt</th>
+<th>Wer klärt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gehört der Berufshaftpflicht-Versicherer ins Impressum (DL-InfoV)? IHK-Muster sprechen dafür</td>
+<td>IHK</td>
+</tr>
+<tr>
+<td>Darf die Firma sich bei Teamwachstum weiter „zertifizierter Verwalter“ nennen (§ 8 ZertVerwV)?</td>
+<td>IHK</td>
+</tr>
+<tr>
+<td>Sind Empfehlungsprämien an Makler zulässig und sinnvoll?</td>
+<td>Anwalt</td>
+</tr>
+<tr>
+<td>Suchvolumen und Klickpreise für „Hausverwaltung [Ort]“</td>
+<td>Google Keyword-Planer</td>
+</tr>
+<tr>
+<td>Barrierefreiheit (BFSG) bei Online-Terminbuchung, sobald der Betrieb kein Kleinstunternehmen mehr ist</td>
+<td>Anwalt</td>
+</tr>
+<tr>
+<td>Verfahren zum EU-US Data Privacy Framework (EuGH C-703/25 P) vor dem Einsatz von US-Diensten</td>
+<td>vor dem Go-live prüfen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="begriffe-und-abgrenzungen-die-der-grunder-zuerst-kennen-muss">Begriffe und Abgrenzungen, die der Gründer zuerst kennen muss</h2>
+<p>Vorweg drei Präzisierungen der Ausgangsfrage. <strong>Erstens</strong> hängt die Website weniger an der Verwaltungsart als an der Zielgruppe. Die § 34c-Erlaubnis deckt WEG-, Miet- und dem Wortlaut nach auch Sondereigentumsverwaltung ab. Käufer, Entscheidungsweg und stärkstes Verkaufsargument unterscheiden sich aber deutlich. <strong>Zweitens</strong> ist „Vertriebsmitarbeiter“ hier nur halb treffend. Gemeint ist <strong>Mandatsakquise</strong> (Gewinnung von Verwaltungsaufträgen) in einem Markt, in dem eher die Eigentümer einen Verwalter suchen als umgekehrt. <strong>Drittens</strong> ist die Sondereigentumsverwaltung keine eigene dritte Kategorie neben der Mietverwaltung. Sie ist die Mietverwaltung einer einzelnen Wohnung, die zu einer WEG gehört.</p>
+<h3 id="verwaltungsarten">Verwaltungsarten</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Was es bedeutet</th>
+<th>Warum es für die Website relevant ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WEG-Verwaltung</strong> (Wohnungseigentumsverwaltung)</td>
+<td>Verwaltung des <em>gemeinschaftlichen</em> Eigentums einer Wohnungseigentümergemeinschaft (<a href="https://www.gesetze-im-internet.de/gewo/__34c.html" target="_blank" rel="noopener">§ 34c GewO</a>). Auftraggeber ist die Gemeinschaft; sie entscheidet per Beschluss in der Eigentümerversammlung.</td>
+<td>Käufer ist ein Gremium: Der Beirat bereitet vor, die Versammlung beschließt. Die Website muss einen mehrstufigen Entscheidungsweg stützen (Angebot, Leistungsverzeichnis, Vorstellung).</td>
+</tr>
+<tr>
+<td><strong>Mietverwaltung</strong> (Miethaus- oder „Zinshaus“-Verwaltung)</td>
+<td>Verwaltung von Mietverhältnissen über Wohnraum <em>für Dritte</em>, typisch ganze Mehrfamilienhäuser eines Eigentümers (<a href="https://www.gesetze-im-internet.de/gewo/__34c.html" target="_blank" rel="noopener">§ 34c GewO</a>).</td>
+<td>Einzelne Person entscheidet, Abschluss schneller; eigene Suchbegriffe, eigene Leistungsseite.</td>
+</tr>
+<tr>
+<td><strong>Sondereigentumsverwaltung (SEV)</strong></td>
+<td>Mietverwaltung einer <em>einzelnen</em> Eigentumswohnung im Auftrag des Eigentümers, meist eines Kapitalanlegers; läuft parallel zur WEG-Verwaltung des Gemeinschaftseigentums. Nach dem Wortlaut von § 34c GewO erlaubnispflichtig. Das ist eine <strong>Auslegung</strong>; die IHK Potsdam nennt die SEV nicht ausdrücklich (<a href="https://www.ihk.de/potsdam/ihk-service-und-beratung/brancheninfos2/versicherung-finanzdienstleistung/wohnimmobilienverwalter-4086808" target="_blank" rel="noopener">IHK Potsdam</a>).</td>
+<td>Große Verwalter führen die SEV fast nie als eigenen Menüpunkt; bei Emeria ist sie nur eine Formularoption (<a href="https://www.emeria.de/leistungen/weg-verwaltung" target="_blank" rel="noopener">Emeria</a>). Kleine Anbieter fassen sie meist mit der Mietverwaltung zusammen. Sie ergänzt die WEG-Verwaltung naturgemäß.</td>
+</tr>
+<tr>
+<td><strong>Gewerbeverwaltung</strong></td>
+<td>Verwaltung von Gewerbeimmobilien. Sie ist <strong>nicht</strong> § 34c-pflichtig, gemischte Bestände mit Wohnungen schon (<a href="https://www.ihk.de/potsdam/ihk-service-und-beratung/brancheninfos2/versicherung-finanzdienstleistung/wohnimmobilienverwalter-4086808" target="_blank" rel="noopener">IHK Potsdam</a>).</td>
+<td>Bei gemischt genutzten Objekten die Behörde fragen; Gewerbe nicht stillschweigend mitbewerben.</td>
+</tr>
+<tr>
+<td><strong>Hausverwaltung vs. Hausmeisterdienst / Facility Management</strong> (nur teilweise belegt)</td>
+<td>Große Verwalter führen Facility Management und technisches Gebäudemanagement als eigene Leistungsbereiche (<a href="https://erste-hausverwaltung.de/" target="_blank" rel="noopener">Erste Hausverwaltung</a>; <a href="https://www.treureal.de/" target="_blank" rel="noopener">TREUREAL</a>). Ein Hausmeister-Notdienst außerhalb der Geschäftszeiten zählt laut BGH zu den Verwaltungskosten und lässt sich nicht über die Betriebskosten auf Mieter umlegen (<a href="https://www.haufe.de/immobilien/verwaltung/bgh-hausmeister-notdienst-ist-nicht-ueber-betriebskosten-umlegbar_258_508942.html" target="_blank" rel="noopener">Haufe</a>). <strong>Nicht belegt</strong> ist, ob ein reiner Hausmeisterdienst unter § 34c fällt; dazu enthalten die Notizen keine Quelle.</td>
+<td>Klar trennen, was die Verwaltung selbst leistet und was externe Dienstleister übernehmen. Kein Bauchladen: Breuer verwässert seine Positionierung mit Shop und Beratung (<a href="https://breuer-bbs.de/hausverwaltung/" target="_blank" rel="noopener">breuer-bbs.de</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="erlaubnis-versicherung-qualifikation">Erlaubnis, Versicherung, Qualifikation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Was es bedeutet</th>
+<th>Warum es für die Website relevant ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>§ 34c-Erlaubnis</strong> (Wohnimmobilienverwalter, § 34c Abs. 1 S. 1 Nr. 4 GewO)</td>
+<td>Pflicht für gewerbliche WEG-Verwaltung und für die Verwaltung von Wohnraum-Mietverhältnissen für Dritte. Voraussetzungen sind Zuverlässigkeit, geordnete Vermögensverhältnisse und eine Berufshaftpflicht; ein <strong>Sachkundenachweis wird nicht verlangt</strong> (<a href="https://www.gesetze-im-internet.de/gewo/__34c.html" target="_blank" rel="noopener">§ 34c GewO</a>; <a href="https://www.ihk.de/potsdam/ihk-service-und-beratung/brancheninfos2/versicherung-finanzdienstleistung/wohnimmobilienverwalter-4086808" target="_blank" rel="noopener">IHK Potsdam</a>). Die Zuständigkeit ist je Bundesland geregelt: in Baden-Württemberg die IHK, in Bayern laut Merkblatt die IHK für München und Oberbayern (<a href="https://www.ihk-nuernberg.de/fileadmin/IHK_Nuernberg/Recht_Steuern/Merkblaetter/Pflichtangaben_im_Internetimpressum_117-24.pdf" target="_blank" rel="noopener">IHK Nürnberg, Snippet</a>), in Brandenburg das Gewerbeamt.</td>
+<td>Erlaubnis und Aufsichtsbehörde gehören ins Impressum. Die Ratgeber-Aussage, der Beruf sei „nicht zulassungspflichtig“ (<a href="https://www.gruenderkueche.de/fachartikel/selbststaendig-machen-als/selbststaendig-machen-als-hausverwalter-eine-hausverwaltung-gruenden/" target="_blank" rel="noopener">Gründerküche</a>), ist falsch. Zutreffend ist sie höchstens im Sinn von „keine Berufsausbildung nötig“.</td>
+</tr>
+<tr>
+<td><strong>Berufshaftpflicht nach MaBV</strong></td>
+<td>Vermögensschadenhaftpflicht mit mindestens <strong>500.000 € je Fall und 1 Mio. € pro Jahr</strong>; der Versicherer muss im Inland zugelassen sein (<a href="https://www.gesetze-im-internet.de/gewo_34cdv/__15.html" target="_blank" rel="noopener">§ 15 MaBV</a>). Die MaBV (Makler- und Bauträgerverordnung) ist die Ausführungsverordnung zu § 34c GewO.</td>
+<td>Versicherer, Anschrift und räumlichen Geltungsbereich nach DL-InfoV angeben (<a href="https://www.gesetze-im-internet.de/dlinfov/__2.html" target="_blank" rel="noopener">§ 2 DL-InfoV</a>). Die Deckungssumme zu nennen ist freiwillig, wirkt aber vertrauensbildend; keines der kleinen Vergleichsbeispiele nennt sie im Hauptinhalt.</td>
+</tr>
+<tr>
+<td><strong>Weiterbildungspflicht</strong></td>
+<td>20 Stunden in drei Kalenderjahren, auch für unmittelbar mitwirkende Beschäftigte (<a href="https://www.gesetze-im-internet.de/gewo/__34c.html" target="_blank" rel="noopener">§ 34c GewO</a>). Das Bürokratierückbaugesetz gilt seit 24.07.2026 und hat die Pflicht <strong>nur für Makler</strong> gestrichen; für Verwalter bleibt sie bestehen (<a href="https://www.dihk.de/de/serviceportal/qualifizierung/zertifizierte-verwalter-nach-dem-wohnungseigentumsgesetz-weg--141740" target="_blank" rel="noopener">DIHK</a>; <a href="https://vdiv.de/presse/details/bundestag-korrigiert-buerokratierueckbaugesetz-weiterbildungspflicht-fuer-immobilienverwalter-bleibt-erhalten" target="_blank" rel="noopener">VDIV, 10.06.2026</a>).</td>
+<td>Auf Anfrage muss der Verwalter seine Qualifikation und die Weiterbildungen der letzten drei Jahre mitteilen. Dafür ist ein <strong>Verweis auf die Website ausdrücklich zulässig</strong> (<a href="https://www.gesetze-im-internet.de/gewo_34cdv/__11.html" target="_blank" rel="noopener">§ 11 MaBV</a>); eine Qualifikationsseite erfüllt die Pflicht also nebenbei.</td>
+</tr>
+<tr>
+<td><strong>Zertifizierter Verwalter (§ 26a WEG)</strong></td>
+<td>Gesetzlich geregelte Bezeichnung nach bestandener IHK-Prüfung oder Gleichstellung, z. B. durch Befähigung zum Richteramt, Immobilienkaufmann oder einen immobilienwirtschaftlichen Hochschulabschluss (<a href="https://www.gesetze-im-internet.de/woeigg/__26a.html" target="_blank" rel="noopener">§ 26a WEG</a>). Seit 01.12.2023 können Eigentümer einen zertifizierten Verwalter verlangen; die Übergangsfrist für Bestandsverwalter endete am 01.06.2024 (<a href="https://www.gesetze-im-internet.de/woeigg/__48.html" target="_blank" rel="noopener">§ 48 WEG</a>). Eine Gesellschaft darf die Bezeichnung nur führen, wenn <strong>alle</strong> unmittelbar mit WEG-Aufgaben betrauten Beschäftigten zertifiziert oder gleichgestellt sind (<a href="https://www.gesetze-im-internet.de/zertverwv/__8.html" target="_blank" rel="noopener">§ 8 ZertVerwV</a>). Ein Einzelkaufmann darf sie führen, wenn er die Voraussetzung selbst erfüllt (<a href="https://www.ihk.de/blueprint/servlet/resource/blob/5929700/acc8e9bff29e667436387755aa77fdc8/fragen-und-antworten-zum-zertifizierten-verwalter-nach-26a-weg-data.pdf" target="_blank" rel="noopener">IHK-FAQ, Snippet</a>).</td>
+<td>Das stärkste Verkaufsargument für WEG-Mandate, aber <strong>nur für die WEG-Verwaltung</strong>; nicht pauschal auf Miet- und SE-Verwaltung beziehen. Keine Voraussetzung für die § 34c-Erlaubnis. Eine unberechtigte Verwendung wäre eine Irreführung nach § 5 UWG; das ist ein Analogieschluss, eine Entscheidung dazu liegt nicht vor.</td>
+</tr>
+<tr>
+<td><strong>Ausnahme für kleine WEGs</strong></td>
+<td>Der Anspruch auf einen zertifizierten Verwalter entfällt nur, wenn <strong>drei Bedingungen zusammen</strong> erfüllt sind: weniger als neun Sondereigentumsrechte, ein Wohnungseigentümer ist selbst Verwalter, und weniger als ein Drittel der Eigentümer verlangt einen zertifizierten Verwalter (<a href="https://www.gesetze-im-internet.de/woeigg/__19.html" target="_blank" rel="noopener">§ 19 WEG</a>).</td>
+<td>Ratgeber verkürzen das auf „Selbstverwaltung nur unter 9 Einheiten“ (<a href="https://www.hausundgrund.de/verein/frankfurtammain/fachwissen/2024081/Immobilienverwaltung" target="_blank" rel="noopener">Haus &amp; Grund Frankfurt</a>). Für Website-Texte die vollständige Fassung verwenden.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="weg-entscheidungen-und-fristen">WEG-Entscheidungen und Fristen</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Was es bedeutet</th>
+<th>Warum es für die Website relevant ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bestellung und Erstverwalter</strong></td>
+<td>Bestellt wird per Beschluss für höchstens 5 Jahre, bei der Erstbestellung nach Begründung von Wohnungseigentum für höchstens 3 Jahre (<a href="https://www.gesetze-im-internet.de/woeigg/__26.html" target="_blank" rel="noopener">§ 26 WEG</a>). Den Erstverwalter kann der teilende Eigentümer, meist der Bauträger, per Ein-Personen-Beschluss bestellen (<a href="https://haufe.de/id/beitrag/bestellung-des-verwalters-wemog-42-erstbestellung-durch-beschluss-HI14605139.html" target="_blank" rel="noopener">Haufe</a>).</td>
+<td>Die Laufzeiten erzeugen feste Wechselzeitpunkte. Bauträger sind ein planbarer B2B-Kanal; eine Partnerseite folgt in Phase 3.</td>
+</tr>
+<tr>
+<td><strong>Abberufung / Verwalterwechsel</strong></td>
+<td>Die WEG kann den Verwalter jederzeit mit einfacher Mehrheit abberufen; abweichende Regeln in der Gemeinschaftsordnung sind unwirksam (<a href="https://www.haufe.de/immobilien/verwaltung/bgh-abberufung-des-weg-verwalters_258_565292.html" target="_blank" rel="noopener">Haufe</a>). Der Verwaltervertrag endet spätestens 6 Monate nach der Abberufung (§ 26 Abs. 3 WEG, <a href="https://kanzlei-herfurtner.de/verwalterwechsel/" target="_blank" rel="noopener">Kanzlei Herfurtner</a>).</td>
+<td>Kerninhalt der Wechselseite. Fehler sind teuer: Ein Verwalter behauptete fälschlich, nach einer Kündigung seien immer 6 Monatsvergütungen fällig, und verlor seinen Anspruch (<a href="https://www.mietrechtsiegen.de/weg-verwalterverguetung-nach-kuendigung-des-verwaltervertrags/" target="_blank" rel="noopener">mietrechtsiegen.de</a>).</td>
+</tr>
+<tr>
+<td><strong>Vergleichsangebote und Beirat</strong></td>
+<td>Die Angebote der Kandidaten sollen den Eigentümern grundsätzlich <strong>vor</strong> der Versammlung innerhalb der Einladungsfrist vorliegen (BGH V ZR 110/19, <a href="https://rewis.io/urteile/urteil/mwi-24-01-2020-v-zr-11019/" target="_blank" rel="noopener">rewis.io</a>). Musterschreiben empfehlen „möglichst 3“ Angebote (<a href="https://www.haufe.de/id/arbeitshilfe/bestellung-des-verwalters-anschreiben-an-ein-verwaltung-kurzbeschreibung-HI14605605.1.html" target="_blank" rel="noopener">Haufe Arbeitshilfe</a>); der Verwaltungsbeirat sichtet sie vorab (<a href="https://www.haufe.de/id/musterdokument/verwaltungsbeirat-sichtung-der-angebote-von-verwaltungen-mustervorlage-LI16864338.html" target="_blank" rel="noopener">Haufe Muster</a>). Die aktuelle Länge der Einladungsfrist ist in den Notizen <strong>nicht verifiziert</strong>.</td>
+<td>Die Website sollte liefern, was der Beirat für den Vergleich braucht: Leistungsverzeichnis, datiertes Angebot, Vorstellung. Ins Anfrageformular gehört ein Feld „Termin der nächsten Versammlung“.</td>
+</tr>
+<tr>
+<td><strong>WEG als Verbraucher</strong></td>
+<td>Eine WEG mit mindestens einem Verbraucher als Mitglied ist einem Verbraucher gleichgestellt, auch wenn eine gewerbliche Verwaltung für sie handelt (BGH VIII ZR 243/13, <a href="https://www.lto.de/recht/nachrichten/n/bgh-urteile-viii-zr-243-13-viii-zr-360-13-viii-zr-109-14-wohnungseigentuemergemeinschaft-verbraucher-gaslieferung" target="_blank" rel="noopener">LTO</a>).</td>
+<td>Preisangaben gelten dann als Angaben gegenüber Verbrauchern, also Gesamtpreise inklusive USt (PAngV). Ein Online-Vertragsschluss würde weitere Verbraucherpflichten auslösen.</td>
+</tr>
+<tr>
+<td><strong>Virtuelle Eigentümerversammlung</strong></td>
+<td>Seit 17.10.2024 möglich, per Beschluss mit ¾ der abgegebenen Stimmen und für höchstens 3 Jahre. Bei Beschlüssen vor dem 01.01.2028 ist bis einschließlich 2028 grundsätzlich weiter eine Präsenzversammlung pro Jahr nötig (<a href="https://www.gesetze-im-internet.de/woeigg/__23.html" target="_blank" rel="noopener">§ 23 WEG</a>).</td>
+<td>„Digitale Versammlungen“ nur als Option bewerben, über die die WEG erst beschließen muss.</td>
+</tr>
+<tr>
+<td><strong>Getrennte Kontoführung</strong></td>
+<td>Haus &amp; Grund rät Eigentümern, den Verwaltervertrag, die getrennte Kontoführung und die Haftpflicht des Verwalters zu prüfen (<a href="https://hausundgrund.de/sites/default/files/secure_downloads/46%20Die%20Wahl%20des%20richtigen%20Hausverwalters.pdf" target="_blank" rel="noopener">Haus &amp; Grund</a>).</td>
+<td>Gehört in den Nachweis-Block. Jaeger nennt zum Beispiel Treuhandkonten bei namentlich genannten Regionalbanken.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="markt-und-akquise">Markt und Akquise</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Was es bedeutet</th>
+<th>Warum es für die Website relevant ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>„Vertrieb“ = Mandatsakquise</strong></td>
+<td>Ziel sind Verwaltungsmandate (WEGs, Mietshäuser, SEV-Einheiten). Sie kommen überwiegend über Empfehlungen von Maklern, Bauträgern, Bestandskunden, Steuerberatern und Anwälten, über eingehende Anfragen und über die Vorstellung vor Beirat und Versammlung (<a href="https://www.business-on.de/hausverwaltung-gruenden.html" target="_blank" rel="noopener">business-on.de, Snippet</a>). Die meisten Verwaltungen haben 3–4 Mitarbeitende (<a href="https://vdiv.de/publikationen/magazine/detail/heuschrecken-oder-honigbienen" target="_blank" rel="noopener">VDIV-Magazin 8/2025</a>); ein klassischer Außendienst ist die Ausnahme. Belegt sind einzelne Stellenanzeigen für „Inbound Sales“.</td>
+<td>Präziser als „Vertriebsmitarbeiter“ sind die Begriffe Akquise- oder Mandatsbetreuer. Für sie ist die Website ein Glaubwürdigkeitsnachweis, eine Unterlagenablage und ein strukturierter Eingang für Anfragen; viele Anfragen zu erzeugen ist nicht ihre Aufgabe.</td>
+</tr>
+<tr>
+<td><strong>Angebotsbeschränkter Markt</strong> (supply-constrained)</td>
+<td>Knapp ist die Kapazität der Verwalter, nicht die Nachfrage der Eigentümer (Zahlen im nächsten Abschnitt).</td>
+<td>Die Website muss filtern und schnell, verbindlich antworten. Schon eine klare Zu- oder Absage hebt ab.</td>
+</tr>
+<tr>
+<td><strong>Bestandsübernahme (Nachfolge)</strong></td>
+<td>Konsolidierer kaufen ganze Verwaltungen; als Branchen-Faustregel gelten 6–12 Monatsumsätze als Kaufpreis (<a href="https://vdiv.de/publikationen/magazine/detail/heuschrecken-oder-honigbienen" target="_blank" rel="noopener">VDIV-Magazin 8/2025</a>).</td>
+<td>Ein eigener Wachstumskanal (M&amp;A) neben der Website. Menüpunkte wie „Nachfolge“, die die Großen führen, braucht ein Gründer nicht.</td>
+</tr>
+<tr>
+<td><strong>Empfehlungsprämien</strong></td>
+<td>Für Steuerberater gesetzlich ausgeschlossen (<a href="https://www.gesetze-im-internet.de/stberg/__9.html" target="_blank" rel="noopener">§ 9 Abs. 2 StBerG</a>); für Makler in den Notizen nicht geprüft.</td>
+<td>Ein Partnerprogramm nicht pauschal mit Prämien bewerben.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="der-engpass-liegt-beim-verwalter-nicht-beim-eigentumer">Der Engpass liegt beim Verwalter, nicht beim Eigentümer</h2>
+<p>Der wichtigste Marktbefund für die Website: <strong>Eigentümer finden nur schwer einen Verwalter, nicht umgekehrt.</strong> Der VDIV schreibt auf seiner Verwaltersuche, es gebe „immer weniger Hausverwaltungen“ und kleinere WEGs hätten schon jetzt Schwierigkeiten, einen Verwalter zu finden (<a href="https://vdiv.de/immobilienverwaltung/verwaltersuche" target="_blank" rel="noopener">VDIV Verwaltersuche</a>). Das Branchenbarometer 2026 beruht auf einer Befragung von März bis Mai 2026 mit 1.078 Teilnehmern, davon 476 vollständig, und zeigt dasselbe Bild in Zahlen.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kennzahl</th>
+<th>Wert</th>
+<th>Quelle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEG-Anfragen mehrheitlich abgelehnt</td>
+<td><strong>45,9 %</strong> der Verwaltungen lehnen mehr als die Hälfte ab oder antworten mit einem Gegenangebot</td>
+<td><a href="https://vdiv.de/presse/details/vdiv-branchenbarometer-2026-immobilienverwaltungen-zunehmend-ueberlastet-trennung-von-unrentablen-eigentuemergemeinschaften-unvermeidlich" target="_blank" rel="noopener">VDIV 2026</a></td>
+</tr>
+<tr>
+<td>Mindestgröße</td>
+<td><strong>21,0 %</strong> nehmen nur noch Objekte ab durchschnittlich etwa 16 Wohneinheiten an</td>
+<td>ebd.</td>
+</tr>
+<tr>
+<td>Pläne zur Abgabe von Objekten</td>
+<td>57,1 % wollen zeitaufwendige, 49,5 % unrentable, 31,0 % kleinere Objekte abgeben</td>
+<td>ebd.</td>
+</tr>
+<tr>
+<td>Annahmestopp</td>
+<td>knapp 14 % nehmen keine neuen Mandate an, bei Kleinstverwaltungen mehr als jede fünfte (2025)</td>
+<td><a href="https://vdiv.de/news-details/vdiv-deutschland-veroeffentlicht-branchenbarometer-2025-immobilienverwaltungen-zwischen-wachstum-transformation-und-fachkraeftemangel-1" target="_blank" rel="noopener">VDIV 2025</a></td>
+</tr>
+<tr>
+<td>Überlastung</td>
+<td>62,2 % fühlen sich überlastet; mehr als die Hälfte kann offene Stellen nicht besetzen</td>
+<td><a href="https://vdiv.de/news-details/branchenbarometer-2026-digitalisierung-steigt-auf-der-prioritaetenliste" target="_blank" rel="noopener">VDIV, 31.08.2026</a></td>
+</tr>
+<tr>
+<td>Vergütung WEG</td>
+<td>29,12 € netto pro Einheit und Monat (2025), für 2026 geplant 31,77 € (+9,1 %)</td>
+<td><a href="https://vdiv.de/presse/details/vdiv-branchenbarometer-2026-immobilienverwaltungen-zunehmend-ueberlastet-trennung-von-unrentablen-eigentuemergemeinschaften-unvermeidlich" target="_blank" rel="noopener">VDIV 2026</a></td>
+</tr>
+<tr>
+<td>Vergütung Mietverwaltung</td>
+<td>30,19 € (2025, +3,4 %)</td>
+<td>ebd.</td>
+</tr>
+<tr>
+<td>Kleine vs. große WEG</td>
+<td>35,84 € vs. 23,56 € (2025) <span class="tag tag-snippet">Snippet</span></td>
+<td><a href="https://www.haufe.de/immobilien/verwaltung/welche-gehaelter-und-bedingungen-bieten-immobilienverwaltungen_258_568998.html" target="_blank" rel="noopener">Haufe</a></td>
+</tr>
+<tr>
+<td>CRES-Studie 2026</td>
+<td>WEG 29,75–47,60 € brutto je nach Anlagengröße; SEV knapp 42 € brutto (bei kombinierter WEG-Verwaltung)</td>
+<td><a href="https://www.haufe.de/id/beitrag/weg-und-mietverwaltung-preise-und-verguetung-HI17174950.html" target="_blank" rel="noopener">Haufe</a></td>
+</tr>
+<tr>
+<td>Marktstruktur</td>
+<td>ca. 34.000 Verwaltungen, 1,8 Mio. WEGs; meist 3–4 Mitarbeitende, ca. 90 % unter 1 Mio. € Umsatz. Autoren sind M&amp;A-Berater. <span class="tag tag-widerspruch">Widerspruch</span>: Eine Matera-Pressemitteilung nennt ca. 30.000 Betriebe mit meist 2–3 Mitarbeitenden (<a href="https://www.berlin-startups.net/matera-bereitet-sich-auf-den-kauf-von-hausverwaltungen-vor/" target="_blank" rel="noopener">Snippet</a>)</td>
+<td><a href="https://vdiv.de/publikationen/magazine/detail/heuschrecken-oder-honigbienen" target="_blank" rel="noopener">VDIV-Magazin 8/2025</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Daraus folgen drei Konsequenzen <span class="tag tag-ableitung">Ableitung</span>. Die Website muss <strong>filtern statt Masse erzeugen</strong>: Objektgröße, Region und Verwaltungsart gehören an den Anfang, damit unpassende Anfragen gar nicht erst entstehen. <strong>Schnelle, verbindliche Antworten</strong> sind schon ein Wettbewerbsvorteil, wenn fast die Hälfte der etablierten Verwaltungen die meisten Anfragen ablehnt. Und das Segment, das die Großen abgeben, ist für einen Gründer zugänglich: kleine WEGs unter etwa 16 Einheiten, bei Emeria ausdrücklich unter 5 Einheiten (<a href="https://www.emeria.de/leistungen/weg-verwaltung" target="_blank" rel="noopener">Emeria</a>). Es trägt aber nur mit passender Preisgestaltung. Ob kleine WEGs für eine Einzelperson wirtschaftlich sind, belegen die Notizen nicht. Zur Größenordnung: Eine WEG mit 20 Einheiten bringt bei 31,77 € rund <strong>7.600 € Jahresvergütung</strong> <span class="tag tag-ableitung">Ableitung</span>.</p>
+<p>Der Entscheidungsweg einer WEG bestimmt, welche Inhalte die Website braucht:</p>
+<pre><code>Beirat/Eigentümer sucht  (Google/Maps, Empfehlung, VDIV-Verwaltersuche)
+        │
+        ▼
+Anfrage per Formular oder Telefon ──► Vorprüfung: Art, Einheiten, PLZ, Termin der Versammlung
+        │                              (passt nicht? schnell und freundlich absagen)
+        ▼
+Angebot: datiert, vergleichbar, mit Leistungsverzeichnis
+        │   muss vor der Versammlung bei den Eigentümern sein (BGH V ZR 110/19)
+        ▼
+Einladung mit Vergleichsangeboten (Musterschreiben: möglichst 3)
+        │
+        ▼
+Vorstellung in der Eigentümerversammlung
+        │
+        ▼
+Beschluss: Abberufung Altverwalter (jederzeit, einfache Mehrheit) + Bestellung
+        │
+        ▼
+Verwaltervertrag und Übergabe  (Jaeger: „vier bis acht Wochen“ [Anbieter])
+</code></pre>
+<p>Kapitalanleger mit SEV-Bedarf und Vermieter von Mehrfamilienhäusern entscheiden allein und schneller. Sie sind eher über Makler, Haus &amp; Grund und die lokale Suche erreichbar <span class="tag tag-ableitung">Ableitung</span>. Für alle Zielgruppen gilt, was über die Suchkanäle belegt ist:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kanal</th>
+<th>Was belegt ist</th>
+<th>Bedeutung für eine kleine Verwaltung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Business Profile (Google-Unternehmensprofil) / Maps</td>
+<td>Ein Profil pro echtem Standort; im Namen sind keine Keywords erlaubt; virtuelle Büros sind unzulässig; „Angestellte dürfen keine eigenen Unternehmensprofile erstellen“ (<a href="https://support.google.com/business/answer/3038177?hl=de" target="_blank" rel="noopener">Google-Richtlinien</a>)</td>
+<td>Neben Empfehlungen der Hauptkanal <span class="tag tag-ableitung">Ableitung</span>. Kostenlos.</td>
+</tr>
+<tr>
+<td>Stadtseiten</td>
+<td>Weitgehend gleiche Seiten für einzelne Städte, die nur auf eine Zielseite leiten, gelten als Doorway Abuse (Spam mit Brückenseiten) (<a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">Google Spam Policies</a>)</td>
+<td>Nur mit echtem lokalem Inhalt; keine 30 Seiten nach Schablone.</td>
+</tr>
+<tr>
+<td>VDIV-Verwaltersuche</td>
+<td>Eigentümeranfragen landen im Intranet für Mitglieder, die sich mit einem Angebot melden (<a href="https://vdiv.de/immobilienverwaltung/verwaltersuche" target="_blank" rel="noopener">VDIV</a>)</td>
+<td>Die Mitgliedschaft ist zugleich Lead-Kanal (Quelle für Anfragen) und Logo-Recht; Kosten beim Landesverband erfragen.</td>
+</tr>
+<tr>
+<td>Bewertungsaggregatoren</td>
+<td>wer kennt den BESTEN rankt nach Sternen und Aktualität der Bewertungen, mit Button „Angebot online einholen“; der Eintrag ist kostenlos (<a href="https://www.werkenntdenbesten.de/hausverwaltung/hamburg" target="_blank" rel="noopener">werkenntdenbesten.de</a>)</td>
+<td>Laufend neue Bewertungen zählen mehr als eine einmalige Kampagne.</td>
+</tr>
+<tr>
+<td>Lead-Portale</td>
+<td>Kein Pay-per-Lead-Portal für Verwaltungsmandate gefunden; die Leads von ImmoScout24 und Aroundhome zielen auf den Verkauf von Immobilien</td>
+<td>Kein Kanal.</td>
+</tr>
+<tr>
+<td>KI-Suche</td>
+<td>Google: „no additional requirements“ für AI Overviews; normales, crawlbares Text-SEO reicht (<a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener">Google Search Central</a>)</td>
+<td>Klare FAQ-Antworten und strukturierte Daten, die zum sichtbaren Inhalt passen.</td>
+</tr>
+<tr>
+<td>Google Ads</td>
+<td>Schätzungen für den Preis pro Klick: 1,30–2,85 € <span class="tag tag-snippet">Snippet, unverifiziert</span> (<a href="https://www.performance-suite.io/keyword-db/de-de/hausverwaltung-hamburg/" target="_blank" rel="noopener">performance-suite.io</a>)</td>
+<td>Höchstens als zeitlich begrenzter Test, z. B. vor der Versammlungssaison <span class="tag tag-ableitung">Ableitung</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="was-machen-die-groen-was-davon-lohnt-sich-klein">Was machen die Großen – was davon lohnt sich klein?</h2>
+<p>Ausgewertet wurden zwölf Websites in drei Gruppen. <strong>Digital-first:</strong> Matera, ImmoApp, dotega. <strong>National oder konsolidierend:</strong> Emeria, Erste Hausverwaltung, TREUREAL, kfh, ZBVV. <strong>Regionale Traditionshäuser:</strong> Schmidt &amp; Bethge, Gerstel, Ackermann, Heindrich; dazu Krulich als Gegenbeispiel einer Investorengruppe (<a href="https://www.listenchampion.de/hausverwalter-property-manager-deutschland-top-50-liste/" target="_blank" rel="noopener">Top-50-Liste, kommerziell</a>). Den gemeinsamen Kern bilden Startseite, Leistungen (WEG, Miete, ggf. Gewerbe), Über uns/Team, Kontakt, Kundenportal-Login, Impressum und Datenschutz. Bei der Conversion-Mechanik (Wege von der Anfrage zum Auftrag) sind die Digitalen klar weiter. Die Traditionshäuser setzen fast nur auf Telefon, E-Mail und ein allgemeines Kontaktformular.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Was die Großen machen</th>
+<th>Lohnt sich klein?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leistungen getrennt nach WEG / Miete / Gewerbe</td>
+<td>fast alle</td>
+<td><strong>Ja</strong>, WEG sowie Miete/SEV</td>
+</tr>
+<tr>
+<td>Kundenportal-Login in der Kopfzeile</td>
+<td>fast alle; meist eingebundene Branchensoftware unter eigenem Logo, z. B. casavi bei Schmidt &amp; Bethge (<a href="https://www.sub-i.de/" target="_blank" rel="noopener">sub-i.de</a>) oder homecase bei Heindrich (<a href="https://heindrich.de/" target="_blank" rel="noopener">heindrich.de</a>); eigene Apps nur bei Proptechs</td>
+<td><strong>Ja, ab dem ersten Bestand</strong>, als Link auf die Software; ein eigenes Portal ist unnötig</td>
+</tr>
+<tr>
+<td>Mehrstufiges Anfrageformular mit „Verwalterwechsel“ als erster Option</td>
+<td>nur Matera: 3 Schritte, Einheiten in Klassen, PLZ (<a href="https://matera.eu/de/hausverwaltung-angebot-anfragen" target="_blank" rel="noopener">Matera</a>)</td>
+<td><strong>Ja, ab Phase 1</strong>; leicht zu kopieren und qualifiziert Anfragen vor</td>
+</tr>
+<tr>
+<td>Antwortzusage</td>
+<td>Matera „innerhalb von 48 Stunden“ auf der Berlin-Seite (<a href="https://matera.eu/de/hausverwaltung/berlin" target="_blank" rel="noopener">Matera Berlin</a>)</td>
+<td><strong>Ja</strong>, wenn solo haltbar (Jaeger und Schussental versprechen 24 h)</td>
+</tr>
+<tr>
+<td>Preise</td>
+<td>kein klassischer Großverwalter; nur ImmoApp (WEG 35 € netto pro Wohnung) und dotega (<a href="https://www.immoapp.io/" target="_blank" rel="noopener">ImmoApp</a>; <a href="https://www.dotega.de/" target="_blank" rel="noopener">dotega</a>)</td>
+<td><strong>Optional</strong> ein „ab“-Preis oder eine Spanne als Differenzierer; PAngV beachten</td>
+</tr>
+<tr>
+<td>Kostenrechner</td>
+<td>bei keinem Anbieter gefunden</td>
+<td><strong>Nein</strong> für den Start</td>
+</tr>
+<tr>
+<td>Terminbuchung für das Erstgespräch</td>
+<td>dotega (25 Minuten), ImmoApp (Videotermin)</td>
+<td><strong>Phase 2</strong></td>
+</tr>
+<tr>
+<td>Live-Chat, eigene App</td>
+<td>dotega (Chat), Matera und ImmoApp (Apps)</td>
+<td><strong>Nein</strong>, personalintensiv</td>
+</tr>
+<tr>
+<td>Schadensmeldung und Notdienst</td>
+<td>Formular nur bei Schmidt &amp; Bethge und ImmoApp (<a href="https://www.sub-i.de/hausverwaltung/service-fuer-mieter/" target="_blank" rel="noopener">Schmidt &amp; Bethge, Mieterservice</a>); eine <strong>Notdienstnummer bei keinem</strong> der Großen gefunden</td>
+<td><strong>Ja, ab dem ersten Mandat</strong>; eine Lücke, die ein Kleiner billig schließt</td>
+</tr>
+<tr>
+<td>Stadt- und Bezirksseiten</td>
+<td>Matera: 24 Stadtseiten, in Berlin rund 20 Bezirksseiten</td>
+<td>Nur echte Orte im Einzugsgebiet</td>
+</tr>
+<tr>
+<td>Ratgeber/Blog</td>
+<td>Matera, ImmoApp, dotega, Erste Hausverwaltung</td>
+<td>Früh <strong>ein</strong> Wechsel-Ratgeber; einen Blog nur, wenn er gepflegt wird</td>
+</tr>
+<tr>
+<td>Vertrauen durch Größe und Tradition</td>
+<td>„seit 1913“ (Gerstel), ca. 30.000 Wohnungen (TREUREAL) (<a href="https://www.gerstel-kg.de/" target="_blank" rel="noopener">Gerstel</a>; <a href="https://www.treureal.de/" target="_blank" rel="noopener">TREUREAL</a>)</td>
+<td><strong>Nicht kopierbar</strong>; durch einen Nachweis-Block ersetzen</td>
+</tr>
+<tr>
+<td>Vertrauen durch § 26a, VDIV, Versicherung, Google-Bewertungen, Testimonials mit Einheitenzahl und Ort</td>
+<td>Matera, dotega, Emeria</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>„Verwaltungsbeiräte kostenlos mitversichert“</td>
+<td>Emeria</td>
+<td><strong>Prüfen</strong> mit dem eigenen Versicherer; das spricht genau die Zielgruppe Beirat an</td>
+</tr>
+<tr>
+<td>Infopaket für die Eigentümerversammlung (Kostenvergleich, Wechselplan, Muster-Beschlussvorlage)</td>
+<td>dotega</td>
+<td><strong>Ja, Phase 1–2</strong>; günstig und passt zum Entscheidungsweg</td>
+</tr>
+<tr>
+<td>Karriere, mehrere Standorte, Mehrsprachigkeit, Nachhaltigkeit, Akademie, ISO 9001, „Nachfolge“, Makler/Projektentwicklung</td>
+<td>Emeria, kfh, Ackermann, Heindrich u. a.</td>
+<td><strong>Nein</strong>; getrieben von Größe und Geschäftsmodell</td>
+</tr>
+<tr>
+<td>Barrierefreiheitserklärung bzw. -werkzeuge</td>
+<td>kfh, Heindrich, Schmidt &amp; Bethge, TREUREAL</td>
+<td>Freiwillig nach WCAG AA bauen; eine Erklärung erst, wenn das BFSG greift</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei der Botschaft gibt es zwei Lager. Die Traditionshäuser argumentieren mit Alter und Persönlichkeit („Seit 1913“, „Eine Frage der Persönlichkeit“), die Digitalen mit Erneuerung („Der neue Standard für Hausverwaltung“, „verdient ein Update“) (<a href="https://matera.eu/de" target="_blank" rel="noopener">Matera</a>; <a href="https://erste-hausverwaltung.de/" target="_blank" rel="noopener">Erste Hausverwaltung</a>). „Transparenz“ behaupten viele, darunter Emeria, TREUREAL und Matera, belegen sie aber nicht mit Preisen oder Prozessangaben. Auffällig sind <strong>Qualitätsmängel bei den Großen</strong>: Heindrich zeigt ein Platzhalterzitat „Lorem ipsum“, bei Gerstel führen „Mail schreiben“-Links ins Leere (#), kfh nennt zwei verschiedene Mitarbeiterzahlen (<a href="https://heindrich.de/" target="_blank" rel="noopener">heindrich.de</a>; <a href="https://www.gerstel-kg.de/" target="_blank" rel="noopener">gerstel-kg.de</a>; <a href="https://www.kfh-hv.de/" target="_blank" rel="noopener">kfh-hv.de</a>). Eine kleine, fertige und widerspruchsfreie Seite kann deshalb professioneller wirken als mancher große Auftritt <span class="tag tag-ableitung">Ableitung</span>. Kopierwürdig ist bei den Großen die <strong>Struktur</strong>, nicht der Umfang.</p>
+<h2 id="gute-kleine-verwaltungen-uberzeugen-mit-prufbaren-angaben-statt-mit-design">Gute kleine Verwaltungen überzeugen mit prüfbaren Angaben statt mit Design</h2>
+<p>Bei Verwaltungen mit 1–5 Personen dominiert die <strong>Hybrid-Website</strong>: eine lange Startseite (Landingpage, Einstiegsseite mit allen Kernargumenten) mit Sprungmarken plus wenige Unterseiten. Reine One-Pager kommen vor, verschenken aber die Sichtbarkeit für Suchen wie „WEG-Verwaltung [Ort]“ <span class="tag tag-ableitung">Ableitung</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Beispiel</th>
+<th>Aufbau</th>
+<th>Stark</th>
+<th>Schwach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.jaeger-immobilienverwaltung.de/" target="_blank" rel="noopener">Jaeger, Morsbach</a> (ländlich, NRW)</td>
+<td>Landingpage, eigene Seiten für WEG und Miete/SEV, 3 Ortsseiten, Blog</td>
+<td>VDIV-Mitglied, § 26a, Geprüfter Immobilienfachwirt, Treuhandkonten bei namentlich genannten Banken, Antwort in 24 h, Wechsel in 4 Schritten, WEG-Preisspanne 20–35 € in der FAQ</td>
+<td>Link „Mehr über uns &amp; das Team“ führt auf „#“; die Positionierung „übernimmt, was andere ablehnen“ stammt aus einer als <strong>ANZEIGE</strong> gekennzeichneten Lokalpresse-Veröffentlichung (<a href="https://www.oberberg-aktuell.de/oberbergischer-kreis/hausverwaltung-aus-morsbach--christian-jaeger---bernimmt--was-andere-ablehnen-a-130049" target="_blank" rel="noopener">Oberberg-Aktuell</a>)</td>
+</tr>
+<tr>
+<td><a href="https://hausverwaltung-marcomueller.de/" target="_blank" rel="noopener">Marco Müller, Hannover</a> (Einzelinhaber)</td>
+<td>Landingpage und je eine Seite für WEG, SEV und Miethaus; Notfall-Telefon, „Problem melden“</td>
+<td>„persönlich betreut vom Inhaber“, § 26a, VDIV, Links zu Bewertungen</td>
+<td>Keine Preise; nimmt derzeit keine neuen WEGs an (Warteliste bis Anfang 2027)</td>
+</tr>
+<tr>
+<td><a href="https://everize.de/kleine-weg/" target="_blank" rel="noopener">Everize, Chemnitz</a></td>
+<td>Segmentseite „Kleine WEG“ ab 2 Einheiten, eigene Seiten für SEV und „Verwaltung wechseln“</td>
+<td>Herkunftsgeschichte („von Eigentümern, für Eigentümer“), feste Durchwahl mit Vertretung bei Urlaub und Krankheit, Ablauf in 5 Schritten, getrennte E-Mail-Adressen für Neu- und Bestandskunden</td>
+<td>Keine Preise; „Termin buchen“ verlinkt nur auf die Kontaktseite</td>
+</tr>
+<tr>
+<td><a href="https://nhr-hausverwaltungen.de/" target="_blank" rel="noopener">NHR, Heidenheim</a> (Neugründung, 2 Personen)</td>
+<td>One-Pager, casavi-Login im Footer</td>
+<td>Kurzbiografien mit Qualifikation, VDIV, vier vorformulierte Tagesordnungspunkte für den Wechsel</td>
+<td>Keine Preise, keine FAQ, keine Antwortzusage; Floskeln wie „absolute Kundenzufriedenheit“</td>
+</tr>
+<tr>
+<td><a href="https://sued-bayern-hv.de/" target="_blank" rel="noopener">Süd-Bayern, Rosenheim</a></td>
+<td>Eine Leistungsseite (nur WEG), 33 Ortsseiten</td>
+<td>Preis „ab 20 EUR netto“, WEG-Größe in Klassen im Formular, 15 FAQ</td>
+<td>Keine Angaben zu § 26a, § 34c oder Versicherung im Text; Team- und Inhaberbilder laut Dateinamen „AI Generated“; mehrere Ratgeberartikel stehen auf „Ratgeber folgt“</td>
+</tr>
+<tr>
+<td><a href="https://www.schussental-immo.de/" target="_blank" rel="noopener">Schussental, Ravensburg</a></td>
+<td>Mehrseitig, mit Bereichen „Einzugsgebiete“ und „Praxisbeispiele“</td>
+<td>§ 26a, VDIV-BW, Antwort in 24 h, Fallstudie einer WEG mit 12 Einheiten</td>
+<td>Keine Teamseite; „Objektbild folgt“</td>
+</tr>
+<tr>
+<td><a href="https://breuer-bbs.de/hausverwaltung/" target="_blank" rel="noopener">Breuer, Stuttgart</a></td>
+<td>Hausverwaltung, Beratung, Shop, Vita</td>
+<td>Nische „bis zu 15 Wohneinheiten“, offene Bürozeiten</td>
+<td>Bauchladen verwässert die Positionierung; keine Nachweise</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die starken Beispiele teilen vier Merkmale: <strong>Inhaber mit Name, Qualifikation und Foto</strong>, ein <strong>konkretes Einzugsgebiet</strong>, ein <strong>Abschnitt zum Verwalterwechsel mit Ablauf und Dauer</strong> und eine <strong>feste Antwortzusage</strong>. Die schwachen fallen durch Floskeln, KI- oder Platzhalterbilder, „folgt“-Seiten, tote Links und Bauchladen-Angebote auf. Ein Beraterbeitrag im VDIV-Magazin stützt das. Floskeln wie „kompetent, zuverlässig, persönlich“ helfen nicht; die Website soll als Filter Objektgrößen und Aufgaben nennen, Fallbeispiele zeigen und Anfragen schrittweise abfragen. Nach einem solchen Relaunch kamen in vier Monaten <strong>18 konkrete WEG-Anfragen, davon 3 passende mit je rund 50 Einheiten</strong> <span class="tag tag-berater">Berater, Einzelfall</span> (<a href="https://vdiv.de/publikationen/magazine/detail/gezielte-kundengewinnung" target="_blank" rel="noopener">VDIV-Magazin, „Gezielte Kundengewinnung“</a>). Einen Ausblick auf die Teamphase gibt LIKKA, gegründet 2015, mit 4 Standorten und über 2.500 Einheiten: Teamseite mit namentlich genannter Vertriebsleitung, eigene Seite <code>/verwaltung-wechseln</code>, Magazin, Rechner, Karriere, DE/EN (<a href="https://www.likka-immobilien.de/" target="_blank" rel="noopener">likka-immobilien.de</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Häufig, kaum differenzierend</th>
+<th>Differenzierend, weil konkret und prüfbar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>„persönlich, zuverlässig, transparent“</td>
+<td>Zielsegment mit Zahl: „WEGs mit 3–20 Einheiten im Landkreis X“</td>
+</tr>
+<tr>
+<td>„digital“</td>
+<td>Antwortfrist mit Zahl, benannte Vertretungsregelung</td>
+</tr>
+<tr>
+<td>„fester Ansprechpartner“</td>
+<td>Wechselablauf mit Dauer, offene Kapazitätsangabe</td>
+</tr>
+<tr>
+<td>„Eigentümergemeinschaften jeder Größe“</td>
+<td>Preis-Startwert, Fallbeispiel, Versicherung mit Deckung, Kontentrennung</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="phase-1-startet-mit-neun-fertigen-seiten-und-einem-filter">Phase 1 startet mit neun fertigen Seiten und einem Filter</h2>
+<p>Der gesamte Abschnitt ist <span class="tag tag-ableitung">Ableitung</span>: eine Synthese aus den kleinen Vorbildern, den Agenturempfehlungen (<a href="https://www.wai-agency.de/webdesign/hausverwalter/" target="_blank" rel="noopener">WAI Agency, Anbieter</a>; <a href="https://hausverwaltung-webdesign.de/" target="_blank" rel="noopener">hausverwaltung-webdesign.de, Anbieter</a>), dem Formular der VDIV-Verwaltersuche und den Rechtsquellen. Vor dem ersten Text steht die Entscheidung über das Zielsegment. Rechtlich ist sie zweitrangig, weil § 34c alle drei Verwaltungsarten abdeckt. Für den Filter ist sie entscheidend.</p>
+<pre><code>Verwaltungsart noch offen?
+   │
+   ├── WEG-Fokus ─────────► Zielgruppe Beirat + Versammlung; § 26a-Zertifizierung ist fast
+   │                         Pflichtargument; Wechselseite und Unterlagen für die Versammlung zentral
+   │
+   ├── Miet/SEV-Fokus ────► Einzelentscheider (Kapitalanleger, Vermieter); Kanäle Makler,
+   │                         Haus &amp; Grund, lokale Suche; § 26a ist hier kein Argument
+   │
+   └── Kombination ───────► [Ableitung, Empfehlung als Ausgangsbasis]
+                             kleine WEGs, die die Großen abgeben, + SEV für deren Kapitalanleger,
+                             in einem festen Radius um das Büro
+</code></pre>
+<pre><code>Startseite  /
+│   lange Landingpage: Zielsegment + Region, Leistungen, Nachweise,
+│   Inhaber, Wechsel in 4 Schritten, Preisrahmen (optional), FAQ-Auszug, CTA
+│
+├── /weg-verwaltung
+├── /miet-und-sondereigentumsverwaltung   (SEV als eigener Abschnitt mit H2)
+├── /verwalterwechsel                     (Ablauf, Fristen, Unterlagen, Formular)
+├── /ueber-mich                           (Werdegang, Nachweise, Weiterbildung)
+├── /faq
+├── /kontakt                              (Telefon mit Zeiten, Formular, Anfahrt)
+├── /impressum                            (mit § 34c- und Versichererangaben)
+└── /datenschutz
+
+vorbereitet, live mit dem ersten Mandat:
+├── /schaden-melden                       (Was ist ein Notfall? Notfallnummern, Formular)
+└── „Kundenportal“-Link in der Kopfzeile  (Login der Verwaltungssoftware)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Seite</th>
+<th>Aufgabe</th>
+<th>Muss enthalten</th>
+<th>Vorbild</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Startseite</td>
+<td>Filter, Vertrauen, CTA (Call to Action, Handlungsaufforderung)</td>
+<td>siehe Blockreihenfolge unten</td>
+<td>Jaeger, Everize, Marco Müller</td>
+</tr>
+<tr>
+<td>WEG-Verwaltung</td>
+<td>Suche „WEG-Verwaltung [Ort]“, den Beirat überzeugen</td>
+<td>Leistungen gegliedert nach kaufmännisch, technisch und organisatorisch; § 26a-Hinweis; Ablauf der Versammlung; Leistungsverzeichnis als PDF</td>
+<td>Gliederung wie Süd-Bayern; Gerstel</td>
+</tr>
+<tr>
+<td>Miet- und SE-Verwaltung</td>
+<td>Kapitalanleger, Vermieter</td>
+<td>Leistungen der Mietverwaltung; SEV-Abschnitt (Mieterwechsel, Nebenkosten, Abstimmung mit der WEG-Verwaltung); Vergütungslogik</td>
+<td>Jaeger (gemeinsame Seite), Marco Müller (getrennte Seiten)</td>
+</tr>
+<tr>
+<td>Verwalterwechsel</td>
+<td>häufigster Anlass für eine Anfrage</td>
+<td>rechtlich korrekte Fakten (Abberufung jederzeit, Vertragsende spätestens 6 Monate danach); Ablauf mit Dauer; Checkliste für den Beirat; mehrstufiges Formular</td>
+<td>Jaeger, NHR (vorformulierte TOPs), dotega-Infopaket, Matera-Formular</td>
+</tr>
+<tr>
+<td>Über mich</td>
+<td>Vertrauen ohne Track Record (ohne nachweisbare Erfolge)</td>
+<td>echtes Foto; Werdegang in Jahren und Einheiten; Qualifikation; Weiterbildung (Verweisziel nach § 11 MaBV); Vertretungsregelung</td>
+<td>Everize (Vertretung)</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td>Standardfragen am Telefon vorwegnehmen; Futter für die KI-Suche</td>
+<td>Kosten, Wechselaufwand, § 26a, Einzugsgebiet, Verbleib der Gelder, Dauer bis zum Angebot</td>
+<td>Jaeger (7 Fragen), Süd-Bayern (15)</td>
+</tr>
+<tr>
+<td>Kontakt</td>
+<td>Erreichbarkeit belegen</td>
+<td>Telefon mit Sprechzeiten als Click-to-Call (Anruf per Antippen); E-Mail; Formular; Antwortfrist</td>
+<td>Emeria und TREUREAL nennen Sprechzeiten</td>
+</tr>
+<tr>
+<td>Impressum, Datenschutz</td>
+<td>Pflicht</td>
+<td>siehe rechtliche Checkliste</td>
+<td>IHK-Muster</td>
+</tr>
+<tr>
+<td>Schaden melden (ab dem 1. Mandat)</td>
+<td>Bestandskunden; Lücke bei den Großen</td>
+<td>Was ist ein Notfall? Notfallnummern; Formular mit Foto-Upload; Portal-Link</td>
+<td>Schmidt &amp; Bethge, Marco Müller</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die SEV bekommt zunächst einen eigenen Abschnitt auf der gemeinsamen Seite. Eine eigene SEV-Seite lohnt sich erst, wenn Kapitalanleger bewusst als Nische bedient werden <span class="tag tag-widerspruch">Widerspruch</span>. Die Notizen empfehlen hier Unterschiedliches: Der Benchmark der Großen sieht in einer SEV-Seite eine Nische mit wenig Konkurrenz, die Auswertung der Kleinen hält eine gemeinsame Seite für ausreichend.</p>
+<p><strong>Startseite, Blockreihenfolge [Ableitung]</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Block</th>
+<th>Inhalt</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Kopfbereich</td>
+<td>z. B. „WEG-Verwaltung für Gemeinschaften mit 3–20 Einheiten im Landkreis X“, CTA „Angebot anfordern“, Telefon</td>
+<td>Filter statt Floskel (<a href="https://vdiv.de/publikationen/magazine/detail/gezielte-kundengewinnung" target="_blank" rel="noopener">VDIV-Magazin, Berater</a>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Für wen wir passen und für wen nicht</td>
+<td>Objektgrößen, Region, Verwaltungsarten, ggf. freie Kapazität</td>
+<td>Marco Müller zeigt, dass auch ein Aufnahmestopp offen kommuniziert werden kann</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leistungen</td>
+<td>zwei Kacheln: WEG sowie Miete/SEV</td>
+<td>gemeinsamer Kern aller Großen</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Nachweis-Block</td>
+<td>siehe Formulierungen unten</td>
+<td>Prüfliste von Haus &amp; Grund</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Inhaber</td>
+<td>echtes Foto, Name, Werdegang</td>
+<td>KI-Bilder schaden in einem Vertrauensgeschäft (Süd-Bayern)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Wechsel in 4 Schritten</td>
+<td>Ablauf, Dauer, Link zur Wechselseite</td>
+<td>Jaeger, Everize</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Preisrahmen (optional)</td>
+<td>„ab“-Wert, Spanne, Einflussfaktoren; gegenüber Verbrauchern brutto</td>
+<td>Differenzierer; PAngV</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FAQ-Auszug</td>
+<td>3–5 Fragen</td>
+<td>Telefonentlastung</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Abschluss-CTA</td>
+<td>Formular, Telefon, Antwortfrist</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nachweis-Block: präzise Formulierungen</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nachweis</th>
+<th>Formulierung</th>
+<th>Achtung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erlaubnis</td>
+<td>„Erlaubnis nach § 34c Abs. 1 S. 1 Nr. 4 GewO (Wohnimmobilienverwalter), Aufsichtsbehörde: …“ (<a href="https://www.ihk.de/nordschwarzwald/recht/recht/erlaubnisse-und-registrierungen/immobilienmakler-bautraeger-hausverwalter/internet-impressum-4490584" target="_blank" rel="noopener">IHK Nordschwarzwald</a>)</td>
+<td>Keine Begriffe wie „Siegel“, „staatlich geprüft“ oder „Sachkunde nachgewiesen“; eine Sachkundeprüfung für die Erlaubnis gibt es nicht</td>
+</tr>
+<tr>
+<td>Zertifizierung</td>
+<td>„Zertifizierter Verwalter nach § 26a WEG (IHK-Prüfung)“ oder „gleichgestellt nach § 7 ZertVerwV als …“</td>
+<td>Nur für die WEG-Verwaltung. Ob die Firma die Bezeichnung führen darf, richtet sich nach § 8 ZertVerwV</td>
+</tr>
+<tr>
+<td>Versicherung</td>
+<td>„Vermögensschadenhaftpflicht bei [Versicherer, Anschrift], Geltungsbereich Deutschland, Deckung 500.000 € je Fall / 1 Mio. € pro Jahr“</td>
+<td>Mindestdeckung nach § 15 MaBV; höhere Summen nur nennen, wenn tatsächlich versichert</td>
+</tr>
+<tr>
+<td>Konten</td>
+<td>„Hausgelder auf getrennten Konten je WEG bei [Bank]“</td>
+<td>Nur, wenn es tatsächlich so umgesetzt ist</td>
+</tr>
+<tr>
+<td>Verband</td>
+<td>VDIV-Logo</td>
+<td>Nur während der Mitgliedschaft (<a href="https://vdiv.de/vdiv/profil/satzung" target="_blank" rel="noopener">VDIV-Satzung</a>)</td>
+</tr>
+<tr>
+<td>Weiterbildung</td>
+<td>„Weiterbildung nach § 34c Abs. 2a GewO: [Kurse, Stunden]“</td>
+<td>Nur nachgewiesene Stunden nennen</td>
+</tr>
+<tr>
+<td>Erreichbarkeit</td>
+<td>„Antwort werktags innerhalb von 24 Stunden“</td>
+<td>Nur, wenn das solo im Alltag haltbar ist</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Anfrageformular, drei Schritte [Ableitung]</strong> nach dem Muster von Matera (<a href="https://matera.eu/de/hausverwaltung-angebot-anfragen" target="_blank" rel="noopener">Formular</a>) und dem Formular der VDIV-Verwaltersuche (Verwaltungsbeginn, Verwaltungsart, Einheiten, Eigentümerstruktur, Objektadresse) (<a href="https://vdiv.de/immobilienverwaltung/verwaltersuche" target="_blank" rel="noopener">VDIV</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>Felder</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Anliegen</td>
+<td>Verwalterwechsel / neue WEG (Bauträger) / Mietverwaltung / SEV / Anderes</td>
+<td>Wechsel als erste Option, wie bei Matera</td>
+</tr>
+<tr>
+<td>2 Objekt</td>
+<td>Verwaltungsart; Einheiten in Klassen (z. B. unter 4 / 4–9 / 10–20 / 21–50 / über 50); PLZ und Ort; gewünschter Beginn; Rolle (Beirat, Eigentümer, Vermieter, Bauträger); Termin der nächsten Versammlung</td>
+<td>Sofort gegen Mindestgröße und Region prüfen; der Versammlungstermin zeigt, bis wann das Angebot vorliegen muss</td>
+</tr>
+<tr>
+<td>3 Kontakt</td>
+<td>Name, Telefon, E-Mail; optional „Wie sind Sie auf uns aufmerksam geworden?“</td>
+<td>Ab dem ersten Tag messen, woher die Anfragen kommen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Optionale Felder kennzeichnen (Datenminimierung). Als Spamschutz einen Honeypot oder ein EU-Captcha ohne Cookies verwenden. Antworten Telefon oder Rückruf, bleiben sie für oft ehrenamtliche, ältere Beiräte wahrscheinlich wichtig. Eine Terminbuchung passt eher <strong>nach</strong> dem Formular als an seiner Stelle <span class="tag tag-ableitung">Ableitung, ohne Beleg</span>. Zum Launch kommt ein Google Business Profile am echten Bürostandort mit exaktem Firmennamen hinzu. Für alle Inhalte gilt: Keine Seite geht halbfertig live, denn „Ratgeber folgt“ und Links auf „#“ wirken bei einer Neugründung doppelt negativ.</p>
+<h2 id="die-website-wachst-in-drei-phasen-mit-dem-bestand">Die Website wächst in drei Phasen mit dem Bestand</h2>
+<p>Keine Quelle liefert einen expliziten Phasenplan für Websites von Hausverwaltungen. Die Paketstufen der Branchenagenturen (bei haus8 „Fundament“, „Sichtbarkeit“, „Komplettsystem“, <a href="https://haus-8.de/website-hausverwaltung/" target="_blank" rel="noopener">haus-8.de, Anbieter</a>) und die Preisstufen der Portalsoftware zeigen aber die übliche Ausbaulogik. Der folgende Plan ist <span class="tag tag-ableitung">Ableitung</span>.</p>
+<pre><code>Phase 1  Launch, solo, 0 Mandate
+   Website = Visitenkarte + Filter: 9 Seiten, GBP, Formular, eigene Domain
+        │
+        ▼  Auslöser: erstes Mandat
+Phase 1b Bestandskunden-Service
+   + Seite „Schaden melden“, Kundenportal-Link, Notfallnummern im Hausaushang
+        │
+        ▼  Auslöser: ca. 50–300 Einheiten, erste zufriedene Kunden
+Phase 2  Beweise sammeln
+   + Fallbeispiele, Bewertungen, Infopaket für Beiräte, ggf. Terminbuchung,
+     ggf. echte Ortsseiten
+        │
+        ▼  Auslöser: 2–4 Akquise-Mitarbeiter
+Phase 3  Team und Kanäle
+   + Teamseite, Formular-Routing, Unterlagenbereich, Segmentseiten,
+     Partnerseite Makler/Bauträger, CRM mit Quellenfeld
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Website-Bausteine</th>
+<th>Technik und Tools</th>
+<th>Budget (Größenordnung)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 Launch</strong></td>
+<td>9 Seiten wie oben; GBP</td>
+<td>Baukasten mit DE-Hosting oder WordPress auf DE-Hosting; lokale Schriften; EU-Spamschutz; eigene Domain mit SPF, DKIM und DMARC</td>
+<td>Eigenbau ca. 150–500 € im ersten Jahr; Freelancer 1.000–5.000 €; Branchenagentur ca. 2.000–3.500 € + 50–80 €/Monat <span class="tag tag-anbieter">Anbieter</span></td>
+</tr>
+<tr>
+<td><strong>1b erstes Mandat</strong></td>
+<td>Schaden/Notfall-Seite; Portal-Link</td>
+<td>Verwaltungssoftware mit Portal, Einstieg ca. 29–150 €/Monat <span class="tag tag-anbieter">Anbieter</span></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>2 erste Kunden</strong></td>
+<td>anonymisierte Fallbeispiele (nur mit Zustimmung des Auftraggebers); Google-Bewertungen mit Prüfhinweis nach § 5b UWG; ausgebaute FAQ; Infopaket für Beiräte; ggf. Terminbuchung; ggf. Ortsseiten mit echtem Bezug</td>
+<td>Terminbuchung mit DE-Hosting 0–10 €/Monat <span class="tag tag-anbieter">Anbieter</span></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>3 Team</strong></td>
+<td>siehe nächste Tabelle</td>
+<td>CRM: HubSpot Starter 7–20 € pro Platz und Monat, Pipedrive 14–79 € pro Nutzer und Monat <span class="tag tag-anbieter">Anbieter</span>; Wartungsvertrag 50–150 €/Monat</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Zur Frage, ob die Notfallseite schon in Phase 1 gehört, empfehlen die Notizen Unterschiedliches <span class="tag tag-widerspruch">Widerspruch</span>. Die Technik-Notiz nimmt sie in Phase 1 auf, die Auswertung der kleinen Verwaltungen erst mit dem ersten Bestand. Vor dem ersten Mandat hat niemand einen Schaden zu melden. Deshalb: in Phase 1 vorbereiten, mit der ersten Objektübernahme veröffentlichen.</p>
+<p><strong>Phase 3: was sich mit 2–4 Akquise-Mitarbeitern ändert [Ableitung, wo nicht anders belegt]</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Zweck</th>
+<th>Achtung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teamseite mit Foto, Rolle, Zuständigkeit (Region oder Segment) und Direktkontakt</td>
+<td>jede Akquiseperson bekommt ein Gesicht</td>
+<td>Für Mitarbeiterfotos ist eine schriftliche Einwilligung nötig; sie ist widerruflich (<a href="https://cms.law/de/deu/legal-updates/mitarbeiterfotos-im-netz-bag-will-es-schriftlich" target="_blank" rel="noopener">CMS zu BAG 8 AZR 1010/13</a>)</td>
+</tr>
+<tr>
+<td>„Wer betreut Sie nach Vertragsschluss?“</td>
+<td>das Kernversprechen „fester Ansprechpartner“ schützen</td>
+<td>Die Übergabe von der Akquise an den Verwalter transparent machen (vgl. Everize: Durchwahl plus Vertretung)</td>
+</tr>
+<tr>
+<td>Routing (Weiterleitung) der Formularanfragen nach Art, Einheiten und PLZ</td>
+<td>Anfrage landet bei der richtigen Person, weniger Rückfragen</td>
+<td>Belegt nur als Beraterempfehlung zur schrittweisen Abfrage <span class="tag tag-berater">Berater</span></td>
+</tr>
+<tr>
+<td>Unterlagenbereich: Leistungsverzeichnis, Muster-Angebot, Referenzliste, § 26a-Nachweis</td>
+<td>Nach dem Gespräch einen Link schicken statt Anhänge</td>
+<td>Angebote datieren und vergleichbar halten, sonst steigt das Anfechtungsrisiko (<a href="https://kanzlei-herfurtner.de/verwalterwechsel/" target="_blank" rel="noopener">Kanzlei Herfurtner</a>)</td>
+</tr>
+<tr>
+<td>Segment-Landingpages: kleine WEG, SEV für Kapitalanleger, Erstverwaltung für Bauträger</td>
+<td>aktive Segmente bewerben</td>
+<td>Pro Segment, nicht pro Person (Muster von Everize)</td>
+</tr>
+<tr>
+<td>Kampagnen-URLs mit UTM-Parametern (Kennzeichnung der Herkunft im Link) je Person oder Partner; Pflichtfeld „Quelle“ im CRM</td>
+<td>messen, ob SEO, Ads, Makler oder Empfehlungen Mandate bringen</td>
+<td>Erfolgsmaß sind qualifizierte Mandatsanfragen, nicht Klicks (<a href="https://blckalpaca.at/de/services/seo-hausverwaltung" target="_blank" rel="noopener">BLCK ALPACA, Anbieter</a>)</td>
+</tr>
+<tr>
+<td>Partnerseite für Makler und Bauträger</td>
+<td>B2B-Empfehlungskanal; Ablauf der Übergabe bei Neubau-WEGs</td>
+<td>Keine Provisionen an Steuerberater (§ 9 StBerG); Prämien an Makler gesondert prüfen</td>
+</tr>
+<tr>
+<td>Google Business Profile</td>
+<td>lokale Sichtbarkeit</td>
+<td>Ein Profil je echtem Standort; <strong>keine Profile für einzelne Angestellte</strong> (<a href="https://support.google.com/business/answer/3038177?hl=de" target="_blank" rel="noopener">Google</a>)</td>
+</tr>
+<tr>
+<td>Firmenbezeichnung „zertifizierter Verwalter“</td>
+<td>Verkaufsargument erhalten</td>
+<td>Neu prüfen, sobald Beschäftigte unmittelbar WEG-Aufgaben übernehmen (<a href="https://www.gesetze-im-internet.de/zertverwv/__8.html" target="_blank" rel="noopener">§ 8 ZertVerwV</a>)</td>
+</tr>
+<tr>
+<td>Weiterbildung der Mitarbeiter</td>
+<td>Pflicht nach § 34c Abs. 2a GewO für „unmittelbar mitwirkende Beschäftigte“</td>
+<td>Ob reine Akquise-Mitarbeiter darunter fallen, ist offen; die IHK fragen</td>
+</tr>
+<tr>
+<td>Schwellenwerte</td>
+<td>Der VSBG-Hinweis ist Pflicht ab mehr als 10 Beschäftigten am 31.12. des Vorjahres (<a href="https://www.gesetze-im-internet.de/vsbg/__36.html" target="_blank" rel="noopener">§ 36 VSBG</a>). Das BFSG kann ab 10 Beschäftigten greifen, wenn Online-Dienste für Verbraucher angeboten werden (<a href="https://www.gesetze-im-internet.de/bfsg/__2.html" target="_blank" rel="noopener">§ 2 BFSG</a>)</td>
+<td>Gründer plus 4 Akquise-Mitarbeiter sind 5 Beschäftigte, also unter beiden Schwellen. Mit zusätzlichem Verwaltungspersonal rücken sie näher</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fur-den-start-reichen-150-bis-5000-euro-technik">Für den Start reichen 150 bis 5.000 Euro Technik</h2>
+<p>Website-Pakete, die mit einer Hausverwaltungssoftware gebündelt sind, wurden nicht gefunden. Die Softwareanbieter liefern Portal und App, die Website bleibt ein eigenes Produkt. Auch Branchenagenturen binden die Software meist nur per Link und E-Mail-Weiterleitung in deren Ticketsystem an, nicht über eine API (Programmierschnittstelle) (<a href="https://haus-8.de/website-hausverwaltung/" target="_blank" rel="noopener">haus-8.de, Anbieter</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bauweg</th>
+<th>Kosten</th>
+<th>Passt, wenn</th>
+<th>Haken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baukasten mit DE-Hosting: IONOS MyWebsite 10–15 €/Monat, Jimdo 11–45 €/Monat (<a href="https://www.tooltester.com/de/homepage-baukasten/" target="_blank" rel="noopener">tooltester</a>)</td>
+<td>ca. 120–540 €/Jahr plus eigene Zeit</td>
+<td>der Gründer selbst pflegt und wenig Sonderfunktionen braucht</td>
+<td>Plattformbindung; die Preisseite hat teils einen Stand von 02/2023</td>
+</tr>
+<tr>
+<td>US-Baukasten: Wix 14–34 €, Squarespace 12–32 €, Webflow 16–35 $ pro Monat</td>
+<td>ähnlich</td>
+<td>Designvorlagen wichtig sind</td>
+<td>Datenübermittlung in die USA; das EU-US Data Privacy Framework liegt dem EuGH vor (C-703/25 P) (<a href="https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251201-european-court-of-justice-to-review-challenge-to-eu-us-data-privacy-framework" target="_blank" rel="noopener">WilmerHale</a>)</td>
+</tr>
+<tr>
+<td>WordPress auf DE-Hosting</td>
+<td>Hosting plus Wartung ab ca. 35 €/Monat (<a href="https://www.hosttest.de/artikel/wordpress-wartungsvertrag" target="_blank" rel="noopener">hosttest</a>)</td>
+<td>Erweiterungen wie Formular-Routing später nötig werden</td>
+<td>laufende Updates, Plugin-Inkompatibilitäten</td>
+</tr>
+<tr>
+<td>Freelancer</td>
+<td>1.000–5.000 €, 50–100 €/h (<a href="https://www.experte.de/homepage-erstellen/erstellen-lassen" target="_blank" rel="noopener">experte.de</a>)</td>
+<td>Texte stehen und nur Design und Umsetzung gekauft werden</td>
+<td>schwankende Qualität</td>
+</tr>
+<tr>
+<td>Branchenagentur</td>
+<td>haus8 „Fundament“ 3.490 € + 79 €/Monat (5–8 Seiten, QR-Mängelmelder); hausverwaltung-webdesign.de ab 1.950 €; WAI ab 1.000 / 2.500 / 5.000 € <span class="tag tag-anbieter">Anbieter, teils widersprüchlich</span></td>
+<td>wenig Zeit verfügbar ist; Branchenbausteine kommen fertig mit</td>
+<td>im ersten Jahr etwa 10- bis 30-mal so teuer wie der Eigenbau <span class="tag tag-ableitung">Ableitung</span>; Domain und DNS auf den eigenen Namen registrieren</td>
+</tr>
+<tr>
+<td>Statische Seite oder Eigenentwicklung</td>
+<td>keine Preisquelle gefunden</td>
+<td>Inhalte sich selten ändern und ein Entwickler verfügbar ist</td>
+<td>ein Nicht-Entwickler kann sie nicht selbst pflegen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei der Verwaltungssoftware mit Portal gibt es zwei Preiswelten. Die Angaben stammen überwiegend vom Vergleichsportal Geniefy, das nach eigener Angabe Partner vieler gelisteter Anbieter ist (<a href="https://www.geniefy.de/vergleich/hausverwaltungssoftware-2026" target="_blank" rel="noopener">Geniefy</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lösung</th>
+<th>Typ</th>
+<th>Preis <span class="tag tag-anbieter">Anbieter</span></th>
+<th>Einordnung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Win-CASA</td>
+<td>ERP-Einstieg</td>
+<td>Starter 29 €/Monat bis 100 Einheiten; Portal als Zusatz</td>
+<td>passt für Phase 1–2</td>
+</tr>
+<tr>
+<td>Scalara</td>
+<td>ERP</td>
+<td>Gründerabo 149 €/Monat bis 100 Einheiten (erstes Jahr)</td>
+<td>passt für Phase 1–2</td>
+</tr>
+<tr>
+<td>iDWELL</td>
+<td>ERP mit Mieter-App</td>
+<td>149 €/Monat bis 500 Einheiten</td>
+<td></td>
+</tr>
+<tr>
+<td>Immoware24</td>
+<td>Cloud-ERP mit Portal und Online-Versammlung</td>
+<td>auf Anfrage, 12 Monate Mindestlaufzeit (<a href="https://www.immoware24.de/preise/" target="_blank" rel="noopener">immoware24</a>)</td>
+<td></td>
+</tr>
+<tr>
+<td>etg24</td>
+<td>Portal und Kommunikation, Notfallformular mit SMS</td>
+<td><span class="tag tag-widerspruch">Widerspruch</span>: Basis 0 € (<a href="https://www.softguide.de/programm/etg24" target="_blank" rel="noopener">softguide, 02/2025</a>) oder 90 €/Monat (Geniefy, 11/2026)</td>
+<td>direkt beim Anbieter prüfen</td>
+</tr>
+<tr>
+<td>casavi</td>
+<td>Kommunikationsplattform, kein Buchhaltungs-ERP</td>
+<td>Core S 219 €/Monat bis 500 Einheiten; eigenes Branding als Zusatzmodul 199 €/Monat (<a href="https://casavi.com/de/preise/" target="_blank" rel="noopener">casavi</a>)</td>
+<td>bei 100 Einheiten über 2 € pro Einheit und Monat, also für den Start zu groß <span class="tag tag-ableitung">Ableitung</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Datenschutzfreundliche Grundausstattung</th>
+<th>Empfehlung</th>
+<th>Grund</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hosting</td>
+<td>Deutschland oder EU</td>
+<td>AVV (Auftragsverarbeitungsvertrag) einfacher, kein DPF-Risiko</td>
+</tr>
+<tr>
+<td>Schriften</td>
+<td>lokal einbinden</td>
+<td>LG München I sprach 100 € Schadensersatz für dynamisch eingebundene Google Fonts zu (<a href="https://www.dr-datenschutz.de/schadensersatz-urteil-google-fonts-und-die-dsgvo/" target="_blank" rel="noopener">Dr. Datenschutz</a>)</td>
+</tr>
+<tr>
+<td>Karte</td>
+<td>statisches Bild oder Zwei-Klick-Lösung</td>
+<td>Drittinhalte brauchen in der Regel eine Einwilligung (<a href="https://www.ihk.de/regensburg/fachthemen/recht/online-recht-und-datenschutz/eu-datenschutzgrundverordnung/anforderungen-an-websites-nach-der-ds-gvo-4158848" target="_blank" rel="noopener">IHK Regensburg</a>)</td>
+</tr>
+<tr>
+<td>Spamschutz</td>
+<td>Honeypot oder EU-Captcha ohne Cookies, z. B. Friendly Captcha <span class="tag tag-anbieter">Anbieter</span> (<a href="https://friendlycaptcha.com/privacy/gdpr/" target="_blank" rel="noopener">Friendly Captcha</a>)</td>
+<td>kein reCAPTCHA</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>keine oder nur serverseitige Logfile-Statistik</td>
+<td>Auch cookieloses Tracking ist nicht sicher einwilligungsfrei; selbst Matomo empfiehlt eine Einwilligung <span class="tag tag-snippet">Snippet</span></td>
+</tr>
+<tr>
+<td>Consent-Banner (Einwilligungsbanner)</td>
+<td>nur, wenn einwilligungspflichtige Dienste eingesetzt werden</td>
+<td><a href="https://www.ihk.de/regensburg/fachthemen/recht/online-recht-und-datenschutz/eu-datenschutzgrundverordnung/anforderungen-an-websites-nach-der-ds-gvo-4158848" target="_blank" rel="noopener">IHK Regensburg</a></td>
+</tr>
+<tr>
+<td>Schadensmeldungen</td>
+<td>direkt ins Portal oder Ticketsystem bzw. über einen Formulardienst mit EU-Hosting; nicht als unverschlüsselte E-Mail</td>
+<td>Fotos und Namen sind personenbezogen <span class="tag tag-ableitung">Ableitung</span></td>
+</tr>
+<tr>
+<td>E-Mail</td>
+<td>eigene Domain; SPF, DKIM, DMARC (zuerst mit p=none)</td>
+<td>Unter 5.000 Mails pro Tag keine Pflicht (<a href="https://certified-senders.org/wp-content/uploads/2026/01/e-mail-authentifizierung-schutzschild-domain-whitepaper-eco-ddv.pdf" target="_blank" rel="noopener">eco/CSA</a>), schützt aber vor gefälschten Zahlungsaufforderungen an Eigentümer <span class="tag tag-ableitung">Ableitung</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rechtliche-checkliste-pflicht-pflicht-unter-bedingung-empfehlung">Rechtliche Checkliste: Pflicht, Pflicht unter Bedingung, Empfehlung</h2>
+<p>Diese Checkliste ist <strong>keine Rechtsberatung</strong>, sondern eine Rechercheübersicht. Gesetzestexte wurden am 01.12.2026 auf gesetze-im-internet.de abgerufen; die Seite pflegt Änderungen teils verzögert ein. Status: <strong>P</strong> = Pflicht, <strong>B</strong> = Pflicht nur unter Bedingung, <strong>E</strong> = Empfehlung.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Element</th>
+<th>Status</th>
+<th>Grundlage</th>
+<th>Bedingung oder Ausnahme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Impressum: Name/Firma, Rechtsform, Anschrift, Vertretungsberechtigte, E-Mail, Register, USt-IdNr.</td>
+<td><span class="status status-p">P</span></td>
+<td><a href="https://www.gesetze-im-internet.de/ddg/__5.html" target="_blank" rel="noopener">§ 5 DDG</a> (seit 14.05.2024 statt TMG)</td>
+<td>keine Größenausnahme; spätestens 2 Klicks entfernt (<a href="https://www.ihk.de/hanau/recht/rechtsgebiete/internetrecht/pflichtangaben-im-internet-impressum-6981984" target="_blank" rel="noopener">IHK Hanau</a>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Erlaubnis nach § 34c GewO und Aufsichtsbehörde (Name, Anschrift)</td>
+<td><span class="status status-p">P</span></td>
+<td>§ 5 Abs. 1 Nr. 3 DDG; <a href="https://www.gesetze-im-internet.de/dlinfov/__2.html" target="_blank" rel="noopener">§ 2 DL-InfoV</a></td>
+<td>nach einem Umzug die neu zuständige Behörde angeben</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Telefonnummer</td>
+<td><span class="status status-p">P</span></td>
+<td>§ 2 Abs. 1 Nr. 2 DL-InfoV</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Berufshaftpflicht: Versicherer, Anschrift, räumlicher Geltungsbereich</td>
+<td><span class="status status-p">P</span><span class="status-note">(Auslegung)</span></td>
+<td>§ 2 Abs. 1 Nr. 11 DL-InfoV; <a href="https://www.ihk.de/nordschwarzwald/recht/recht/erlaubnisse-und-registrierungen/immobilienmakler-bautraeger-hausverwalter/internet-impressum-4490584" target="_blank" rel="noopener">IHK Nordschwarzwald</a></td>
+<td>Deckungssumme nicht nötig</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kammer, Berufsbezeichnung, berufsrechtliche Regelungen (§ 34c GewO, MaBV, mit Link)</td>
+<td><span class="status status-e">E</span></td>
+<td>§ 5 Abs. 1 Nr. 5 DDG, Anwendbarkeit umstritten</td>
+<td>von der IHK empfohlen</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Datenschutzerklärung, HTTPS, datensparsames Kontaktformular</td>
+<td><span class="status status-p">P</span></td>
+<td>Art. 13 DSGVO; <a href="https://www.ihk.de/regensburg/fachthemen/recht/online-recht-und-datenschutz/eu-datenschutzgrundverordnung/anforderungen-an-websites-nach-der-ds-gvo-4158848" target="_blank" rel="noopener">IHK Regensburg</a></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Einwilligung vor nicht notwendigen Cookies und Drittdiensten</td>
+<td><span class="status status-b">B</span></td>
+<td>§ 25 TDDDG</td>
+<td>nur, wenn solche Dienste eingesetzt werden</td>
+</tr>
+<tr>
+<td>8</td>
+<td>AVV mit Hoster, Formular-, Termin-, CRM- und Portalanbieter sowie Agentur</td>
+<td><span class="status status-p">P</span><span class="status-note">bei Datenzugriff</span></td>
+<td>Art. 28 DSGVO</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Portal: Rollenkonzept, TOM (technische und organisatorische Maßnahmen), Verarbeitungsverzeichnis, Datenschutzhinweise für Eigentümer und Mieter, Löschkonzept; Kontaktdaten in Eigentümerlisten nur mit Einwilligung</td>
+<td><span class="status status-b">B</span><span class="status-note">(bei Portal)</span></td>
+<td>Art. 5, 13, 14, 30, 32 DSGVO; <a href="https://www.dr-datenschutz.de/die-hausverwaltung-einer-weg-und-der-datenschutz/" target="_blank" rel="noopener">Dr. Datenschutz</a></td>
+<td>Die Verwaltung ist in der Regel selbst Verantwortliche, kein Auftragsverarbeiter der WEG</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Link und Hinweis auf die OS-Plattform entfernen</td>
+<td><span class="status status-p">P</span></td>
+<td>VO (EU) 2024/3228; Plattform seit 20.07.2025 abgeschaltet (<a href="https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/einstellung-os-plattform-6474562" target="_blank" rel="noopener">IHK Osnabrück</a>)</td>
+<td>Generator-Impressen, AGB und Signaturen prüfen</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Hinweis zur Verbraucherschlichtung</td>
+<td><span class="status status-b">B</span></td>
+<td><a href="https://www.gesetze-im-internet.de/vsbg/__36.html" target="_blank" rel="noopener">§ 36 VSBG</a></td>
+<td>Pflicht erst bei mehr als 10 Beschäftigten (Stichtag 31.12. des Vorjahres)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Barrierefreiheit nach BFSG</td>
+<td><span class="status status-b">B</span></td>
+<td><a href="https://www.gesetze-im-internet.de/bfsg/__2.html" target="_blank" rel="noopener">§ 2 Nr. 26</a>, <a href="https://www.gesetze-im-internet.de/bfsg/__3.html" target="_blank" rel="noopener">§ 3 BFSG</a>; <a href="https://www.ihk-muenchen.de/de/Service/Recht-und-Steuern/Werbung-Fairer-Wettbewerb/barrierefreiheitsstaerkungsgesetz/" target="_blank" rel="noopener">IHK München</a></td>
+<td>Nur bei Online-Diensten zum Abschluss von Verbraucherverträgen (Online-Terminbuchung, Online-Vertrag). Kleinstunternehmen sind ausgenommen: unter 10 Beschäftigte und höchstens 2 Mio. € Umsatz oder Bilanzsumme</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Barrierefreiheit freiwillig nach WCAG 2.1/2.2 AA</td>
+<td><span class="status status-e">E</span></td>
+<td>–</td>
+<td>viele ältere Eigentümer; erspart späteren Umbau</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Bewertungen: Hinweis, ob und wie die Echtheit geprüft wird; keine gekauften oder gefälschten Bewertungen</td>
+<td><span class="status status-b">B</span></td>
+<td><a href="https://www.gesetze-im-internet.de/uwg_2004/__5b.html" target="_blank" rel="noopener">§ 5b Abs. 3 UWG</a>; <a href="https://www.gesetze-im-internet.de/uwg_2004/anhang.html" target="_blank" rel="noopener">Anhang Nr. 23b/c UWG</a></td>
+<td>sobald Bewertungen gezeigt werden</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Preise als Gesamtpreis inklusive USt</td>
+<td><span class="status status-b">B</span></td>
+<td><a href="https://www.gesetze-im-internet.de/pangv_2022/__3.html" target="_blank" rel="noopener">§ 3 PAngV</a>; BGH VIII ZR 243/13</td>
+<td>sobald Preise gegenüber Verbrauchern genannt werden (WEG mit Verbraucher-Mitglied, private SEV-Kunden)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Kündigungs- und Widerrufsbutton</td>
+<td><span class="status status-b">B</span></td>
+<td><a href="https://www.gesetze-im-internet.de/bgb/__312k.html" target="_blank" rel="noopener">§ 312k BGB</a>; § 356a BGB seit 19.06.2026 (<a href="https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/widerrufsbutton-ab-juni-2026-6975440" target="_blank" rel="noopener">IHK Osnabrück, Snippet</a>)</td>
+<td>nur bei Online-Vertragsschluss mit Verbrauchern</td>
+</tr>
+<tr>
+<td>17</td>
+<td>„Zertifizierter Verwalter“, Verbandslogos, Siegel nur mit Berechtigung</td>
+<td><span class="status status-b">B</span></td>
+<td>§ 26a WEG; § 8 ZertVerwV; § 5 UWG; Anhang Nr. 2 UWG</td>
+<td>Logos nur während der Mitgliedschaft</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Teamfotos nur mit schriftlicher Einwilligung</td>
+<td><span class="status status-p">P</span></td>
+<td>BAG 8 AZR 1010/13</td>
+<td>widerruflich</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Objektfotos nur als Außenansicht von öffentlichem Grund; Personen, Kennzeichen und Klingelschilder unkenntlich; ein Mandat nur mit Zustimmung nennen</td>
+<td><span class="status status-e">E</span></td>
+<td><a href="https://www.gesetze-im-internet.de/urhg/__59.html" target="_blank" rel="noopener">§ 59 UrhG</a>; DSGVO</td>
+<td>Drohnenaufnahmen nicht sicher gedeckt</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Seite zu Qualifikation und Weiterbildung (letzte drei Kalenderjahre)</td>
+<td><span class="status status-e">E</span></td>
+<td><a href="https://www.gesetze-im-internet.de/gewo_34cdv/__11.html" target="_blank" rel="noopener">§ 11 MaBV</a></td>
+<td>erfüllt die Auskunftspflicht per Verweis</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Jährliche Prüfung von Versicherer, Behörde, Beschäftigtenzahl, Zertifizierungsstatus und Mitgliedschaften</td>
+<td><span class="status status-e">E</span></td>
+<td>–</td>
+<td>veraltete Angaben sind eine typische Abmahnfalle</td>
+</tr>
+</tbody>
+</table></div>
+<p>Für den Solo-Start ergibt sich daraus: Impressum mit § 34c- und DL-InfoV-Angaben, Datenschutz sowie UWG und PAngV gelten ohne Größenausnahme. VSBG-Hinweis und BFSG entfallen. Beachtenswert ist die Feinheit der Schwellen: Beim VSBG ist ausgenommen, wer „zehn oder weniger“ Personen beschäftigt, beim BFSG nur, wer „weniger als zehn“ beschäftigt. Ein Betrieb mit genau 10 Beschäftigten ist also vom VSBG-Hinweis befreit, fällt aber nicht mehr unter die Kleinstunternehmen-Ausnahme des BFSG.</p>
+<p><strong>Diese Punkte sollten IHK, Anwalt oder Steuerberatung bestätigen:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Punkt</th>
+<th>Warum unsicher</th>
+<th>Ansprechpartner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gilt die DL-InfoV, gehört also der Versicherer ins Impressum?</td>
+<td>Anwendbarkeit auf Hausverwaltungen nicht ausdrücklich belegt; IHK-Muster sprechen dafür</td>
+<td>IHK</td>
+</tr>
+<tr>
+<td>Ist der Wohnimmobilienverwalter ein „reglementierter Beruf“ nach § 5 Abs. 1 Nr. 5 DDG?</td>
+<td>Die IHK stützt „empfohlen“ nur auf eine LG-Entscheidung von 2010 zu Versicherungsvermittlern</td>
+<td>IHK, Anwalt</td>
+</tr>
+<tr>
+<td>Fallen SEV und gemischt genutzte Objekte unter § 34c?</td>
+<td>Auslegung des Wortlauts; keine Quelle zu Mischobjekten und Hausmeisterdiensten</td>
+<td>Erlaubnisbehörde</td>
+</tr>
+<tr>
+<td>Greift das BFSG bei Terminbuchung oder Portal? Zählt beim Umsatz nur das Honorar oder auch verwaltete Hausgelder und Mieten?</td>
+<td>Keine Quelle speziell zu Hausverwaltungen; Zählweise der Beschäftigten offen</td>
+<td>Anwalt, Steuerberatung</td>
+</tr>
+<tr>
+<td>Preisangaben gegenüber WEGs und privaten Eigentümern</td>
+<td>Verbrauchereigenschaft hängt vom Einzelfall ab</td>
+<td>Anwalt</td>
+</tr>
+<tr>
+<td>Darf die Firma sich bei Teamwachstum „zertifizierter Verwalter“ nennen? Ist das Kürzel „(IHK)“ zulässig?</td>
+<td>§ 7 ZertVerwV nicht am Normtext geprüft</td>
+<td>IHK</td>
+</tr>
+<tr>
+<td>Weiterbildungspflicht für Akquise-Mitarbeiter</td>
+<td>Abgrenzung „unmittelbar mitwirkend“ offen</td>
+<td>IHK</td>
+</tr>
+<tr>
+<td>§ 356a BGB und die Pflichten ab 27.09.2026</td>
+<td>nur IHK-Snippets; relevant nur bei Online-Vertragsschluss</td>
+<td>Anwalt</td>
+</tr>
+<tr>
+<td>Pflicht zur Benennung eines Datenschutzbeauftragten; KI-Chatbot (Art. 50 KI-Verordnung); Impressum auf Social Media; Bewerbungsformulare</td>
+<td>in den Notizen nicht recherchiert</td>
+<td>Datenschutzbeauftragter, Anwalt</td>
+</tr>
+<tr>
+<td>Stand des Verfahrens zum Data Privacy Framework (C-703/25 P)</td>
+<td>anhängig; vor dem Go-live prüfen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Bußgeld bis 50.000 € nach § 25 DDG</td>
+<td>nur über die IHK belegt, Normtext nicht geprüft</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="widerspruche-werbeaussagen-und-lucken-in-den-notizen">Widersprüche, Werbeaussagen und Lücken in den Notizen</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Was sich widerspricht oder unsicher ist</th>
+<th>Umgang im Bericht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marktstruktur</td>
+<td>ca. 34.000 Verwaltungen mit meist 3–4 Mitarbeitenden (VDIV-Magazin, Autoren sind M&amp;A-Berater) vs. ca. 30.000 mit meist 2–3 (Matera-Pressemitteilung, Snippet)</td>
+<td>nur als Größenordnung verwendet</td>
+</tr>
+<tr>
+<td>Größe von Emeria</td>
+<td>über 100.000 bzw. ca. 150.000 Einheiten (kommerzielle Top-50-Liste) vs. Emeria/Reanovo über 200.000 (Schätzung der Autoren)</td>
+<td>Größenangaben der Großen sind Selbstangaben oder Schätzungen</td>
+</tr>
+<tr>
+<td>Größe der Erste Hausverwaltung</td>
+<td>15.000–25.000 Einheiten (Liste) vs. ca. 50.000 nach Zukäufen (<a href="https://www.haufe.de/immobilien/zeitschrift/immobilienwirtschaft-magazin-fuer-management-recht-praxis/immobilienwirtschaft-12026-immobilienwirtschaft-magazin-fuer-management-recht-praxis/konsolidierung-im-verwaltermarkt-uebernommen-integriert-679354.html" target="_blank" rel="noopener">Haufe, Snippet</a>)</td>
+<td>nicht verwendet</td>
+</tr>
+<tr>
+<td>„Nicht zulassungspflichtig“ (Gründerküche)</td>
+<td>widerspricht § 34c GewO und den IHK-Merkblättern</td>
+<td>als falsch eingeordnet</td>
+</tr>
+<tr>
+<td>Ausnahme für kleine WEGs</td>
+<td>Ratgeber verkürzen auf „unter 9 Einheiten“</td>
+<td>präzise Fassung nach § 19 WEG verwendet</td>
+</tr>
+<tr>
+<td>Süd-Bayern und § 26a</td>
+<td>Eine Suchmaschinen-Zusammenfassung nennt die Verwaltung „zertifiziert“, der Seitentext nicht</td>
+<td>ungeklärt</td>
+</tr>
+<tr>
+<td>SEV-Preise</td>
+<td>CRES knapp 42 € brutto vs. Ratgeber von Anbietern 15–35 € (netto und brutto vermischt)</td>
+<td>nur als Spanne; Leistungsumfang vergleichen</td>
+</tr>
+<tr>
+<td>dotega-Preise</td>
+<td>Die Startseite vergleicht mit klassischen Verwaltungen zu 25–45 €, die Preisseite laut Snippet mit 45–70 €</td>
+<td>nicht verwendet</td>
+</tr>
+<tr>
+<td>etg24-Preise</td>
+<td>0 € (softguide, 02/2025) vs. 90 €/Monat (Geniefy, 11/2026); offizielle Preisseite lieferte 404</td>
+<td>direkt prüfen</td>
+</tr>
+<tr>
+<td>haus8 <span class="tag tag-anbieter">Anbieter</span></td>
+<td>Betreuung „ab 79 €“ vs. FAQ „ab 49 €“; Go-live in 3 Wochen vs. 4–8 Wochen</td>
+<td>als Anbieterangabe markiert</td>
+</tr>
+<tr>
+<td>WAI Agency <span class="tag tag-anbieter">Anbieter</span></td>
+<td>Pakete 1.000 / 2.500 / 5.000 € vs. FAQ 1.490–3.990 € plus Monatsgebühr</td>
+<td>als Anbieterangabe markiert</td>
+</tr>
+<tr>
+<td>tooltester</td>
+<td>Squarespace „ab 11 €“ vs. 12 €, Webflow „ab 14 $“ vs. 16 $; Teile der Seite haben Stand 02/2023</td>
+<td>nur Größenordnung</td>
+</tr>
+<tr>
+<td>Keyword-Daten <span class="tag tag-snippet">Snippet</span></td>
+<td>„Hausverwaltung Chemnitz“ ca. 8.100 vs. Hamburg ca. 1.900 Suchen pro Monat; unplausibel</td>
+<td>nicht verwendet; Google Keyword-Planer nutzen</td>
+</tr>
+<tr>
+<td>Matera-Bewertung</td>
+<td>4,0 bei über 170 Bewertungen vs. 4,1 bei 164 auf der Berlin-Seite</td>
+<td>–</td>
+</tr>
+<tr>
+<td>VDIV-Beitrag „Gezielte Kundengewinnung“</td>
+<td>einmal als Ausgabe 4/2026, einmal als 05/2026 vom 26.05.2026 zitiert; dieselbe URL</td>
+<td>derselbe Beitrag</td>
+</tr>
+<tr>
+<td>Überlastungsquote 2026</td>
+<td>62,2 % vs. 62,1 %</td>
+<td>Rundungsdifferenz</td>
+</tr>
+<tr>
+<td>Falscher Suchtreffer</td>
+<td>web-hausverwaltung.de „ab 1.490 € + 29 €/Monat“; die Seite verkauft inzwischen nur noch den Domainnamen</td>
+<td>das Angebot existiert nicht</td>
+</tr>
+<tr>
+<td>davidkeiser.de</td>
+<td>„4.000–15.000 €“ nur im Snippet, nicht auf der Seite</td>
+<td>nicht verwendet</td>
+</tr>
+<tr>
+<td>Werbeformulierungen</td>
+<td>dotega wirbt mit „Siegel nach § 34c GewO“ und „Sachkundeprüfung nach § 26a WEG“ (<a href="https://www.dotega.de/" target="_blank" rel="noopener">dotega</a>)</td>
+<td>§ 34c ist eine Erlaubnis, kein Siegel. „Sachkunde“ lässt sich mit dem für § 34c nicht verlangten Sachkundenachweis verwechseln; präziser ist „Prüfung zum zertifizierten Verwalter“</td>
+</tr>
+<tr>
+<td>Weitere Werbe- und Beraterbehauptungen</td>
+<td>„Hausverwaltungs-Nische meist weniger umkämpft“ (BLCK ALPACA, ohne Beleg); casavi „rund 1.300 Verwaltungen“ (Anbieter, Snippet); Schadensmeldung 94 statt 28 Minuten (Deloitte via Vodafone, Snippet); VDIV-Fallbeispiel mit 18 Anfragen (Einzelfall)</td>
+<td>als Anbieter- bzw. Beraterangabe markiert</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lücke</th>
+<th>Folge für die Planung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keine Conversion-Daten für Websites von Hausverwaltungen</td>
+<td>Die Empfehlungen beruhen auf Praxisbeispielen und einem Beraterfall</td>
+</tr>
+<tr>
+<td>Keine verifizierten Suchvolumina und Klickpreise</td>
+<td>vor SEO- oder Ads-Investitionen den Keyword-Planer nutzen</td>
+</tr>
+<tr>
+<td>Keine Empfehlung eines Verbands zum Website-Umfang</td>
+<td>Umfangsempfehlungen stammen von Agenturen mit Verkaufsinteresse</td>
+</tr>
+<tr>
+<td>Wirtschaftlichkeit kleiner WEGs für einen Solo-Verwalter unbelegt</td>
+<td>die Nische „kleine WEG“ ist eine Hypothese; vorher selbst kalkulieren</td>
+</tr>
+<tr>
+<td>Keine Belege zu WhatsApp, Chat oder Terminbuchung in der Akquise</td>
+<td>Telefon und Rückruf vorerst als Hauptweg</td>
+</tr>
+<tr>
+<td>Anteil der Mandate über Website vs. Empfehlung unbekannt</td>
+<td>Quellenfeld ab dem ersten Tag erfassen</td>
+</tr>
+<tr>
+<td>Mobile Darstellung und Ladezeit der Beispiele nicht geprüft</td>
+<td>Mobil-Test vor dem Launch selbst durchführen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fazit">Fazit</h2>
+<p>Die Recherche verschiebt die Frage von „Wie viele Seiten?“ zu „Was muss die Website aussortieren und belegen?“. Fast die Hälfte der Verwalter lehnt die Mehrheit der WEG-Anfragen ab. In diesem Markt ist die Zeit des Gründers die knappste Ressource. Die Website zahlt sich deshalb vor allem durch drei Dinge aus: Sie vermeidet Fehlanfragen, beantwortet Beiratsfragen im Voraus und belegt die Seriosität. Reichweite ist zweitrangig. Daraus folgt eine unbequeme Reihenfolge. Zuerst werden Zielsegment, Region und haltbare Zusagen festgelegt (Antwortfrist, Erreichbarkeit, Vertretung), dann wird getextet, erst dann gebaut. Eine fertige, widerspruchsfreie Seite mit echtem Inhaberfoto und präzisen Nachweisen schlägt in diesem Umfeld sowohl die austauschbaren Auftritte vieler Kleiner als auch die überladenen, teils fehlerhaften Seiten der Großen.</p>
+<p>Für die spätere Teamphase ist die wichtigste Erkenntnis, wer die „Vertriebsmitarbeiter“ eigentlich sind. Sie verkaufen weniger, als dass sie Mandate prüfen und Beziehungen zu Maklern, Bauträgern und Beiräten pflegen. Mit ihrem Eintritt verschieben sich mehrere rechtliche Punkte: die Firmenbezeichnung nach § 26a, die Weiterbildungspflicht, Einwilligungen für Teamfotos, die VSBG-Schwelle und unter Umständen das BFSG. Wer Quellenfeld, Formular-Routing und Unterlagenbereich von Anfang an mitdenkt, muss beim Teamwachstum nichts neu bauen, sondern nur ergänzen. Offen bleibt, ob kleine WEGs für einen Solo-Verwalter wirtschaftlich tragen. Das klärt eine eigene Kalkulation vor der Positionierung, nicht die Gestaltung der Website.</p>
+</div>
+
+<footer>Recherche aus fünf Teilrecherchen: große und kleine Verwaltungen, Recht, Akquise, Technik. Stand 01.12.2026. Dieser Bericht ist keine Rechtsberatung; die als offen markierten Punkte sollten IHK, Anwalt oder Steuerberatung bestätigen.</footer>
+</main>
+</div>
+</div>
+</body>
+</html>
