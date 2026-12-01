@@ -8,6 +8,8 @@ Recherchen zu Vertriebsthemen (Deep Research mit Quellen). Reine Recherche-Ablag
 sales_research/
 └── entscheider-mobilnummern/   Wie kommt man an Mobil-/Direktnummern von Entscheidern (DACH)?
     ├── abschlussbericht.md     Optionsraum: Wege mit Beleglage, Recht, Aufwand, offenen Fragen (keine Festlegung)
+    ├── praesentation.md        Sprechvorlage für 5–10 Minuten
+    ├── offene-punkte.md        alle offenen Punkte, nach Priorität, plus Quellenwidersprüche
     ├── bericht.md              ausführlicher Quellenbericht der Deep Research
     └── notes/                  Rohnotizen je Recherchestrang
         ├── datenanbieter_tools.md   Cognism, Lusha, Kaspr, Dealfront, Clay …: Datenherkunft, Trefferquote, Preise

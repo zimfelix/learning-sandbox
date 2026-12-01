@@ -137,6 +137,8 @@ Die Varianten schließen sich nicht aus. Welche Mischung passt, hängt von den K
 
 ## 8. Grenzen der Recherche
 
+Die vollständige Liste aller offenen Punkte mit Prioritäten und Quellenwidersprüchen steht in `offene-punkte.md`.
+
 - Fast alle Kennzahlen stammen von Anbietern oder Wettbewerbern. Es gibt keinen unabhängigen DACH-Benchmark.
 - Keine deutsche Behördenentscheidung gegen Mobilnummern-Anbieter oder deren Käufer. Kein Urteil zu Recruiter-Kontakten, Gremienlisten oder Vergabedaten. Die Übertragungen des BVerwG-Urteils sind eigene Analogien.
 - BVerwG- und Garante-Entscheidungen teils nur über Sekundärquellen geprüft.
