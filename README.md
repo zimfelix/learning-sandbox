@@ -14,6 +14,7 @@ learning-sandbox/
 │   ├── main.py
 │   └── data/          künstliche Beispieldaten
 ├── python_learning/   Python-Basics: Uni-Kurs + Video-Tutorial, nutzt Root-`.venv/`
+├── sales_research/    Recherche-Ablage zu Vertriebsthemen (Berichte, kein Code)
 └── obsidian/          unabhängiges Lernkarten-Vorhaben
     ├── AGENTS.md      spezielle Regeln für Lernkarten
     ├── README.md      Einstieg und Ablage
@@ -30,6 +31,7 @@ Die bestehende doppelte Ebene `obsidian/obsidian/` bleibt vorerst erhalten; es w
 | `SQL_learning/` | Künstliche JSON-Nutzungsdaten lesen; schrittweise SQLite und Auswertung kennenlernen | [SQL-Lernen](SQL_learning/README.md) |
 | `python_learning/` | Python-Grundlagen für den Uni-Kurs „Grundlagen der Programmierung“, mit Video-Tutorial zum Mitcoden | [Python](python_learning/README.md) |
 | `obsidian/` | Lernkarten, SVG-Vorschauen und Darstellung in Obsidian erproben | [Obsidian](obsidian/README.md) |
+| `sales_research/` | Recherche-Ablage zu Vertriebsthemen (z. B. Beschaffung von Entscheider-Nummern), kein Code | [Sales Research](sales_research/README.md) |
 
 Obsidian ist keine Voraussetzung für das SQL-Lernen. Weitere Vorhaben können nach Absprache eigene Unterordner erhalten. Es gibt keinen zentralen Programmstart; Ausführung und Dependencies (Abhängigkeiten) stehen in der jeweiligen README.
 
@@ -39,7 +41,7 @@ Standard ist der Lernmodus (gilt für `SQL_learning/` und `obsidian/`): Problem 
 
 Vor einer Aufgabe bestimmen wir das aktive Vorhaben und den nächsten überprüfbaren Schritt. Andere Bereiche bleiben unberührt, sofern ihre Beteiligung nicht ausdrücklich vereinbart wird. Liefermodus ist auf ausdrücklichen Wunsch möglich.
 
-**Ausgelagert (30.10.2026):** Liefer-Vorhaben liegen nicht mehr hier. `sales_learning/` ist jetzt das private Repo [`zimfelix/sales-training`](https://github.com/zimfelix/sales-training) (lokal `~/Code/sales-training`, mit Historie); `lead-finder/` ist als Prototyp „Büroautomatisierung“ nach [`zimfelix/leadfinder`](https://github.com/zimfelix/leadfinder) unter `prototypes/bueroautomatisierung-jobsuche/` umgezogen. Die Sandbox enthält nur noch Lernvorhaben.
+**Ausgelagert (30.10.2026):** Liefer-Vorhaben liegen nicht mehr hier. `sales_learning/` ist jetzt das private Repo [`zimfelix/sales-training`](https://github.com/zimfelix/sales-training) (lokal `~/Code/sales-training`, mit Historie); `lead-finder/` ist als Prototyp „Büroautomatisierung“ nach [`zimfelix/leadfinder`](https://github.com/zimfelix/leadfinder) unter `prototypes/bueroautomatisierung-jobsuche/` umgezogen. Die Sandbox enthält nur noch Lernvorhaben sowie mit `sales_research/` eine reine Recherche-Ablage (Berichte und Notizen, kein Code); Umsetzungen daraus, etwa ein Crawler oder eine Lead-Pipeline, gehören nach `zimfelix/leadfinder`.
 
 ## Regeln und Dokumentation
 
