@@ -41,7 +41,7 @@ Standard ist der Lernmodus (gilt für `SQL_learning/` und `obsidian/`): Problem 
 
 Vor einer Aufgabe bestimmen wir das aktive Vorhaben und den nächsten überprüfbaren Schritt. Andere Bereiche bleiben unberührt, sofern ihre Beteiligung nicht ausdrücklich vereinbart wird. Liefermodus ist auf ausdrücklichen Wunsch möglich.
 
-**Ausgelagert (30.10.2026):** Liefer-Vorhaben liegen nicht mehr hier. `sales_learning/` ist jetzt das private Repo [`zimfelix/sales-training`](https://github.com/zimfelix/sales-training) (lokal `~/Code/sales-training`, mit Historie); `lead-finder/` ist als Prototyp „Büroautomatisierung“ nach [`zimfelix/leadfinder`](https://github.com/zimfelix/leadfinder) unter `prototypes/bueroautomatisierung-jobsuche/` umgezogen. Die Sandbox enthält nur noch Lernvorhaben sowie mit `sales_research/` eine reine Recherche-Ablage (Berichte und Notizen, kein Code); Umsetzungen daraus, etwa ein Crawler oder eine Lead-Pipeline, gehören nach `zimfelix/leadfinder`.
+**Ausgelagert (30.10.2026):** Liefer-Vorhaben liegen nicht mehr hier. `sales_learning/` ist jetzt das private Repo [`zimfelix/sales-training`](https://github.com/zimfelix/sales-training) (lokal `~/Code/sales-training`, mit Historie); `lead-finder/` ist als Prototyp „Büroautomatisierung“ nach [`zimfelix/leadfinder`](https://github.com/zimfelix/leadfinder) unter `prototypes/bueroautomatisierung-jobsuche/` umgezogen. Die Sandbox enthält nur noch Lernvorhaben sowie mit `sales_research/` eine reine Recherche-Ablage (Berichte und Notizen, kein Code); Umsetzungen daraus gehören nicht in die Sandbox.
 
 ## Regeln und Dokumentation
 
