@@ -6,7 +6,9 @@ Recherche, wie die Website einer neu gegründeten Hausverwaltung aussehen kann (
 
 ```text
 hausverwaltung-website/
-├── research_notes/…/  5 Recherche-Notizen mit Quellen
+├── research_notes/
+│   ├── …/             5 Recherche-Notizen mit Quellen (Website-Aufbau)
+│   └── nischen-webdesigner-referenzen.md  Nischen-Webdesigner und ihre Referenzen (02.12.2026)
 ├── reports/           Bericht, Kurzfassung, Nachprüfung (.md) und HTML-Quellen der Claude-Seite
 ├── tools/             build_report_html.py, build_site.py
 └── site/              fertige Website für Cloudflare Pages
