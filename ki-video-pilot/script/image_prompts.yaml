@@ -1,0 +1,236 @@
+# Prompts für die KI-Bilder (Z-Image-Turbo, lokal über mflux) – gelesen von tools/gen_images.py.
+#
+# Jeder Eintrag unter images erzeugt video/public/ai/<name>.png.
+#   prompt  Bildinhalt (Englisch); der Stil-Zusatz aus styles wird angehängt
+#   style   modern (Standard), y2000 oder engraving (1840er)
+#   seed    optional; für einen neuen Versuch den Seed ändern und mit --force neu erzeugen
+#   line    Skriptzeile(n), zu der das Bild passen muss (nur zur Orientierung)
+#
+# Stand 13.12.2026: Nur 10 Bilder sind lokal generiert (chip_macro, trading_floor_red, boardroom,
+# bubble, ai_eye, editing_suite, datacenter_corridor, money_datacenter, server_construction,
+# power_lines). Die übrigen 22 sind auf Felix' Wunsch Web-Funde (nur intern; Quellen in
+# video/public/credits.json, license "Web-Fund"). gen_images.py überspringt vorhandene Dateien;
+# zum Ersetzen durch KI-Bilder die Datei löschen bzw. --force mit Namen verwenden.
+#
+# Regeln: keine Schrift im Bild, keine Logos oder Marken, keine realen Personen.
+# Z-Image-Turbo ignoriert Negativ-Prompts; deshalb Motive so beschreiben, dass gar keine
+# Schrift nötig ist (Bildschirme unscharf, Papier nur als Kante oder Textur).
+
+# Auflösung: 1920x1088 bzw. 1280x720 sind auf dem M2 (10 GPU-Kerne) zu langsam
+# (1280x720: 349 s pro Bild bei 9 Schritten). 1024x576 mit 8 Schritten (= 8 Modell-
+# durchläufe, wofür Z-Image-Turbo destilliert ist) ist der Kompromiss; Remotion skaliert.
+settings:
+  width: 1024
+  height: 576
+  steps: 8
+  quantize: 8
+  seed: 7
+
+styles:
+  modern: >-
+    cinematic film still, shot on 35mm film, moody low-key lighting, deep shadows,
+    high contrast, subtle film grain, muted desaturated colors, documentary realism
+  y2000: >-
+    candid documentary photograph taken in the year 2000 on 35mm color film,
+    slightly faded colors, harsh fluorescent light, visible film grain, high contrast
+  engraving: >-
+    19th-century steel engraving illustration from the 1840s, fine cross-hatching and
+    line work, sepia brown ink on aged yellowed paper, Victorian era, highly detailed
+
+images:
+  chip_macro:
+    line: "open-01 Nvidia wertvollstes Unternehmen; ch3-01 technische Seite"
+    seed: 11  # Versuch 1 (Seed 7): Pseudo-Schrift auf dem Chipgehäuse
+    prompt: >-
+      extreme macro close-up of a bare silicon die without any package, an iridescent
+      grid of microscopic circuitry glowing in blue and gold, a single beam of cold light
+      raking across the surface, shallow depth of field, dark background
+  trading_floor_red:
+    line: "open-04 Investoren streiten; ch1-17 Börse übertreibt"
+    prompt: >-
+      a crowded stock exchange trading floor at night bathed in red light, traders in dark
+      suits seen from behind, one man holding his head in his hands, huge wall of blurred
+      red glowing monitors with abstract falling lines, motion blur, tension
+  boardroom:
+    line: "open-04 Tech-Chefs streiten"
+    prompt: >-
+      dark corporate boardroom high above a city at night, long glossy black table,
+      silhouettes of executives in suits seated around it with faces in shadow,
+      floor-to-ceiling windows with blurred city lights, cold blue light
+  bubble:
+    line: "open-06 teuerste Blase der Geschichte; ch1-17; ch2-17"
+    prompt: >-
+      a giant fragile iridescent soap bubble floating above a dark financial district
+      skyline at dusk, skyscrapers reflected and distorted on its thin surface, the
+      bubble about to burst, ominous atmosphere
+  ai_eye:
+    line: "open-09 etwas, das du wissen solltest; ch1-18; ch2-18; ch5-12"
+    prompt: >-
+      extreme close-up of a robotic eye, a glowing cold blue iris made of concentric
+      mechanical rings and tiny circuits, reflections on the glass lens, metallic eyelid,
+      pitch black background, unsettling and beautiful
+  editing_suite:
+    line: "open-10 Video fast vollständig von einer KI gemacht; ch5-10"
+    prompt: >-
+      an empty dark video editing suite at night, nobody in the room, an empty office chair
+      in front of three glowing monitors showing blurred colorful video thumbnails and
+      timeline bars, the glow of the screens lighting the desk, eerie atmosphere
+  datacenter_corridor:
+    line: "open-11 beeindruckend oder peinlich; ch5-06 Revolution"
+    prompt: >-
+      endless dark data center corridor with rows of glowing server racks, a lone
+      silhouette of a person standing in the middle, volumetric fog, cold blue light with
+      warm orange accents, anamorphic lens
+  money_datacenter:
+    line: "ch1-01 dem Geld folgen"
+    prompt: >-
+      a dark data center hall with rows of server racks, a flood of shining gold coins
+      spilling across the floor between the racks, warm golden light reflecting on metal,
+      low camera angle
+  server_construction:
+    line: "ch1-02 660–700 Mrd. Dollar in Rechenzentren, Chips und Strom"
+    prompt: >-
+      aerial view of a gigantic data center under construction at dusk, tower cranes,
+      steel frames, rows of huge cooling units, bright floodlights, tiny construction
+      workers far below, dust in the air
+  power_lines:
+    line: "ch1-04 fast doppelt so viel wie ein Jahr zuvor (Strom)"
+    prompt: >-
+      high voltage power transmission towers against a dramatic stormy sunset sky, power
+      lines leading toward a huge illuminated windowless industrial building on the
+      horizon, warm orange light, silhouettes
+  chart_wall:
+    line: "ch1-06 ein Teil des Geldes fließt im Kreis"
+    prompt: >-
+      a dark room with a wall covered in blank index cards and photographs of buildings,
+      connected by taut red string that forms a closed circle, a lone silhouette standing
+      in front of the wall, a single desk lamp as the only light
+  dotcom_office_2000:
+    line: "ch1-11 Cisco, Nortel, Lucent um 2000 (Bildunterschrift Telekom-Boom 1999); ch4-05 das Internet"
+    style: y2000
+    prompt: >-
+      a busy open-plan startup office around the year 2000, bulky beige CRT computer
+      monitors with blue glowing screens on cluttered desks, young employees in casual
+      shirts, tangled cables, fluorescent ceiling lights, energetic dot-com boom atmosphere
+  dotcom_abandoned:
+    line: "ch1-12 als die Kunden pleitegingen, brach das Kartenhaus zusammen (2001)"
+    style: y2000
+    prompt: >-
+      an abandoned office in 2001, empty desks with switched-off beige CRT monitors, an
+      overturned office chair, cardboard moving boxes, loose sheets of paper on the carpet,
+      dim grey light through half-closed blinds, dust, melancholic
+  wall_street_rain:
+    line: "ch1-13 die Börse hat gemerkt, dass Investitionen noch keine Gewinne sind"
+    prompt: >-
+      rainy night in a financial district, wet asphalt reflecting red lights, people with
+      black umbrellas hurrying past a neoclassical stock exchange building with tall stone
+      columns, blurred traffic lights, cold and gloomy
+  fog_figure:
+    line: "ch2-01 Argumente der Skeptiker; ch5-07 was heißt das für dich"
+    prompt: >-
+      a lone figure in a long dark coat standing in thick fog on an empty street at night,
+      seen from behind, backlit by a single streetlamp, long shadow, mysterious
+  office_phone_ai:
+    line: "ch2-04 viele Mitarbeiter nutzen KI auf eigene Faust"
+    prompt: >-
+      over-the-shoulder view of an office worker secretly using a smartphone below the desk,
+      the phone screen glowing softly and out of focus, face not visible, open-plan office
+      blurred in the background, cold fluorescent light
+  call_center_empty:
+    line: "ch2-05 das Muster wiederholt sich (Klarna-Kundenservice)"
+    prompt: >-
+      an empty call center at night, long rows of desks with headsets lying on them,
+      monitors on standby, no people, cold blue moonlight through large windows, one desk
+      lamp still on, eerie silence
+  developer_night:
+    line: "ch2-08 METR-Studie mit Entwicklern"
+    prompt: >-
+      a software developer working alone late at night in a dark apartment, seen from
+      behind and slightly from the side, lit by the cold glow of two out-of-focus monitors,
+      coffee mug on the desk, city lights through the window
+  robot_laundry:
+    line: "ch2-16 Roboter schaffen nur 12 % echter Haushaltsaufgaben"
+    style: modern
+    prompt: >-
+      a humanoid robot clumsily trying to fold laundry on a bed in a dim apartment, a
+      crumpled shirt tangled in its metal hands, a messy pile of clothes, warm lamp light,
+      slightly comedic, medium shot
+  car_highway:
+    line: "ch3-06 Reichweite eines Autos"
+    prompt: >-
+      a single unbranded car driving on an endless straight highway through a desert at
+      dusk, headlights on, long empty road vanishing toward the horizon, vast landscape,
+      deep blue sky with the last orange glow
+  crowd_phones:
+    line: "ch3-09 die Menschen benutzen es"
+    prompt: >-
+      a dense crowd of people on a city street at night, many faces lit from below by the
+      glow of their smartphones, shallow depth of field, most faces blurred, cold blue light
+  robotaxi_night:
+    line: "ch3-12 selbstfahrende Autos"
+    prompt: >-
+      a driverless white electric car with a spinning roof-mounted lidar sensor driving
+      through a city street at night, nobody in the driver seat, rain-slick road with neon
+      reflections, no logos
+  protein_lab:
+    line: "ch3-14 AlphaFold, Struktur von Proteinen (Nobelpreis Chemie 2024)"
+    prompt: >-
+      a glowing three-dimensional hologram of a folded protein structure made of colorful
+      ribbons and helices floating above a laboratory bench in a dark research lab, glass
+      equipment, a scientist silhouette in the background
+  young_graduate:
+    line: "ch3-15/16 Beschäftigung junger Softwareentwickler fällt"
+    prompt: >-
+      a young graduate in their early twenties sitting alone on the stone steps outside a
+      glass office tower, laptop bag beside them, looking down, overcast grey daylight,
+      melancholic, wide shot
+  crossroads:
+    line: "ch3-18 wie passt das zusammen; ch5-01 überhypt oder unterschätzt"
+    prompt: >-
+      a lone figure standing at a fork in a road at twilight, seen from behind, one path
+      leading into darkness, the other toward a distant glowing city, dramatic clouds,
+      wide shot
+  newspaper_stack:
+    line: "ch4-01 die Antwort liegt in der Geschichte"
+    prompt: >-
+      bundles of antique yellowed newspapers rolled and tied with twine, stacked on an old
+      wooden table in a dusty archive, seen from the side so only the paper edges are
+      visible, a shaft of warm light through a window, dust particles
+  railway_1840s:
+    line: "ch4-02 1846 Eisenbahnfieber in Großbritannien"
+    style: engraving
+    prompt: >-
+      an early steam locomotive pulling open passenger carriages across the English
+      countryside, crowds of men in top hats and women in bonnets cheering along the
+      tracks, billowing smoke, excitement
+  railway_panic:
+    line: "ch4-03 die Blase platzte, Anleger verloren ihr Vermögen (Panik von 1847)"
+    style: engraving
+    prompt: >-
+      a panicked crowd of Victorian men in top hats and frock coats pushing at the closed
+      doors of a stone bank building, papers blowing in the wind, despair and chaos,
+      financial panic of 1847
+  railway_viaduct:
+    line: "ch4-04 die Gleise blieben; ch5-06 Eisenbahn und Internet"
+    style: engraving
+    prompt: >-
+      a long stone railway viaduct with many tall arches spanning a wide valley, a steam
+      train crossing it with a long plume of smoke, sunrise over the hills, industrial
+      revolution landscape
+  warehouse:
+    line: "ch4-09 Amazon wurde eines der wertvollsten Unternehmen"
+    prompt: >-
+      a vast modern logistics warehouse interior, endless rows of tall shelves filled with
+      plain brown cardboard boxes, conveyor belts, warm orange light, a single worker tiny
+      in the distance, no logos
+  hourglass:
+    line: "ch4-14 Roy Amara fasst das Muster zusammen"
+    prompt: >-
+      an antique brass and glass hourglass on a dark wooden desk, sand trickling through
+      the narrow neck, warm candle light, dust particles floating in the air, extremely
+      shallow depth of field
+  horizon_sunrise:
+    line: "ch5-13 am Anfang einer sehr langen Geschichte"
+    prompt: >-
+      a lone figure standing on a hilltop watching the sun rise over a vast valley with a
+      distant city, golden light breaking through layers of clouds, hopeful, wide shot
