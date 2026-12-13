@@ -17,6 +17,7 @@ learning-sandbox/
 ├── sales_research/    Recherche-Ablage zu Vertriebsthemen (Berichte, kein Code)
 ├── hausverwaltung-website/  Recherche + daraus erzeugte statische Website (Ausnahme, s. u.)
 ├── ki-video-pilot/      KI-produziertes Pilotvideo (Remotion, Piper, Whisper), siehe README
+├── farm-idle/           eigenes Farm-Idle-Browserspiel (Phaser, Blender-Sprites), siehe README
 └── obsidian/          unabhängiges Lernkarten-Vorhaben
     ├── AGENTS.md      spezielle Regeln für Lernkarten
     ├── README.md      Einstieg und Ablage

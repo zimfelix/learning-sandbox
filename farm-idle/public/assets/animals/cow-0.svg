@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="120" viewBox="0 0 140 120">
+  <defs>
+    <filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="b4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <radialGradient id="fur" cx=".3" cy=".22" r=".95">
+      <stop offset="0" stop-color="#FFF7E3"/><stop offset=".55" stop-color="#FFF7E3"/>
+      <stop offset=".8" stop-color="#E6D3AE"/><stop offset="1" stop-color="#B09272"/>
+    </radialGradient>
+    <radialGradient id="spot" cx=".3" cy=".25" r=".9">
+      <stop offset="0" stop-color="#735C47"/><stop offset=".45" stop-color="#6A3A1C"/><stop offset="1" stop-color="#3A2618"/>
+    </radialGradient>
+    <radialGradient id="pink" cx=".35" cy=".25" r=".9">
+      <stop offset="0" stop-color="#FFC2C4"/><stop offset=".6" stop-color="#FFC2C4"/><stop offset="1" stop-color="#EB7F94"/>
+    </radialGradient>
+    <linearGradient id="horn" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFF7E3"/><stop offset=".7" stop-color="#E6D3AE"/><stop offset="1" stop-color="#735C47"/>
+    </linearGradient>
+    <linearGradient id="hoof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#735C47"/><stop offset="1" stop-color="#3A2618"/>
+    </linearGradient>
+    <linearGradient id="legShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF7E3"/><stop offset=".5" stop-color="#E6D3AE"/><stop offset="1" stop-color="#B09272"/>
+    </linearGradient>
+
+    <path id="body" d="M44 68 Q40 48 58 43 Q74 38 92 34 Q116 30 121 50 Q124 70 108 78 Q88 86 66 89 Q46 90 44 68 Z"/>
+    <path id="neck" d="M30 50 Q40 40 56 46 Q64 60 60 80 Q48 86 38 76 Q30 66 30 50 Z"/>
+    <path id="head" d="M16 40 Q14 24 30 22 Q46 21 48 36 Q50 50 46 60 Q42 70 30 70 Q18 70 15 58 Q13 50 16 40 Z"/>
+    <path id="muzzle" d="M15 61 Q14 52 24 51 Q34 50 42 52 Q50 55 47 65 Q44 75 31 75 Q17 75 15 61 Z"/>
+    <clipPath id="cBody"><use href="#body"/></clipPath>
+    <clipPath id="cNeck"><use href="#neck"/></clipPath>
+    <clipPath id="cHead"><use href="#head"/></clipPath>
+    <clipPath id="cMuz"><use href="#muzzle"/></clipPath>
+
+    <path id="tuft" d="M-4 1 Q-4 -3 -6 -6 Q-2 -3 -1 1 M-1 1 Q0 -5 1 -8 Q2 -4 2 1 M2 1 Q4 -3 7 -5 Q5 -1 5 1 Z"/>
+    <path id="fleck" d="M0 0 q2 -1.5 4 0" fill="none" stroke-linecap="round"/>
+  </defs>
+
+  <!-- Bodenschatten entlang der Körperachse -->
+  <ellipse cx="82" cy="96" rx="50" ry="11" transform="rotate(-12 82 96)" fill="#3A2618" opacity=".32" filter="url(#b4)"/>
+  <ellipse cx="54" cy="101" rx="14" ry="4" fill="#3A2618" opacity=".3" filter="url(#b2)"/>
+
+  <!-- hintere/ferne Beine -->
+  <g opacity="1">
+    <path d="M110 64 Q112 74 112 84 Q112 89 116 89 Q120 89 120 84 Q121 74 120 64 Z" fill="url(#legShade)" stroke="#3A2618" stroke-opacity=".7" stroke-width="1.6"/>
+    <path d="M112 83 Q116 82 120 83 Q120 89 116 89 Q112 89 112 83 Z" fill="url(#hoof)"/>
+    <path d="M60 80 Q60 90 61 95 Q61 99.5 65 99.5 Q69 99.5 69 95 Q70 88 70 80 Z" fill="url(#legShade)" stroke="#3A2618" stroke-opacity=".7" stroke-width="1.6"/>
+    <path d="M61 94 Q65 93 69 94 Q69 99.5 65 99.5 Q61 99.5 61 94 Z" fill="url(#hoof)"/>
+    <path d="M110 64 L121 64 L120 89 L112 89 Z M60 80 L70 80 L69 100 L61 100 Z" fill="#6A3A1C" opacity=".28" filter="url(#b1)"/>
+  </g>
+
+  <!-- Schwanz -->
+  <path d="M119 44 Q130 50 127 74" fill="none" stroke="#3A2618" stroke-opacity=".75" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M119 44 Q130 50 127 74" fill="none" stroke="#E6D3AE" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M127 71 Q133 78 129 85 Q125 88 123 82 Q122 76 127 71 Z" fill="url(#spot)" stroke="#3A2618" stroke-opacity=".7" stroke-width="1.4"/>
+  <path d="M126 75 Q127 79 126 82" fill="none" stroke="#B09272" stroke-width="1" stroke-linecap="round" opacity=".8"/>
+
+  <!-- vordere/nahe Beine und Euter (Oberkanten unter dem Körper) -->
+  <path d="M80 80 Q80 92 88 92.5 Q96 92 96 79 Z" fill="url(#pink)" stroke="#3A2618" stroke-opacity=".7" stroke-width="1.5"/>
+  <path d="M83 84 Q85 89 88 89" fill="none" stroke="#FFF7E3" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+  <path d="M84 92 L84 95 M90 92.5 L90 95.5" stroke="#EB7F94" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M98 70 Q100 80 99 89 Q99 94.5 104 94.5 Q109 94.5 109 89 Q110 80 110 70 Z" fill="url(#legShade)" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.6"/>
+  <path d="M99 88 Q104 86.5 109 88 Q109 94.5 104 94.5 Q99 94.5 99 88 Z" fill="url(#hoof)"/>
+  <path d="M46 76 Q45 90 47 97 Q47 102.5 52 102.5 Q57 102.5 57 97 Q58 88 58 78 Z" fill="url(#legShade)" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.6"/>
+  <path d="M47 95.5 Q52 94 57 95.5 Q57 102.5 52 102.5 Q47 102.5 47 95.5 Z" fill="url(#hoof)"/>
+  <path d="M49 97.5 Q50.5 96.5 52.5 96.5 M101 90 Q102.5 89 104.5 89" fill="none" stroke="#B09272" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- Körper -->
+  <use href="#body" fill="url(#fur)"/>
+  <g clip-path="url(#cBody)">
+    <path d="M70 44 Q86 37 97 46 Q103 58 90 64 Q76 68 70 58 Q66 50 70 44 Z" fill="url(#spot)"/>
+    <path d="M106 33 Q121 33 123 48 Q115 57 106 51 Q99 42 106 33 Z" fill="url(#spot)"/>
+    <path d="M50 72 Q61 67 66 77 Q64 90 54 90 Q45 85 47 77 Z" fill="url(#spot)"/>
+    <path d="M74 47 Q82 43 89 46" fill="none" stroke="#B09272" stroke-width="2.2" stroke-linecap="round" opacity=".7" filter="url(#b1)"/>
+    <path d="M38 80 Q82 98 126 62 L126 96 L38 96 Z" fill="#6A3A1C" opacity=".38" filter="url(#b4)"/>
+    <path d="M118 30 Q130 50 112 80" fill="none" stroke="#6A3A1C" stroke-width="10" opacity=".3" filter="url(#b4)"/>
+    <ellipse cx="80" cy="42" rx="32" ry="6" transform="rotate(-14 80 42)" fill="#FFF7E3" opacity=".95" filter="url(#b2)"/>
+    <use href="#body" fill="none" stroke="#FFF7E3" stroke-width="2.4" transform="translate(1.5 2)" opacity=".9" filter="url(#b1)"/>
+    <g stroke="#B09272" stroke-width="1.1" opacity=".55">
+      <use href="#fleck" x="62" y="56"/><use href="#fleck" x="100" y="60"/><use href="#fleck" x="84" y="72"/>
+      <use href="#fleck" x="108" y="66"/><use href="#fleck" x="68" y="78"/>
+    </g>
+  </g>
+  <use href="#body" fill="none" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.8"/>
+
+  <!-- Kopf mit Hals (Idle: senkt sich in Frame 1) -->
+  <g id="headGroup" data-f1="rotate(-7 56 66)">
+    <use href="#neck" fill="url(#fur)"/>
+    <g clip-path="url(#cNeck)">
+      <path d="M40 70 Q52 80 64 70 L64 90 L36 90 Z" fill="#6A3A1C" opacity=".35" filter="url(#b2)"/>
+      <path d="M44 50 Q50 64 46 78" fill="none" stroke="#B09272" stroke-width="1.2" opacity=".6"/>
+    </g>
+    <use href="#neck" fill="none" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.8"/>
+
+    <!-- Ohren und Hörner -->
+    <path d="M47 32 Q59 25 63 30 Q60 38 47 38 Z" fill="url(#fur)" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.6"/>
+    <path d="M49 33.5 Q57 29.5 60 31 Q57 35.5 49 36 Z" fill="url(#pink)"/>
+    <path d="M16 34 Q4 29 1.5 35 Q5 42 17 40 Z" fill="url(#fur)" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.6"/>
+    <path d="M15 35 Q7 32 4.5 35.5 Q8 39.5 15 38.5 Z" fill="url(#pink)"/>
+    <path d="M21 26 Q12 19 14 10 Q18 17 26 21 Z" fill="url(#horn)" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.5"/>
+    <path d="M41 25 Q50 18 50 9 Q45 16 37 20 Z" fill="url(#horn)" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.5"/>
+
+    <use href="#head" fill="url(#fur)"/>
+    <g clip-path="url(#cHead)">
+      <path d="M34 22 Q50 22 50 38 Q45 45 38 41 Q31 34 34 22 Z" fill="url(#spot)"/>
+      <path d="M44 20 Q56 40 44 72" fill="none" stroke="#6A3A1C" stroke-width="9" opacity=".3" filter="url(#b4)"/>
+      <ellipse cx="26" cy="32" rx="9" ry="6" fill="#FFF7E3" opacity=".9" filter="url(#b2)"/>
+      <use href="#head" fill="none" stroke="#FFF7E3" stroke-width="2.2" transform="translate(1.5 1.5)" opacity=".85" filter="url(#b1)"/>
+    </g>
+    <use href="#head" fill="none" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.8"/>
+    <path d="M24 25 Q27 17 31 23 Q34 15 37 24" fill="#FFF7E3" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.4" stroke-linejoin="round"/>
+
+    <!-- Augen -->
+    <g class="eyes-open">
+      <ellipse cx="23" cy="41" rx="4.4" ry="5" fill="#FFF7E3" stroke="#3A2618" stroke-opacity=".8" stroke-width="1.2"/>
+      <ellipse cx="40" cy="40" rx="4.2" ry="4.9" fill="#FFF7E3" stroke="#3A2618" stroke-opacity=".8" stroke-width="1.2"/>
+      <circle cx="22.8" cy="41.4" r="3.2" fill="#6A3A1C"/><circle cx="39.8" cy="40.4" r="3.1" fill="#6A3A1C"/>
+      <circle cx="22.8" cy="41.6" r="1.9" fill="#3A2618"/><circle cx="39.8" cy="40.6" r="1.8" fill="#3A2618"/>
+      <circle cx="21.4" cy="40.6" r="1.1" fill="#FFF7E3"/><circle cx="38.4" cy="39.6" r="1" fill="#FFF7E3"/>
+      <path d="M19.2 37.6 L16.6 35.6 M20.6 36.4 L19.2 33.8 M43 36.6 L45.6 34.6 M41.6 35.4 L43 32.8" fill="none" stroke="#3A2618" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+    <g class="eyes-closed" style="display:none">
+      <path d="M18.6 41.5 Q23 44.5 27.4 41.5 M35.6 40.5 Q40 43.5 44.4 40.5" fill="none" stroke="#3A2618" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Maul -->
+    <use href="#muzzle" fill="url(#pink)"/>
+    <g clip-path="url(#cMuz)">
+      <path d="M14 70 Q30 80 50 64 L50 80 L14 80 Z" fill="#EB7F94" opacity=".8" filter="url(#b2)"/>
+      <ellipse cx="25" cy="55" rx="8" ry="2.6" fill="#FFF7E3" opacity=".85" filter="url(#b1)"/>
+    </g>
+    <use href="#muzzle" fill="none" stroke="#3A2618" stroke-opacity=".75" stroke-width="1.7"/>
+    <ellipse cx="24" cy="60.5" rx="2.2" ry="3" transform="rotate(-20 24 60.5)" fill="#7E1E22"/>
+    <ellipse cx="38" cy="60" rx="2.1" ry="2.9" transform="rotate(20 38 60)" fill="#7E1E22"/>
+    <path d="M25 68.5 Q31 71 37 68.5" fill="none" stroke="#7E1E22" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- Grasbüschel an den Hufen -->
+  <g fill="#6CC04A" stroke="#2F8A3B" stroke-width=".8" stroke-linejoin="round">
+    <use href="#tuft" x="45" y="103"/><use href="#tuft" x="59" y="103"/><use href="#tuft" x="98" y="95"/><use href="#tuft" x="121" y="90"/>
+  </g>
+  <g fill="#B5E655">
+    <circle cx="44" cy="99" r=".9"/><circle cx="58" cy="98" r=".9"/><circle cx="97" cy="91" r=".9"/>
+  </g>
+</svg>

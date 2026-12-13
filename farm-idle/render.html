@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Farm Idle – Sprite-Renderer</title>
+  <style>
+    body { margin: 0; padding: 24px; font: 14px system-ui, sans-serif; color: #3A2618; background: #EFE6CF; }
+    #out { display: flex; gap: 24px; flex-wrap: wrap; }
+    figure { margin: 0; padding: 16px; border: 2px solid #3A2618; border-radius: 12px;
+      background: radial-gradient(circle at 30% 30%, #B5E655, #6CC04A 70%); }
+    figcaption { margin-top: 6px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>Sprite-Renderer</h1>
+  <p id="status">rendere …</p>
+  <div id="out"></div>
+  <script type="module" src="/src/render/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+  <defs>
+    <path id="tile" d="M64 0 L128 32 L64 64 L0 32 Z"/>
+    <clipPath id="clip"><use href="#tile"/></clipPath>
+    <linearGradient id="light" x1="0" y1="0" x2="128" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B5E655" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#B5E655" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#2F8A3B" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2F8A3B" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="tuft" d="M-5 2 Q-4.5 -2 -2.5 -5 M0 2 Q-0.5 -4 1.5 -7.5 M5 2 Q4.5 -2 6.5 -4.5" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+  </defs>
+  <use href="#tile" fill="#6CC04A"/>
+  <g clip-path="url(#clip)">
+    <use href="#tile" fill="url(#light)"/>
+    <g filter="url(#blur)">
+      <ellipse cx="42" cy="22" rx="20" ry="8" fill="#B5E655" opacity=".5"/>
+      <ellipse cx="88" cy="42" rx="22" ry="8" fill="#2F8A3B" opacity=".25"/>
+      <ellipse cx="70" cy="18" rx="10" ry="4" fill="#2F8A3B" opacity=".18"/>
+    </g>
+    <g stroke="#2F8A3B" opacity=".8">
+      <use href="#tuft" x="40" y="26"/><use href="#tuft" x="72" y="14"/><use href="#tuft" x="90" y="37"/>
+      <use href="#tuft" x="56" y="45"/><use href="#tuft" x="28" y="36"/><use href="#tuft" x="100" y="29"/>
+      <use href="#tuft" x="66" y="31"/><use href="#tuft" x="77" y="51"/><use href="#tuft" x="50" y="18"/>
+    </g>
+    <g stroke="#B5E655" opacity=".9">
+      <use href="#tuft" x="39.2" y="25.2"/><use href="#tuft" x="71.2" y="13.2"/><use href="#tuft" x="27.2" y="35.2"/>
+      <use href="#tuft" x="49.2" y="17.2"/><use href="#tuft" x="65.2" y="30.2"/>
+    </g>
+    <g fill="#FFF7E3" opacity=".55">
+      <circle cx="58" cy="24" r="1"/><circle cx="84" cy="27" r=".9"/><circle cx="36" cy="40" r=".9"/><circle cx="66" cy="54" r="1"/>
+    </g>
+          </g>
+</svg>

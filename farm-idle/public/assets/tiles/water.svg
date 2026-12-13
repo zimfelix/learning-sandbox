@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+  <defs>
+    <path id="tile" d="M64 0 L128 32 L64 64 L0 32 Z"/>
+    <clipPath id="clip"><use href="#tile"/></clipPath>
+    <linearGradient id="depth" x1="0" y1="0" x2="128" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9BE7F7" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="#9BE7F7" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#1D6BAA" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1D6BAA" stop-opacity=".1"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="wave" d="M-9 0 Q-4.5 -4 0 0 Q4.5 4 9 0" fill="none" stroke-linecap="round"/>
+  </defs>
+  <use href="#tile" fill="#39B0E3"/>
+  <g clip-path="url(#clip)">
+    <use href="#tile" fill="url(#depth)"/>
+    <g filter="url(#blur)">
+      <ellipse cx="46" cy="22" rx="22" ry="7" fill="#9BE7F7" opacity=".25"/>
+      <ellipse cx="90" cy="44" rx="22" ry="8" fill="#1D6BAA" opacity=".15"/>
+    </g>
+    <g stroke="#1D6BAA" stroke-width="2.4" opacity=".45">
+      <use href="#wave" x="44" y="31"/><use href="#wave" x="84" y="22"/><use href="#wave" x="70" y="46"/>
+      <use href="#wave" x="22" y="34"/><use href="#wave" x="106" y="36"/><use href="#wave" x="56" y="13"/>
+    </g>
+    <g stroke="#9BE7F7" stroke-width="2">
+      <use href="#wave" x="44" y="29.4"/><use href="#wave" x="84" y="20.4"/><use href="#wave" x="70" y="44.4"/>
+      <use href="#wave" x="22" y="32.4"/><use href="#wave" x="106" y="34.4"/><use href="#wave" x="56" y="11.4"/>
+    </g>
+    <g fill="#FFF7E3">
+      <ellipse cx="38" cy="26" rx="2.2" ry="1" opacity=".9"/>
+      <ellipse cx="78" cy="17" rx="1.6" ry=".8" opacity=".8"/>
+      <ellipse cx="64" cy="41" rx="1.6" ry=".8" opacity=".7"/>
+    </g>
+  </g>
+</svg>

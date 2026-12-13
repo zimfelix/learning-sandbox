@@ -1,0 +1,29 @@
+:root { --ink: #3A2618; --cream: #FFF7E3; }
+body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: var(--ink); background: #EFE6CF; }
+header { padding: 20px 28px 8px; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+h2 { margin: 26px 28px 10px; font-size: 18px; }
+header label { margin-right: 18px; font-size: 14px; }
+#palette { display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 28px; }
+.ramp { background: var(--cream); border: 2px solid var(--ink); border-radius: 10px; padding: 8px; }
+.ramp b { display: block; font-size: 12px; margin-bottom: 6px; }
+.swatch { display: inline-block; width: 44px; height: 44px; margin-right: 4px; border-radius: 6px;
+  border: 2px solid var(--ink); font-size: 9px; vertical-align: top; }
+.swatch span { display: block; margin-top: 46px; text-align: center; }
+.ramp { padding-bottom: 20px; }
+.group { display: flex; flex-wrap: wrap; gap: 16px; padding: 0 28px; }
+.card { background: var(--cream); border: 2px solid var(--ink); border-radius: 12px; padding: 10px;
+  display: flex; flex-direction: column; align-items: center; }
+.stage { position: relative; padding: 16px; border-radius: 8px; }
+.grassy .stage { background: radial-gradient(circle at 30% 30%, #B5E655, #6CC04A 70%); }
+.stage img { display: block; }
+.zoom .stage img { zoom: 2; }
+.anchor { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; pointer-events: none; }
+.anchor::before, .anchor::after { content: ''; position: absolute; background: #e0201a; }
+.anchor::before { left: 4px; width: 2px; height: 10px; }
+.anchor::after { top: 4px; width: 10px; height: 2px; }
+.card code { margin-top: 6px; font-size: 12px; }
+.missing { width: 96px; height: 64px; display: grid; place-items: center; font-size: 12px; opacity: .6; }
+.iso-demo { position: relative; height: 470px; margin: 0 28px; background: #39B0E3; border-radius: 12px;
+  border: 2px solid var(--ink); overflow: hidden; width: 640px; }
+.iso-demo img { position: absolute; }

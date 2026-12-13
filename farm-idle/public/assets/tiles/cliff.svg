@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <path id="tile" d="M64 0 L128 32 L64 64 L0 32 Z"/>
+    <clipPath id="clip"><use href="#tile"/></clipPath>
+    <path id="left" d="M0 32 L64 64 L64 112 Q58 116 52 111 Q44 110 40 104 Q32 104 26 98 Q18 97 14 91 Q6 90 3 84 Q0 82 0 79 Z"/>
+    <path id="right" d="M64 64 L128 32 L128 79 Q126 84 120 85 Q114 91 106 92 Q100 98 92 98 Q86 104 78 104 Q72 111 64 112 Z"/>
+    <clipPath id="cl"><use href="#left"/></clipPath>
+    <clipPath id="cr"><use href="#right"/></clipPath>
+    <linearGradient id="light" x1="0" y1="0" x2="128" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B5E655" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#B5E655" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#2F8A3B" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2F8A3B" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="rockL" x1="0" y1="40" x2="40" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6D3AE"/><stop offset=".45" stop-color="#B09272"/><stop offset="1" stop-color="#735C47"/>
+    </linearGradient>
+    <linearGradient id="rockR" x1="70" y1="40" x2="110" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B09272"/><stop offset=".5" stop-color="#735C47"/><stop offset="1" stop-color="#6A3A1C"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="128" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B5E655"/><stop offset=".49" stop-color="#6CC04A"/>
+      <stop offset=".51" stop-color="#2F8A3B"/><stop offset="1" stop-color="#2F8A3B"/>
+    </linearGradient>
+    <radialGradient id="stoneL" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#E6D3AE"/><stop offset="1" stop-color="#B09272"/>
+    </radialGradient>
+    <radialGradient id="stoneR" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#B09272"/><stop offset="1" stop-color="#735C47"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+    <path id="tuft" d="M-5 2 Q-4.5 -2 -2.5 -5 M0 2 Q-0.5 -4 1.5 -7.5 M5 2 Q4.5 -2 6.5 -4.5" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+    <g id="sL">
+      <ellipse rx="10" ry="7" fill="url(#stoneL)" stroke="#735C47" stroke-width="1.5"/>
+      <path d="M-7 -1 Q-5 -5.5 1 -6" fill="none" stroke="#FFF7E3" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M-4 6 Q4 7 8.5 2" fill="none" stroke="#3A2618" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+    </g>
+    <g id="sR">
+      <ellipse rx="10" ry="7" fill="url(#stoneR)" stroke="#3A2618" stroke-width="1.5" stroke-opacity=".55"/>
+      <path d="M-7 -1 Q-5 -5.5 1 -6" fill="none" stroke="#B09272" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
+    </g>
+  </defs>
+
+  <!-- weicher Schatten der Klippe auf dem Wasser -->
+  <path d="M0 84 L64 118 L128 84 L128 96 L64 126 L0 96 Z" fill="#1D6BAA" opacity=".55" filter="url(#blur)"/>
+
+  <!-- Seitenflächen: links Mitte, rechts Schatten -->
+  <use href="#left" fill="url(#rockL)"/>
+  <use href="#right" fill="url(#rockR)"/>
+  <g clip-path="url(#cl)">
+    <path d="M0 32 L64 64 L64 78 Q58 74 50 70 Q44 68 36 62 Q28 60 20 54 Q12 52 6 46 L0 44 Z" fill="#A0622D"/>
+    <path d="M0 44 Q8 48 14 52 Q24 54 32 60 Q42 64 50 68 Q58 72 64 76" fill="none" stroke="#6A3A1C" stroke-width="1.5" opacity=".7"/>
+    <use href="#sL" transform="translate(14 63) rotate(26.6)"/>
+    <use href="#sL" transform="translate(37 74) rotate(26.6) scale(.9)"/>
+    <use href="#sL" transform="translate(24 85) rotate(26.6) scale(.8)"/>
+    <use href="#sL" transform="translate(52 93) rotate(26.6)"/>
+    <use href="#sL" transform="translate(8 78) rotate(26.6) scale(.6)"/>
+    <use href="#left" fill="none" stroke="#3A2618" stroke-opacity=".22" stroke-width="10" transform="translate(-5 -5)"/>
+  </g>
+  <g clip-path="url(#cr)">
+    <path d="M64 64 L128 32 L128 46 Q122 48 116 52 Q108 54 100 60 Q92 62 84 68 Q76 70 70 76 L64 78 Z" fill="#6A3A1C"/>
+    <use href="#sR" transform="translate(82 74) rotate(-26.6)"/>
+    <use href="#sR" transform="translate(108 62) rotate(-26.6) scale(.9)"/>
+    <use href="#sR" transform="translate(96 86) rotate(-26.6) scale(.85)"/>
+    <use href="#sR" transform="translate(118 80) rotate(-26.6) scale(.6)"/>
+    <use href="#sR" transform="translate(74 96) rotate(-26.6) scale(.7)"/>
+    <use href="#right" fill="#3A2618" opacity=".18"/>
+  </g>
+  <path d="M64 66 L64 111" stroke="#3A2618" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+
+  <!-- Kontur der Unterkante -->
+  <path d="M0 79 Q0 82 3 84 Q6 90 14 91 Q18 97 26 98 Q32 104 40 104 Q44 110 52 111 Q58 116 64 112 Q72 111 78 104 Q86 104 92 98 Q100 98 106 92 Q114 91 120 85 Q126 84 128 79" fill="none" stroke="#3A2618" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Gischt -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M2 90 Q10 96 18 98 M24 104 Q32 108 38 110 M46 115 Q54 120 62 120 M66 120 Q74 118 80 112 M88 106 Q96 105 102 100 M110 97 Q118 93 126 88" stroke="#9BE7F7" stroke-width="5" opacity=".7" filter="url(#soft)"/>
+    <path d="M2 90 Q10 96 18 98 M24 104 Q32 108 38 110 M46 115 Q54 120 62 120 M66 120 Q74 118 80 112 M88 106 Q96 105 102 100 M110 97 Q118 93 126 88" stroke="#FFF7E3" stroke-width="2.4"/>
+  </g>
+
+  <!-- Grasdeckel wie grass.svg -->
+  <use href="#tile" fill="#6CC04A"/>
+  <g clip-path="url(#clip)">
+    <use href="#tile" fill="url(#light)"/>
+    <g filter="url(#blur)">
+      <ellipse cx="42" cy="22" rx="20" ry="8" fill="#B5E655" opacity=".5"/>
+      <ellipse cx="88" cy="42" rx="22" ry="8" fill="#2F8A3B" opacity=".25"/>
+    </g>
+    <g stroke="#2F8A3B" opacity=".8">
+      <use href="#tuft" x="40" y="26"/><use href="#tuft" x="72" y="14"/><use href="#tuft" x="90" y="37"/>
+      <use href="#tuft" x="56" y="45"/><use href="#tuft" x="28" y="36"/><use href="#tuft" x="100" y="29"/>
+      <use href="#tuft" x="66" y="31"/><use href="#tuft" x="50" y="18"/>
+    </g>
+    <g stroke="#B5E655" opacity=".9">
+      <use href="#tuft" x="39.2" y="25.2"/><use href="#tuft" x="71.2" y="13.2"/><use href="#tuft" x="27.2" y="35.2"/>
+      <use href="#tuft" x="49.2" y="17.2"/>
+    </g>
+      </g>
+
+  <!-- überhängende Grasnarbe -->
+  <path d="M0 32 L64 64 L128 32 L128 38 Q122 44 116 41 Q110 48 104 45 Q98 52 92 50 Q86 56 80 54 Q74 62 68 60 Q66 67 64 70 Q60 66 58 63 Q52 61 48 57 Q42 56 38 52 Q32 52 28 47 Q22 46 18 43 Q12 42 8 37 Q4 38 0 36 Z" fill="url(#lip)"/>
+  <path d="M0 36 Q4 38 8 37 Q12 42 18 43 Q22 46 28 47 Q32 52 38 52 Q42 56 48 57 Q52 61 58 63 Q60 66 64 70 Q66 67 68 60 Q74 62 80 54 Q86 56 92 50 Q98 52 104 45 Q110 48 116 41 Q122 44 128 38" fill="none" stroke="#3A2618" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M2 33 L62 63" stroke="#B5E655" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+  <path d="M66 63 L126 33" stroke="#6CC04A" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+</svg>
