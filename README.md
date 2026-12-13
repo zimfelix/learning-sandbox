@@ -16,6 +16,7 @@ learning-sandbox/
 ├── python_learning/   Python-Basics: Uni-Kurs + Video-Tutorial, nutzt Root-`.venv/`
 ├── sales_research/    Recherche-Ablage zu Vertriebsthemen (Berichte, kein Code)
 ├── hausverwaltung-website/  Recherche + daraus erzeugte statische Website (Ausnahme, s. u.)
+├── ki-video-pilot/      KI-produziertes Pilotvideo (Remotion, Piper, Whisper), siehe README
 └── obsidian/          unabhängiges Lernkarten-Vorhaben
     ├── AGENTS.md      spezielle Regeln für Lernkarten
     ├── README.md      Einstieg und Ablage
@@ -34,6 +35,7 @@ Die bestehende doppelte Ebene `obsidian/obsidian/` bleibt vorerst erhalten; es w
 | `obsidian/` | Lernkarten, SVG-Vorschauen und Darstellung in Obsidian erproben | [Obsidian](obsidian/README.md) |
 | `sales_research/` | Recherche-Ablage zu Vertriebsthemen (z. B. Beschaffung von Entscheider-Nummern), kein Code | [Sales Research](sales_research/README.md) |
 | `hausverwaltung-website/` | Recherche zur Website einer neu gegründeten Hausverwaltung mit Kurzfassung und statischer Website auf Cloudflare Pages (Ausnahme, s. u.) | [Hausverwaltungswebsite](hausverwaltung-website/README.md) |
+| `ki-video-pilot/` | Experiment (Liefermodus): 10-minütiges deutsches Aufklärungsvideo „Überhypt oder unterschätzt?“ weitgehend mit Claude produziert (Recherche, Skript, lokale Stimme, Remotion-Schnitt), mit Schlussanalyse zu Möglichkeiten und Grenzen; interner Pilot, nicht veröffentlicht | [KI-Video-Pilot](ki-video-pilot/README.md) |
 
 Obsidian ist keine Voraussetzung für das SQL-Lernen. Weitere Vorhaben können nach Absprache eigene Unterordner erhalten. Es gibt keinen zentralen Programmstart; Ausführung und Dependencies (Abhängigkeiten) stehen in der jeweiligen README.
 
