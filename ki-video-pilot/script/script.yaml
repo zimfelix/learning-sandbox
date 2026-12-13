@@ -1,0 +1,516 @@
+# Pilotvideo: "Überhypt oder unterschätzt?" – Skript und Shot-Liste
+#
+# Aufbau: Jeder Beat ist ein gesprochener Satz (say) oder eine stille Karte (dur).
+#   say    Text für Untertitel und Sprecher
+#   tts    optionale Aussprache-Variante für Piper (Zahlen ausgeschrieben, Namen eingedeutscht)
+#   shots  1..n Einstellungen, die sich die Dauer des Beats teilen (w = Gewicht, Standard 1)
+#   sfx    Geräusch beim Start des Beats (whoosh, boom, hit, riser, glitch, tick, type)
+#   pause  Stille nach dem Satz in Sekunden (Standard 0.35)
+# Fakten und Quellen: research/sources.md
+
+meta:
+  title: "Überhypt oder unterschätzt?"
+  subtitle: "Die ehrliche Bilanz der KI-Revolution"
+  fps: 30
+  width: 1920
+  height: 1080
+
+music:
+  - {at: open-01, src: music/dark_fog.mp3, vol: 0.20}
+  - {at: ch1-card, src: music/crypto.mp3, vol: 0.16}
+  - {at: ch2-card, src: music/ossuary_air.mp3, vol: 0.20}
+  - {at: ch3-card, src: music/rising_tide.mp3, vol: 0.18}
+  - {at: ch4-card, src: music/long_note_four.mp3, vol: 0.20}
+  - {at: ch5-card, src: music/floating_cities.mp3, vol: 0.17}
+
+beats:
+  # ───────────────────────── COLD OPEN ─────────────────────────
+  - id: open-01
+    say: "Am 6. Oktober 2026 war Nvidia das wertvollste Unternehmen der Welt."
+    tts: "Am sechsten Oktober zweitausendsechsundzwanzig war Nvidia das wertvollste Unternehmen der Welt."
+    shots:
+      - {type: image, src: ai/chip_macro.png, move: in, grade: cold}
+      - {type: ticker, symbol: NVDA, value: "239,24 $", delta: "Allzeithoch · 06.10.2026", tone: up}
+  - id: open-02
+    say: "Sechs Wochen später hatte die Aktie fast die Hälfte ihres Wertes verloren."
+    shots:
+      - {type: stock, data: nvda, from: "2025-06-01", focus: crash, title: "Nvidia-Aktie (Schlusskurse, USD)", source: "Yahoo Finance"}
+  - id: open-03
+    say: "2,7 Billionen Dollar. Einfach weg."
+    tts: "Zwei Komma sieben Billionen Dollar. Einfach weg."
+    sfx: boom
+    pause: 0.6
+    shots:
+      - {type: number, value: -2.7, decimals: 1, suffix: " Bio. $", label: "Börsenwert, den Nvidia vom 6.10. bis 20.11.2026 verlor", tone: down, source: "Quartz, 10.12.2026"}
+  - id: open-04
+    say: "Seitdem streiten Investoren, Forscher und Tech-Chefs über eine einzige Frage."
+    shots:
+      - {type: image, src: ai/trading_floor_red.png, move: left, grade: warm}
+      - {type: image, src: ai/boardroom.png, move: in, grade: cold}
+  - id: open-05
+    say: "Ist künstliche Intelligenz die wichtigste Technologie unserer Zeit?"
+    shots:
+      - {type: quote, text: "KI ist tiefgreifender als Elektrizität oder Feuer.", author: "Sundar Pichai", role: "CEO von Google, 2018 (sinngemäß übersetzt)"}
+  - id: open-06
+    say: "Oder nur die teuerste Blase der Geschichte?"
+    sfx: glitch
+    shots:
+      - {type: image, src: ai/bubble.png, move: in, grade: cold, fx: glitch}
+  - id: open-07
+    say: "Sogar Sam Altman, der Chef von OpenAI, sagte im August 2025 sinngemäß: Ja, die Investoren sind beim Thema KI gerade überdreht."
+    tts: "Sogar Sam Altman, der Chef von Open Ei Ei, sagte im August zweitausendfünfundzwanzig sinngemäß: Ja, die Investoren sind beim Thema KI gerade überdreht."
+    shots:
+      - {type: quote, text: "Sind Investoren insgesamt gerade überdreht, was KI angeht? Meine Meinung: Ja.", author: "Sam Altman", role: "CEO von OpenAI, August 2025 (übersetzt)", img: commons/altman.jpg}
+  - id: open-08
+    say: "Ich habe versucht, diese Frage so ehrlich wie möglich zu beantworten. Mit echten Daten statt Bauchgefühl."
+    shots:
+      - {type: terminal, lines: ["$ recherche --thema 'KI: Hype oder Revolution?'", "→ 31 Quellen geprüft", "→ Nasdaq 1971–2026 (FRED) geladen", "→ METR Time Horizons (CC BY 4.0) geladen", "→ Nvidia-Kurs 2022–2026 geladen", "✓ Fakten mit Quellen verknüpft"]}
+  - id: open-09
+    say: "Und es gibt da noch etwas, das du wissen solltest."
+    pause: 0.5
+    shots:
+      - {type: image, src: ai/ai_eye.png, move: in, grade: cold}
+  - id: open-10
+    say: "Dieses Video wurde fast vollständig von einer KI gemacht. Recherche, Skript, Grafiken, Schnitt. Und diese Stimme."
+    shots:
+      - {type: image, src: ai/editing_suite.png, move: right, grade: cold}
+      - {type: terminal, lines: ["$ claude --goal 'Pilotvideo: Ist KI over- oder underhyped?'", "→ Skript: 95 Beats geschrieben", "→ Bilder: lokal generiert (Z-Image-Turbo)", "→ Stimme: Piper TTS (thorsten-high)", "→ Schnitt: Remotion (React) → MP4", "✓ render 1920×1080 @ 30 fps"]}
+  - id: open-11
+    say: "Ob das beeindruckend ist oder eher peinlich, kannst du am Ende selbst entscheiden."
+    pause: 0.5
+    shots:
+      - {type: image, src: ai/datacenter_corridor.png, move: in, grade: cold}
+  - id: title
+    dur: 4.2
+    sfx: boom
+    shots:
+      - {type: title}
+
+  # ───────────────────────── KAPITEL 1: DAS GELD ─────────────────────────
+  - id: ch1-card
+    dur: 2.8
+    sfx: whoosh
+    shots:
+      - {type: chapter, num: "01", title: "Das Geld"}
+  - id: ch1-01
+    say: "Um zu verstehen, warum gerade so viele nervös werden, müssen wir dem Geld folgen."
+    shots:
+      - {type: image, src: ai/money_datacenter.png, move: in, grade: warm}
+  - id: ch1-02
+    say: "Microsoft, Alphabet, Amazon, Meta und Oracle investieren allein 2026 zwischen 660 und 700 Milliarden Dollar in Rechenzentren, Chips und Strom."
+    tts: "Microsoft, Alphabet, Amazon, Meta und Oracle investieren allein zweitausendsechsundzwanzig zwischen sechshundertsechzig und siebenhundert Milliarden Dollar in Rechenzentren, Chips und Strom."
+    shots:
+      - {type: image, src: ai/server_construction.png, move: up, grade: cold, w: 0.8}
+      - {type: number, value: 700, prefix: "≈ ", suffix: " Mrd. $", label: "Investitionen der fünf größten US-Cloudkonzerne in KI-Infrastruktur 2026", source: "Reuters · InfoWorld, 2026", w: 1.4}
+  - id: ch1-03
+    say: "Das ist umgerechnet mehr als der gesamte deutsche Bundeshaushalt für dieses Jahr."
+    shots:
+      - {type: bars, title: "2026 im Vergleich (Mrd. Euro)", unit: " Mrd. €", bars: [{label: "KI-Investitionen Big Tech (≈700 Mrd. $)", value: 600, tone: accent}, {label: "Bundeshaushalt Deutschland", value: 524.5}], source: "Bundesregierung; Umrechnung ≈ 1,17 $/€"}
+  - id: ch1-04
+    say: "Fast doppelt so viel wie noch ein Jahr zuvor."
+    shots:
+      - {type: image, src: ai/power_lines.png, move: right, grade: warm}
+  - id: ch1-05
+    say: "Weltweit flossen 2025 über 580 Milliarden Dollar Unternehmensgeld in KI. Ein Plus von 130 Prozent in nur einem Jahr."
+    tts: "Weltweit flossen zweitausendfünfundzwanzig über fünfhundertachtzig Milliarden Dollar Unternehmensgeld in KI. Ein Plus von hundertdreißig Prozent in nur einem Jahr."
+    shots:
+      - {type: number, value: 581.7, decimals: 1, suffix: " Mrd. $", label: "Unternehmensinvestitionen in KI weltweit, 2025 (+130 %)", source: "Stanford AI Index 2026"}
+  - id: ch1-06
+    say: "Das Problem: Ein Teil dieses Geldes fließt im Kreis."
+    sfx: hit
+    shots:
+      - {type: image, src: ai/chart_wall.png, move: in, grade: cold}
+  - id: ch1-07
+    say: "Nvidia kündigte 2025 an, bis zu 100 Milliarden Dollar in OpenAI zu investieren."
+    tts: "Nvidia kündigte zweitausendfünfundzwanzig an, bis zu hundert Milliarden Dollar in Open Ei Ei zu investieren."
+    shots:
+      - {type: loop, step: 1}
+  - id: ch1-08
+    say: "OpenAI kauft damit Rechenleistung, unter anderem bei Oracle."
+    tts: "Open Ei Ei kauft damit Rechenleistung, unter anderem bei Oracle."
+    shots:
+      - {type: loop, step: 2}
+  - id: ch1-09
+    say: "Und Oracle kauft für seine Rechenzentren: Chips von Nvidia."
+    sfx: hit
+    shots:
+      - {type: loop, step: 3}
+  - id: ch1-10
+    say: "Kritiker nennen das Kreislauf-Finanzierung. Und sie erinnert an etwas."
+    shots:
+      - {type: loop, step: 4}
+  - id: ch1-11
+    say: "Um das Jahr 2000 liehen Ausrüster wie Cisco, Nortel und Lucent ihren eigenen Kunden Geld, damit diese ihre Geräte kaufen konnten."
+    tts: "Um das Jahr zweitausend liehen Ausrüster wie Cisco, Nortel und Lucent ihren eigenen Kunden Geld, damit diese ihre Geräte kaufen konnten."
+    shots:
+      - {type: image, src: ai/dotcom_office_2000.png, move: left, grade: sepia, caption: "Telekom-Boom, 1999"}
+  - id: ch1-12
+    say: "Als die Kunden pleitegingen, brach das Kartenhaus zusammen."
+    sfx: hit
+    shots:
+      - {type: image, src: ai/dotcom_abandoned.png, move: in, grade: sepia, caption: "2001"}
+  - id: ch1-13
+    say: "Und auch die Börse hat inzwischen gemerkt, dass Investitionen noch keine Gewinne sind."
+    shots:
+      - {type: image, src: ai/wall_street_rain.png, move: in, grade: cold}
+  - id: ch1-14
+    say: "Nach den US-Zwischenwahlen am 3. November begann ein Ausverkauf bei KI-Aktien."
+    tts: "Nach den US-Zwischenwahlen am dritten November begann ein Ausverkauf bei KI-Aktien."
+    shots:
+      - {type: headline, outlet: "QUARTZ", date: "10. Dezember 2026", title: "Nvidia and Tesla drag stocks lower, the latest blow in weeks of AI selloff turmoil", highlight: "AI selloff", de: "Nvidia und Tesla ziehen Aktien nach unten – der jüngste Schlag in wochenlangen KI-Turbulenzen"}
+  - id: ch1-15
+    say: "Am 20. November verlor Nvidia an einem einzigen Tag 14 Prozent. Es war die schlechteste Woche der Aktie seit Oktober 2008."
+    tts: "Am zwanzigsten November verlor Nvidia an einem einzigen Tag vierzehn Prozent. Es war die schlechteste Woche der Aktie seit Oktober zweitausendacht."
+    shots:
+      - {type: stock, data: nvda, from: "2026-05-01", focus: crash2, title: "Nvidia-Aktie 2026 (Schlusskurse, USD)", source: "Yahoo Finance · Quartz", w: 1.5}
+      - {type: number, value: -22.9, decimals: 1, suffix: " %", label: "Wochenverlust 16.–20.11.2026 – schlechteste Woche seit Oktober 2008", tone: down, source: "Quartz / CNN"}
+  - id: ch1-16
+    say: "Der Nasdaq 100 rutschte zeitweise 20 Prozent unter sein Rekordhoch."
+    tts: "Der Nasdaq hundert rutschte zeitweise zwanzig Prozent unter sein Rekordhoch."
+    sfx: boom
+    shots:
+      - {type: number, value: -20, suffix: " %", label: "Nasdaq 100 unter Rekordhoch (25.11.2026) – Schwelle zum Bärenmarkt", tone: down, source: "Bloomberg via Quartz"}
+  - id: ch1-17
+    say: "Ist die KI-Blase also gerade geplatzt? Oder übertreibt die Börse, wie so oft, in beide Richtungen?"
+    shots:
+      - {type: image, src: ai/bubble.png, move: out, grade: cold}
+      - {type: image, src: ai/trading_floor_red.png, move: right, grade: warm}
+  - id: ch1-18
+    say: "Um das zu beantworten, müssen wir weg von den Aktienkursen. Hin zu der Frage: Was kann diese Technologie heute wirklich?"
+    pause: 0.6
+    shots:
+      - {type: image, src: ai/ai_eye.png, move: in, grade: cold, fx: glitch}
+
+  # ───────────────────────── KAPITEL 2: DIE ENTTÄUSCHUNG ─────────────────────────
+  - id: ch2-card
+    dur: 2.8
+    sfx: whoosh
+    shots:
+      - {type: chapter, num: "02", title: "Die Enttäuschung"}
+  - id: ch2-01
+    say: "Fangen wir mit den Argumenten der Skeptiker an. Und die sind stärker, als viele zugeben."
+    shots:
+      - {type: image, src: ai/fog_figure.png, move: in, grade: cold}
+  - id: ch2-02
+    say: "Im August 2025 veröffentlichte eine Forschungsgruppe am MIT einen Bericht, der die Branche aufschreckte."
+    tts: "Im August zweitausendfünfundzwanzig veröffentlichte eine Forschungsgruppe am M I T einen Bericht, der die Branche aufschreckte."
+    shots:
+      - {type: headline, outlet: "FORTUNE", date: "18. August 2025", title: "MIT report: 95% of generative AI pilots at companies are failing", highlight: "95%", de: "MIT-Bericht: 95 % der Pilotprojekte mit generativer KI in Unternehmen scheitern"}
+  - id: ch2-03
+    say: "Bei rund 95 Prozent der untersuchten KI-Pilotprojekte war keine messbare Wirkung auf den Gewinn zu erkennen."
+    tts: "Bei rund fünfundneunzig Prozent der untersuchten KI-Pilotprojekte war keine messbare Wirkung auf den Gewinn zu erkennen."
+    shots:
+      - {type: waffle, lit: 5, label: "Nur etwa 5 von 100 Pilotprojekten zeigten messbaren Effekt auf Umsatz oder Gewinn", source: "MIT NANDA: The GenAI Divide, 2025"}
+  - id: ch2-04
+    say: "Fairerweise: Die Studie betraf vor allem selbst gebaute Firmenlösungen. Viele Mitarbeiter nutzen KI längst auf eigene Faust."
+    shots:
+      - {type: image, src: ai/office_phone_ai.png, move: left, grade: cold}
+  - id: ch2-05
+    say: "Aber das Muster wiederholt sich."
+    shots:
+      - {type: image, src: ai/call_center_empty.png, move: in, grade: cold}
+  - id: ch2-06
+    say: "Der Zahlungsdienstleister Klarna verkündete 2024 stolz, sein KI-Assistent erledige die Arbeit von 700 Mitarbeitern im Kundenservice."
+    tts: "Der Zahlungsdienstleister Klarna verkündete zweitausendvierundzwanzig stolz, sein KI-Assistent erledige die Arbeit von siebenhundert Mitarbeitern im Kundenservice."
+    shots:
+      - {type: number, value: 700, label: "Vollzeitstellen, deren Arbeit Klarnas KI-Assistent laut Firma 2024 übernahm", source: "Klarna, 2024"}
+  - id: ch2-07
+    say: "Ein Jahr später ruderte der Chef zurück. Man habe zu sehr auf die Kosten geachtet, die Qualität habe gelitten. Klarna stellte wieder Menschen ein."
+    shots:
+      - {type: quote, text: "Die Kosten waren ein zu dominanter Faktor. Am Ende steht dann eine geringere Qualität.", author: "Sebastian Siemiatkowski", role: "CEO von Klarna, Mai 2025 (sinngemäß übersetzt)"}
+  - id: ch2-08
+    say: "Noch unangenehmer ist eine Studie der Forschungsorganisation METR aus dem Sommer 2025."
+    tts: "Noch unangenehmer ist eine Studie der Forschungsorganisation Meter aus dem Sommer zweitausendfünfundzwanzig."
+    shots:
+      - {type: image, src: ai/developer_night.png, move: in, grade: cold}
+  - id: ch2-09
+    say: "Erfahrene Open-Source-Entwickler bearbeiteten echte Aufgaben. Per Zufall mal mit KI-Werkzeugen, mal ohne."
+    tts: "Erfahrene Open-Sors-Entwickler bearbeiteten echte Aufgaben. Per Zufall mal mit KI-Werkzeugen, mal ohne."
+    shots:
+      - {type: rct}
+  - id: ch2-10
+    say: "Vorher schätzten sie, die KI würde sie um 24 Prozent schneller machen."
+    tts: "Vorher schätzten sie, die KI würde sie um vierundzwanzig Prozent schneller machen."
+    shots:
+      - {type: metr, step: 1}
+  - id: ch2-11
+    say: "Danach glaubten sie immer noch, sie seien 20 Prozent schneller gewesen."
+    tts: "Danach glaubten sie immer noch, sie seien zwanzig Prozent schneller gewesen."
+    shots:
+      - {type: metr, step: 2}
+  - id: ch2-12
+    say: "Gemessen waren sie: 19 Prozent langsamer."
+    tts: "Gemessen waren sie: neunzehn Prozent langsamer."
+    sfx: boom
+    pause: 0.7
+    shots:
+      - {type: metr, step: 3}
+  - id: ch2-13
+    say: "Vielleicht ist das der wichtigste Satz über den KI-Hype: Das Gefühl von Produktivität ist nicht dasselbe wie Produktivität."
+    shots:
+      - {type: kinetic, lines: ["Gefühlte Produktivität", "≠", "Produktivität"], accent: 2}
+  - id: ch2-14
+    say: "Auch die Analysten von Gartner sehen generative KI inzwischen auf dem Weg ins sogenannte Tal der Enttäuschung."
+    tts: "Auch die Analysten von Gartner sehen generative KI inzwischen auf dem Weg ins sogenannte Tal der Enttäuschung."
+    shots:
+      - {type: hypecycle, label: "Generative KI", source: "Gartner Hype Cycle (Modell)"}
+  - id: ch2-15
+    say: "Und laut Gartner haben bisher nur 17 Prozent der Unternehmen überhaupt KI-Agenten im Einsatz."
+    tts: "Und laut Gartner haben bisher nur siebzehn Prozent der Unternehmen überhaupt KI-Agenten im Einsatz."
+    shots:
+      - {type: number, value: 17, suffix: " %", label: "der Unternehmen setzen KI-Agenten bereits ein", source: "Gartner Hype Cycle for Agentic AI, 2026"}
+  - id: ch2-16
+    say: "Selbst die besten Systeme scheitern an Dingen, die für uns banal sind. Roboter schaffen laut Stanford nur zwölf Prozent echter Haushaltsaufgaben, wie Wäsche falten oder Geschirr spülen."
+    shots:
+      - {type: image, src: ai/robot_laundry.png, move: in, grade: warm, w: 1.3}
+      - {type: number, value: 12, suffix: " %", label: "Erfolgsquote von Robotern bei echten Haushaltsaufgaben", source: "Stanford AI Index 2026"}
+  - id: ch2-17
+    say: "Bis hierhin klingt alles nach einer klassischen Blase. Teure Versprechen, wenig Ergebnis."
+    shots:
+      - {type: image, src: ai/bubble.png, move: in, grade: cold}
+  - id: ch2-18
+    say: "Aber das ist nur die halbe Geschichte."
+    sfx: glitch
+    pause: 0.6
+    shots:
+      - {type: image, src: ai/ai_eye.png, move: out, grade: cold, fx: glitch}
+
+  # ───────────────────────── KAPITEL 3: WAS DIE SKEPTIKER ÜBERSEHEN ─────────────────────────
+  - id: ch3-card
+    dur: 2.8
+    sfx: whoosh
+    shots:
+      - {type: chapter, num: "03", title: "Was die Skeptiker übersehen"}
+  - id: ch3-01
+    say: "Denn während die Börse nervös wird, passiert auf der technischen Seite etwas, das man kaum überschätzen kann."
+    shots:
+      - {type: image, src: ai/chip_macro.png, move: right, grade: cold}
+  - id: ch3-02
+    say: "Dieselben Forscher von METR messen nämlich auch, wie lang die Aufgaben sein dürfen, die KI-Agenten selbstständig lösen."
+    tts: "Dieselben Forscher von Meter messen nämlich auch, wie lang die Aufgaben sein dürfen, die KI-Agenten selbstständig lösen."
+    shots:
+      - {type: terminal, lines: ["agent> Aufgabe: Fehler im Trainingsskript finden und beheben", "agent> lese 14 Dateien …", "agent> starte Tests … 3 fehlgeschlagen", "agent> Patch angewendet", "agent> Tests … alle bestanden ✓"]}
+  - id: ch3-03
+    say: "Im März 2023 schaffte GPT-4 in der Hälfte der Fälle Aufgaben, für die ein Profi etwa vier Minuten braucht."
+    tts: "Im März zweitausenddreiundzwanzig schaffte G P T vier in der Hälfte der Fälle Aufgaben, für die ein Profi etwa vier Minuten braucht."
+    shots:
+      - {type: horizon, until: "2023-03-14"}
+  - id: ch3-04
+    say: "Im April 2026 lag dieser Wert bei rund 17 Stunden."
+    tts: "Im April zweitausendsechsundzwanzig lag dieser Wert bei rund siebzehn Stunden."
+    sfx: riser
+    shots:
+      - {type: horizon, until: "2026-04-07"}
+  - id: ch3-05
+    say: "Seit 2023 verdoppelt sich diese Spanne etwa alle vier Monate."
+    tts: "Seit zweitausenddreiundzwanzig verdoppelt sich diese Spanne etwa alle vier Monate."
+    shots:
+      - {type: kinetic, lines: ["× 2", "etwa alle 4 Monate"], accent: 0, source: "METR Time Horizon 1.1 (CC BY 4.0)"}
+  - id: ch3-06
+    say: "Würde die Reichweite eines Autos so wachsen, käme es nach drei Jahren nicht mehr 500 Kilometer weit, sondern über 250 000. Mehr als sechsmal um die Erde."
+    tts: "Würde die Reichweite eines Autos so wachsen, käme es nach drei Jahren nicht mehr fünfhundert Kilometer weit, sondern über zweihundertfünfzigtausend. Mehr als sechsmal um die Erde."
+    shots:
+      - {type: image, src: ai/car_highway.png, move: left, grade: cold}
+      - {type: number, value: 256000, suffix: " km", label: "500 km × 2⁹ – neun Verdopplungen in drei Jahren", source: "Rechenbeispiel"}
+  - id: ch3-07
+    say: "Der Stanford AI Index zeigt denselben Sprung. Bei realen Aufgaben im Terminal stieg die Erfolgsquote von KI-Agenten in einem Jahr von 20 auf über 77 Prozent."
+    tts: "Der Stänford Ei Ei Index zeigt denselben Sprung. Bei realen Aufgaben im Terminal stieg die Erfolgsquote von KI-Agenten in einem Jahr von zwanzig auf über siebenundsiebzig Prozent."
+    shots:
+      - {type: bars, title: "Terminal-Bench: Erfolgsquote von KI-Agenten", unit: " %", bars: [{label: "2025", value: 20}, {label: "2026", value: 77.3, tone: accent}], max: 100, source: "Stanford AI Index 2026"}
+  - id: ch3-08
+    say: "Bei Aufgaben aus der Cybersicherheit von 15 Prozent im Jahr 2024 auf 93 Prozent."
+    tts: "Bei Aufgaben aus der Cybersicherheit von fünfzehn Prozent im Jahr zweitausendvierundzwanzig auf dreiundneunzig Prozent."
+    shots:
+      - {type: bars, title: "Cybersicherheits-Aufgaben: Lösungsquote", unit: " %", bars: [{label: "2024", value: 15}, {label: "2026", value: 93, tone: accent}], max: 100, source: "Stanford AI Index 2026"}
+  - id: ch3-09
+    say: "Und das ist kein Phänomen aus dem Labor. Die Menschen benutzen es."
+    shots:
+      - {type: image, src: ai/crowd_phones.png, move: in, grade: cold}
+  - id: ch3-10
+    say: "Anfang 2026 nutzten 900 Millionen Menschen ChatGPT. Jede Woche."
+    tts: "Anfang zweitausendsechsundzwanzig nutzten neunhundert Millionen Menschen Tschätt G P T. Jede Woche."
+    shots:
+      - {type: users}
+  - id: ch3-11
+    say: "Laut Stanford erreichte generative KI innerhalb von drei Jahren eine Verbreitung von 53 Prozent. Schneller als der PC. Schneller als das Internet."
+    tts: "Laut Stänford erreichte generative KI innerhalb von drei Jahren eine Verbreitung von dreiundfünfzig Prozent. Schneller als der P C. Schneller als das Internet."
+    shots:
+      - {type: number, value: 53, suffix: " %", label: "Verbreitung generativer KI nach drei Jahren – schneller als PC und Internet", source: "Stanford AI Index 2026"}
+  - id: ch3-12
+    say: "Selbstfahrende Autos galten jahrelang als Paradebeispiel für leere KI-Versprechen."
+    shots:
+      - {type: image, src: ai/robotaxi_night.png, move: right, grade: cold}
+  - id: ch3-13
+    say: "Im Frühjahr 2026 fuhr allein Waymo in zehn US-Städten mehr als 500 000 bezahlte Fahrten. Pro Woche."
+    tts: "Im Frühjahr zweitausendsechsundzwanzig fuhr allein Weimo in zehn US-Städten mehr als fünfhunderttausend bezahlte Fahrten. Pro Woche."
+    shots:
+      - {type: number, value: 500000, suffix: "", label: "bezahlte Robotaxi-Fahrten pro Woche (Waymo, März 2026)", source: "TechCrunch, 27.03.2026"}
+  - id: ch3-14
+    say: "In der Wissenschaft ging die Hälfte des Chemie-Nobelpreises 2024 an Demis Hassabis und John Jumper. Für AlphaFold, eine KI, die die Struktur von Proteinen vorhersagt."
+    tts: "In der Wissenschaft ging die Hälfte des Chemie-Nobelpreises zweitausendvierundzwanzig an Demis Hassabis und John Dschamper. Für Alphafold, eine KI, die die Struktur von Proteinen vorhersagt."
+    shots:
+      - {type: image, src: ai/protein_lab.png, move: in, grade: cold, caption: "Nobelpreis für Chemie 2024"}
+  - id: ch3-15
+    say: "Und dann ist da noch eine Zahl, die zeigt, dass KI die Arbeitswelt schon verändert. Nur nicht so, wie viele gehofft hatten."
+    shots:
+      - {type: image, src: ai/young_graduate.png, move: in, grade: cold}
+  - id: ch3-16
+    say: "In den USA ist die Beschäftigung von Softwareentwicklern zwischen 22 und 25 Jahren seit 2024 um fast 20 Prozent gefallen. Bei ihren älteren Kollegen wächst sie weiter."
+    tts: "In den USA ist die Beschäftigung von Softwareentwicklern zwischen zweiundzwanzig und fünfundzwanzig Jahren seit zweitausendvierundzwanzig um fast zwanzig Prozent gefallen. Bei ihren älteren Kollegen wächst sie weiter."
+    shots:
+      - {type: split, left: {value: "−20 %", label: "Softwareentwickler, 22–25 Jahre", tone: down}, right: {value: "↑", label: "ältere Softwareentwickler", tone: up}, source: "Stanford AI Index 2026 (seit 2024)"}
+  - id: ch3-17
+    say: "Eine Technologie, die nichts kann, verdrängt keine Berufseinsteiger."
+    sfx: hit
+    shots:
+      - {type: kinetic, lines: ["Eine Technologie, die nichts kann,", "verdrängt keine Berufseinsteiger."], accent: 1}
+  - id: ch3-18
+    say: "Wie passt das zusammen? Eine Technologie, die gleichzeitig enttäuscht und alles verändert?"
+    pause: 0.6
+    shots:
+      - {type: image, src: ai/crossroads.png, move: in, grade: cold}
+
+  # ───────────────────────── KAPITEL 4: DAS MUSTER ─────────────────────────
+  - id: ch4-card
+    dur: 2.8
+    sfx: whoosh
+    shots:
+      - {type: chapter, num: "04", title: "Das Muster"}
+  - id: ch4-01
+    say: "Die Antwort liegt in der Geschichte. Denn das, was wir gerade erleben, ist schon oft passiert."
+    shots:
+      - {type: image, src: ai/newspaper_stack.png, move: in, grade: sepia}
+  - id: ch4-02
+    say: "1846 genehmigte das britische Parlament über 270 neue Eisenbahngesellschaften. Ganz Großbritannien war im Eisenbahnfieber."
+    tts: "Achtzehnhundertsechsundvierzig genehmigte das britische Parlament über zweihundertsiebzig neue Eisenbahngesellschaften. Ganz Großbritannien war im Eisenbahnfieber."
+    shots:
+      - {type: image, src: commons/railway_juggernaut.jpg, move: in, grade: sepia, caption: "„The Railway Juggernaut of 1845“ – Punch", fit: contain}
+      - {type: image, src: ai/railway_1840s.png, move: left, grade: sepia}
+  - id: ch4-03
+    say: "Ein Jahr später platzte die Blase. Tausende Anleger verloren ihr Vermögen."
+    sfx: hit
+    shots:
+      - {type: image, src: ai/railway_panic.png, move: in, grade: sepia, caption: "Panik von 1847"}
+  - id: ch4-04
+    say: "Aber die Gleise blieben. Und auf ihnen rollte die industrielle Revolution."
+    shots:
+      - {type: image, src: ai/railway_viaduct.png, move: right, grade: sepia}
+  - id: ch4-05
+    say: "150 Jahre später: das Internet."
+    tts: "Hundertfünfzig Jahre später: das Internet."
+    shots:
+      - {type: image, src: ai/dotcom_office_2000.png, move: in, grade: cold}
+  - id: ch4-06
+    say: "Vom Börsengang von Netscape im August 1995 bis zum Gipfel im März 2000 verfünffachte sich der Nasdaq."
+    tts: "Vom Börsengang von Netscape im August neunzehnhundertfünfundneunzig bis zum Gipfel im März zweitausend verfünffachte sich der Nasdaq."
+    shots:
+      - {type: nasdaq, step: 1}
+  - id: ch4-07
+    say: "Dann stürzte er um 78 Prozent ab. Erst 2015, also 15 Jahre später, erreichte er wieder sein altes Hoch."
+    tts: "Dann stürzte er um achtundsiebzig Prozent ab. Erst zweitausendfünfzehn, also fünfzehn Jahre später, erreichte er wieder sein altes Hoch."
+    sfx: boom
+    shots:
+      - {type: nasdaq, step: 2}
+  - id: ch4-08
+    say: "Pets.com, Webvan, eToys. Hunderte Firmen verschwanden."
+    tts: "Pets Punkt Com, Webvän, i-Toys. Hunderte Firmen verschwanden."
+    shots:
+      - {type: strike, items: ["Pets.com", "Webvan", "eToys", "Kozmo.com", "theGlobe.com"]}
+  - id: ch4-09
+    say: "Und Amazon? Die Aktie verlor über 90 Prozent. Trotzdem wurde das Unternehmen eines der wertvollsten der Welt."
+    tts: "Und Amazon? Die Aktie verlor über neunzig Prozent. Trotzdem wurde das Unternehmen eines der wertvollsten der Welt."
+    shots:
+      - {type: number, value: -94, suffix: " %", label: "Amazon-Aktie, Dez. 1999 bis Sept. 2001", tone: down, source: "historische Kursdaten", w: 1}
+      - {type: image, src: ai/warehouse.png, move: in, grade: warm, w: 1}
+  - id: ch4-10
+    say: "Im Jahr 2000 war das Internet überhypt. Im Jahr 2010 war es unterschätzt. Es war dieselbe Technologie."
+    tts: "Im Jahr zweitausend war das Internet überhypt. Im Jahr zweitausendzehn war es unterschätzt. Es war dieselbe Technologie."
+    shots:
+      - {type: split, left: {value: "2000", label: "überhypt", tone: down}, right: {value: "2010", label: "unterschätzt", tone: up}}
+  - id: ch4-11
+    say: "Übrigens hat auch die KI selbst das schon erlebt."
+    shots:
+      - {type: image, src: commons/perceptron.jpg, move: in, grade: bw, caption: "Mark I Perceptron, 1958", fit: contain}
+  - id: ch4-12
+    say: "1958 berichtete die New York Times über eine Maschine der US-Marine, die eines Tages laufen, sprechen, sehen, schreiben und sich ihrer eigenen Existenz bewusst sein sollte."
+    tts: "Neunzehnhundertachtundfünfzig berichtete die New York Taims über eine Maschine der US-Marine, die eines Tages laufen, sprechen, sehen, schreiben und sich ihrer eigenen Existenz bewusst sein sollte."
+    shots:
+      - {type: headline, outlet: "The New York Times", date: "8. Juli 1958", title: "New Navy Device Learns By Doing", highlight: "Learns By Doing", de: "Neues Gerät der Marine lernt durch Tun", style: paper}
+  - id: ch4-13
+    say: "Es folgten zwei sogenannte KI-Winter. Jahre, in denen kaum noch jemand an die Technik glauben wollte."
+    shots:
+      - {type: timeline, events: [{year: "1958", label: "Perceptron-Hype"}, {year: "1974", label: "1. KI-Winter", cold: true}, {year: "1987", label: "2. KI-Winter", cold: true}, {year: "2012", label: "Deep Learning"}, {year: "2022", label: "ChatGPT"}, {year: "2026", label: "Ausverkauf"}]}
+  - id: ch4-14
+    say: "Der Zukunftsforscher Roy Amara hat dieses Muster in einem einzigen Satz zusammengefasst."
+    shots:
+      - {type: image, src: ai/hourglass.png, move: in, grade: warm}
+  - id: ch4-15
+    say: "Wir neigen dazu, die Wirkung einer Technologie kurzfristig zu überschätzen und langfristig zu unterschätzen."
+    pause: 0.8
+    shots:
+      - {type: quote, text: "Wir neigen dazu, die Wirkung einer Technologie kurzfristig zu überschätzen und langfristig zu unterschätzen.", author: "Roy Amara", role: "„Amaras Gesetz“"}
+
+  # ───────────────────────── KAPITEL 5: DAS URTEIL ─────────────────────────
+  - id: ch5-card
+    dur: 2.8
+    sfx: whoosh
+    shots:
+      - {type: chapter, num: "05", title: "Das Urteil"}
+  - id: ch5-01
+    say: "Also: Ist KI überhypt oder unterschätzt?"
+    shots:
+      - {type: image, src: ai/crossroads.png, move: out, grade: cold}
+  - id: ch5-02
+    say: "Die ehrliche Antwort lautet: beides. Aber auf verschiedenen Ebenen."
+    shots:
+      - {type: levels, active: 0}
+  - id: ch5-03
+    say: "Ebene eins: die Börse. Die Erwartung, dass sich Hunderte Milliarden schnell auszahlen, war wahrscheinlich überzogen. Der Ausverkauf im November ist die Korrektur dieser Erwartung."
+    shots:
+      - {type: levels, active: 1}
+  - id: ch5-04
+    say: "Ebene zwei: die Unternehmen. Hier klafft eine Lücke zwischen Pilotprojekt und echtem Nutzen. Das beweist nicht, dass KI nicht funktioniert, sondern dass Einführung Zeit kostet. Wie bei jeder neuen Technologie."
+    shots:
+      - {type: levels, active: 2}
+  - id: ch5-05
+    say: "Ebene drei: die Technologie selbst. Hier sprechen die Daten eine klare Sprache. Die Fähigkeiten wachsen schneller als fast alles, was wir kennen."
+    shots:
+      - {type: levels, active: 3}
+  - id: ch5-06
+    say: "Eine Blase an der Börse und eine echte technologische Revolution schließen sich nicht aus. Bei der Eisenbahn und beim Internet gab es beides. Gleichzeitig."
+    shots:
+      - {type: image, src: ai/railway_viaduct.png, move: left, grade: sepia}
+      - {type: image, src: ai/datacenter_corridor.png, move: in, grade: cold}
+  - id: ch5-07
+    say: "Was heißt das für dich?"
+    shots:
+      - {type: image, src: ai/fog_figure.png, move: out, grade: cold}
+  - id: ch5-08
+    say: "Misstraue jedem, der dir erzählt, KI sei nur ein Hype. Und misstraue genauso jedem, der verspricht, sie löse nächstes Jahr alle Probleme."
+    shots:
+      - {type: kinetic, lines: ["„Alles nur Hype.“", "„Nächstes Jahr ist alles gelöst.“"], accent: -1, strike: true}
+  - id: ch5-09
+    say: "Achte stattdessen auf drei Dinge. Ob den Investitionen echte Umsätze folgen. Ob Produktivitätsstudien halten, was Umfragen versprechen. Und was mit Berufseinsteigern passiert."
+    shots:
+      - {type: checklist, items: ["Folgen den Investitionen echte Umsätze?", "Halten Messungen, was Umfragen versprechen?", "Was passiert mit Berufseinsteigern?"]}
+  - id: ch5-10
+    say: "Und dieses Video? Ist selbst ein kleiner Datenpunkt."
+    shots:
+      - {type: image, src: ai/editing_suite.png, move: in, grade: cold}
+  - id: ch5-11
+    say: "Recherche, Skript, Diagramme, Bilder, Schnitt und Stimme hat eine KI erstellt. Ein Mensch hat nur das Ziel vorgegeben."
+    shots:
+      - {type: pipeline}
+  - id: ch5-12
+    say: "Wo es holpert, siehst du die Grenzen. Wo nicht, siehst du, wie weit die Technik schon ist."
+    shots:
+      - {type: image, src: ai/ai_eye.png, move: in, grade: cold}
+  - id: ch5-13
+    say: "Überhypt oder unterschätzt? Vielleicht ist die beste Antwort: Wir stehen nicht am Ende eines Hypes. Sondern am Anfang einer sehr langen Geschichte."
+    pause: 1.2
+    shots:
+      - {type: image, src: ai/horizon_sunrise.png, move: in, grade: warm}
+  - id: end
+    dur: 6
+    shots:
+      - {type: credits}

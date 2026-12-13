@@ -1,0 +1,22 @@
+# große bzw. jederzeit neu erzeugbare Dateien
+models/
+out/
+assets/
+video/node_modules/
+video/public/vo/*.wav
+video/public/music/
+video/public/ai/
+video/public/sfx/
+
+# Rechte: öffentliches Repo – nur frei lizenzierte Commons-Bilder (Credits in
+# credits.json) versionieren; Web-Funde („nur intern“) bleiben lokal.
+# Allowlist: neue Commons-Bilder hier ausdrücklich freigeben.
+video/public/commons/*
+!video/public/commons/altman.jpg
+!video/public/commons/perceptron.jpg
+
+# Kursdaten (FRED/Nasdaq, Yahoo): Weiterverbreitung unklar → nur lokal; neu laden siehe README
+research/data/nasdaq_composite_fred.csv
+research/data/nvda_weekly_yahoo.csv
+video/src/data/nasdaq.json
+video/src/data/nvda.json
