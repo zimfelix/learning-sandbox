@@ -1,0 +1,4538 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "durationInFrames": 18297,
+ "meta": {
+  "title": "Überhypt oder unterschätzt?",
+  "subtitle": "Die ehrliche Bilanz der KI-Revolution"
+ },
+ "beats": [
+  {
+   "id": "open-01",
+   "from": 0,
+   "dur": 175,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-01.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 88,
+     "props": {
+      "src": "ai/chip_macro.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    },
+    {
+     "type": "ticker",
+     "from": 88,
+     "dur": 87,
+     "props": {
+      "symbol": "NVDA",
+      "value": "239,24 $",
+      "delta": "Allzeithoch · 06.10.2026",
+      "tone": "up"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 165,
+     "lines": [
+      "Am 6. Oktober 2026 war Nvidia das",
+      "wertvollste Unternehmen der Welt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-02",
+   "from": 175,
+   "dur": 132,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-02.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "stock",
+     "from": 0,
+     "dur": 132,
+     "props": {
+      "data": "nvda",
+      "from": "2025-06-01",
+      "focus": "crash",
+      "title": "Nvidia-Aktie (Schlusskurse, USD)",
+      "source": "Yahoo Finance"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 122,
+     "lines": [
+      "Sechs Wochen später hatte die Aktie",
+      "fast die Hälfte ihres Wertes verloren."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-03",
+   "from": 307,
+   "dur": 98,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-03.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "number",
+     "from": 0,
+     "dur": 98,
+     "props": {
+      "value": -2.7,
+      "decimals": 1,
+      "suffix": " Bio. $",
+      "label": "Börsenwert, den Nvidia vom 6.10. bis 20.11.2026 verlor",
+      "tone": "down",
+      "source": "Quartz, 10.12.2026"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/boom.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 51,
+     "lines": [
+      "2,7 Billionen Dollar."
+     ]
+    },
+    {
+     "from": 51,
+     "dur": 29,
+     "lines": [
+      "Einfach weg."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-04",
+   "from": 405,
+   "dur": 131,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-04.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 66,
+     "props": {
+      "src": "ai/trading_floor_red.png",
+      "move": "left",
+      "grade": "warm"
+     }
+    },
+    {
+     "type": "image",
+     "from": 66,
+     "dur": 65,
+     "props": {
+      "src": "ai/boardroom.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 121,
+     "lines": [
+      "Seitdem streiten Investoren, Forscher",
+      "und Tech-Chefs über eine einzige Frage."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-05",
+   "from": 536,
+   "dur": 117,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-05.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "quote",
+     "from": 0,
+     "dur": 117,
+     "props": {
+      "text": "KI ist tiefgreifender als Elektrizität oder Feuer.",
+      "author": "Sundar Pichai",
+      "role": "CEO von Google, 2018 (sinngemäß übersetzt)"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 107,
+     "lines": [
+      "Ist künstliche Intelligenz die",
+      "wichtigste Technologie unserer Zeit?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-06",
+   "from": 653,
+   "dur": 75,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-06.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 75,
+     "props": {
+      "src": "ai/bubble.png",
+      "move": "in",
+      "grade": "cold",
+      "fx": "glitch"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/glitch.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 65,
+     "lines": [
+      "Oder nur die teuerste",
+      "Blase der Geschichte?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-07",
+   "from": 728,
+   "dur": 298,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-07.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "quote",
+     "from": 0,
+     "dur": 298,
+     "props": {
+      "text": "Sind Investoren insgesamt gerade überdreht, was KI angeht? Meine Meinung: Ja.",
+      "author": "Sam Altman",
+      "role": "CEO von OpenAI, August 2025 (übersetzt)",
+      "img": "commons/altman.jpg"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 162,
+     "lines": [
+      "Sogar Sam Altman, der Chef von OpenAI,",
+      "sagte im August 2025 sinngemäß:"
+     ]
+    },
+    {
+     "from": 162,
+     "dur": 126,
+     "lines": [
+      "Ja, die Investoren sind beim",
+      "Thema KI gerade überdreht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-08",
+   "from": 1026,
+   "dur": 177,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-08.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "terminal",
+     "from": 0,
+     "dur": 177,
+     "props": {
+      "lines": [
+       "$ recherche --thema 'KI: Hype oder Revolution?'",
+       "→ 31 Quellen geprüft",
+       "→ Nasdaq 1971–2026 (FRED) geladen",
+       "→ METR Time Horizons (CC BY 4.0) geladen",
+       "→ Nvidia-Kurs 2022–2026 geladen",
+       "✓ Fakten mit Quellen verknüpft"
+      ]
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 110,
+     "lines": [
+      "Ich habe versucht, diese Frage so",
+      "ehrlich wie möglich zu beantworten."
+     ]
+    },
+    {
+     "from": 110,
+     "dur": 56,
+     "lines": [
+      "Mit echten Daten statt Bauchgefühl."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-09",
+   "from": 1203,
+   "dur": 90,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-09.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 90,
+     "props": {
+      "src": "ai/ai_eye.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 75,
+     "lines": [
+      "Und es gibt da noch etwas,",
+      "das du wissen solltest."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-10",
+   "from": 1293,
+   "dur": 212,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-10.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 106,
+     "props": {
+      "src": "ai/editing_suite.png",
+      "move": "right",
+      "grade": "cold"
+     }
+    },
+    {
+     "type": "terminal",
+     "from": 106,
+     "dur": 106,
+     "props": {
+      "lines": [
+       "$ claude --goal 'Pilotvideo: Ist KI over- oder underhyped?'",
+       "→ Skript: 95 Beats geschrieben",
+       "→ Bilder: lokal generiert (Z-Image-Turbo)",
+       "→ Stimme: Piper TTS (thorsten-high)",
+       "→ Schnitt: Remotion (React) → MP4",
+       "✓ render 1920×1080 @ 30 fps"
+      ]
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 103,
+     "lines": [
+      "Dieses Video wurde fast",
+      "vollständig von einer KI gemacht."
+     ]
+    },
+    {
+     "from": 103,
+     "dur": 68,
+     "lines": [
+      "Recherche, Skript, Grafiken, Schnitt."
+     ]
+    },
+    {
+     "from": 171,
+     "dur": 31,
+     "lines": [
+      "Und diese Stimme."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-11",
+   "from": 1505,
+   "dur": 146,
+   "silent": false,
+   "vo": {
+    "src": "vo/open-11.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 146,
+     "props": {
+      "src": "ai/datacenter_corridor.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 70,
+     "lines": [
+      "Ob das beeindruckend",
+      "ist oder eher peinlich,"
+     ]
+    },
+    {
+     "from": 70,
+     "dur": 61,
+     "lines": [
+      "kannst du am Ende selbst entscheiden."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "from": 1651,
+   "dur": 126,
+   "silent": true,
+   "vo": null,
+   "shots": [
+    {
+     "type": "title",
+     "from": 0,
+     "dur": 126,
+     "props": {}
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/boom.wav",
+     "missing": false
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "ch1-card",
+   "from": 1777,
+   "dur": 84,
+   "silent": true,
+   "vo": null,
+   "shots": [
+    {
+     "type": "chapter",
+     "from": 0,
+     "dur": 84,
+     "props": {
+      "num": "01",
+      "title": "Das Geld"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/whoosh.wav",
+     "missing": false
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "ch1-01",
+   "from": 1861,
+   "dur": 147,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-01.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 147,
+     "props": {
+      "src": "ai/money_datacenter.png",
+      "move": "in",
+      "grade": "warm"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 137,
+     "lines": [
+      "Um zu verstehen, warum gerade so viele",
+      "nervös werden, müssen wir dem Geld folgen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-02",
+   "from": 2008,
+   "dur": 342,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-02.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 124,
+     "props": {
+      "src": "ai/server_construction.png",
+      "move": "up",
+      "grade": "cold"
+     }
+    },
+    {
+     "type": "number",
+     "from": 124,
+     "dur": 218,
+     "props": {
+      "value": 700,
+      "prefix": "≈ ",
+      "suffix": " Mrd. $",
+      "label": "Investitionen der fünf größten US-Cloudkonzerne in KI-Infrastruktur 2026",
+      "source": "Reuters · InfoWorld, 2026"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 181,
+     "lines": [
+      "Microsoft, Alphabet, Amazon, Meta und",
+      "Oracle investieren allein 2026 zwischen"
+     ]
+    },
+    {
+     "from": 181,
+     "dur": 150,
+     "lines": [
+      "660 und 700 Milliarden Dollar in",
+      "Rechenzentren, Chips und Strom."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-03",
+   "from": 2350,
+   "dur": 130,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-03.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "bars",
+     "from": 0,
+     "dur": 130,
+     "props": {
+      "title": "2026 im Vergleich (Mrd. Euro)",
+      "unit": " Mrd. €",
+      "bars": [
+       {
+        "label": "KI-Investitionen Big Tech (≈700 Mrd. $)",
+        "value": 600,
+        "tone": "accent"
+       },
+       {
+        "label": "Bundeshaushalt Deutschland",
+        "value": 524.5
+       }
+      ],
+      "source": "Bundesregierung; Umrechnung ≈ 1,17 $/€"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 119,
+     "lines": [
+      "Das ist umgerechnet mehr als der gesamte",
+      "deutsche Bundeshaushalt für dieses Jahr."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-04",
+   "from": 2480,
+   "dur": 75,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-04.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 75,
+     "props": {
+      "src": "ai/power_lines.png",
+      "move": "right",
+      "grade": "warm"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 65,
+     "lines": [
+      "Fast doppelt so viel",
+      "wie noch ein Jahr zuvor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-05",
+   "from": 2555,
+   "dur": 278,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-05.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "number",
+     "from": 0,
+     "dur": 278,
+     "props": {
+      "value": 581.7,
+      "decimals": 1,
+      "suffix": " Mrd. $",
+      "label": "Unternehmensinvestitionen in KI weltweit, 2025 (+130 %)",
+      "source": "Stanford AI Index 2026"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 168,
+     "lines": [
+      "Weltweit flossen 2025 über 580",
+      "Milliarden Dollar Unternehmensgeld in KI."
+     ]
+    },
+    {
+     "from": 168,
+     "dur": 100,
+     "lines": [
+      "Ein Plus von 130 Prozent",
+      "in nur einem Jahr."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-06",
+   "from": 2833,
+   "dur": 98,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-06.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 98,
+     "props": {
+      "src": "ai/chart_wall.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/hit.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 88,
+     "lines": [
+      "Das Problem: Ein Teil dieses",
+      "Geldes fließt im Kreis."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-07",
+   "from": 2931,
+   "dur": 199,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-07.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "loop",
+     "from": 0,
+     "dur": 199,
+     "props": {
+      "step": 1
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 110,
+     "lines": [
+      "Nvidia kündigte 2025 an,",
+      "bis zu 100 Milliarden"
+     ]
+    },
+    {
+     "from": 110,
+     "dur": 79,
+     "lines": [
+      "Dollar in OpenAI zu investieren."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-08",
+   "from": 3130,
+   "dur": 122,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-08.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "loop",
+     "from": 0,
+     "dur": 122,
+     "props": {
+      "step": 2
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 111,
+     "lines": [
+      "OpenAI kauft damit Rechenleistung,",
+      "unter anderem bei Oracle."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-09",
+   "from": 3252,
+   "dur": 118,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-09.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "loop",
+     "from": 0,
+     "dur": 118,
+     "props": {
+      "step": 3
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/hit.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 108,
+     "lines": [
+      "Und Oracle kauft für seine",
+      "Rechenzentren: Chips von Nvidia."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-10",
+   "from": 3370,
+   "dur": 126,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-10.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "loop",
+     "from": 0,
+     "dur": 126,
+     "props": {
+      "step": 4
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 72,
+     "lines": [
+      "Kritiker nennen das",
+      "Kreislauf-Finanzierung."
+     ]
+    },
+    {
+     "from": 72,
+     "dur": 44,
+     "lines": [
+      "Und sie erinnert an etwas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-11",
+   "from": 3496,
+   "dur": 253,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-11.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 253,
+     "props": {
+      "src": "ai/dotcom_office_2000.png",
+      "move": "left",
+      "grade": "sepia",
+      "caption": "Telekom-Boom, 1999"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 129,
+     "lines": [
+      "Um das Jahr 2000 liehen Ausrüster",
+      "wie Cisco, Nortel und Lucent ihren"
+     ]
+    },
+    {
+     "from": 129,
+     "dur": 114,
+     "lines": [
+      "eigenen Kunden Geld, damit diese",
+      "ihre Geräte kaufen konnten."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-12",
+   "from": 3749,
+   "dur": 106,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-12.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 106,
+     "props": {
+      "src": "ai/dotcom_abandoned.png",
+      "move": "in",
+      "grade": "sepia",
+      "caption": "2001"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/hit.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 95,
+     "lines": [
+      "Als die Kunden pleitegingen,",
+      "brach das Kartenhaus zusammen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-13",
+   "from": 3855,
+   "dur": 141,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-13.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 141,
+     "props": {
+      "src": "ai/wall_street_rain.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 72,
+     "lines": [
+      "Und auch die Börse hat",
+      "inzwischen gemerkt, dass"
+     ]
+    },
+    {
+     "from": 72,
+     "dur": 59,
+     "lines": [
+      "Investitionen noch keine Gewinne sind."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-14",
+   "from": 3996,
+   "dur": 156,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-14.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "from": 0,
+     "dur": 156,
+     "props": {
+      "outlet": "QUARTZ",
+      "date": "10. Dezember 2026",
+      "title": "Nvidia and Tesla drag stocks lower, the latest blow in weeks of AI selloff turmoil",
+      "highlight": "AI selloff",
+      "de": "Nvidia und Tesla ziehen Aktien nach unten – der jüngste Schlag in wochenlangen KI-Turbulenzen"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 146,
+     "lines": [
+      "Nach den US-Zwischenwahlen am 3. November",
+      "begann ein Ausverkauf bei KI-Aktien."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-15",
+   "from": 4152,
+   "dur": 250,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-15.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "stock",
+     "from": 0,
+     "dur": 150,
+     "props": {
+      "data": "nvda",
+      "from": "2026-05-01",
+      "focus": "crash2",
+      "title": "Nvidia-Aktie 2026 (Schlusskurse, USD)",
+      "source": "Yahoo Finance · Quartz"
+     }
+    },
+    {
+     "type": "number",
+     "from": 150,
+     "dur": 100,
+     "props": {
+      "value": -22.9,
+      "decimals": 1,
+      "suffix": " %",
+      "label": "Wochenverlust 16.–20.11.2026 – schlechteste Woche seit Oktober 2008",
+      "tone": "down",
+      "source": "Quartz / CNN"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 125,
+     "lines": [
+      "Am 20. November verlor Nvidia an",
+      "einem einzigen Tag 14 Prozent."
+     ]
+    },
+    {
+     "from": 125,
+     "dur": 114,
+     "lines": [
+      "Es war die schlechteste Woche",
+      "der Aktie seit Oktober 2008."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-16",
+   "from": 4402,
+   "dur": 134,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-16.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "number",
+     "from": 0,
+     "dur": 134,
+     "props": {
+      "value": -20,
+      "suffix": " %",
+      "label": "Nasdaq 100 unter Rekordhoch (25.11.2026) – Schwelle zum Bärenmarkt",
+      "tone": "down",
+      "source": "Bloomberg via Quartz"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/boom.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 124,
+     "lines": [
+      "Der Nasdaq 100 rutschte zeitweise",
+      "20 Prozent unter sein Rekordhoch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-17",
+   "from": 4536,
+   "dur": 179,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-17.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 90,
+     "props": {
+      "src": "ai/bubble.png",
+      "move": "out",
+      "grade": "cold"
+     }
+    },
+    {
+     "type": "image",
+     "from": 90,
+     "dur": 89,
+     "props": {
+      "src": "ai/trading_floor_red.png",
+      "move": "right",
+      "grade": "warm"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 67,
+     "lines": [
+      "Ist die KI-Blase also gerade geplatzt?"
+     ]
+    },
+    {
+     "from": 67,
+     "dur": 102,
+     "lines": [
+      "Oder übertreibt die Börse, wie",
+      "so oft, in beide Richtungen?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch1-18",
+   "from": 4715,
+   "dur": 214,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch1-18.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 214,
+     "props": {
+      "src": "ai/ai_eye.png",
+      "move": "in",
+      "grade": "cold",
+      "fx": "glitch"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 97,
+     "lines": [
+      "Um das zu beantworten, müssen",
+      "wir weg von den Aktienkursen."
+     ]
+    },
+    {
+     "from": 97,
+     "dur": 99,
+     "lines": [
+      "Hin zu der Frage: Was kann diese",
+      "Technologie heute wirklich?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-card",
+   "from": 4929,
+   "dur": 84,
+   "silent": true,
+   "vo": null,
+   "shots": [
+    {
+     "type": "chapter",
+     "from": 0,
+     "dur": 84,
+     "props": {
+      "num": "02",
+      "title": "Die Enttäuschung"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/whoosh.wav",
+     "missing": false
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "ch2-01",
+   "from": 5013,
+   "dur": 149,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-01.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 149,
+     "props": {
+      "src": "ai/fog_figure.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 74,
+     "lines": [
+      "Fangen wir mit den",
+      "Argumenten der Skeptiker an."
+     ]
+    },
+    {
+     "from": 74,
+     "dur": 65,
+     "lines": [
+      "Und die sind stärker, als viele zugeben."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-02",
+   "from": 5162,
+   "dur": 226,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-02.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "from": 0,
+     "dur": 226,
+     "props": {
+      "outlet": "FORTUNE",
+      "date": "18. August 2025",
+      "title": "MIT report: 95% of generative AI pilots at companies are failing",
+      "highlight": "95%",
+      "de": "MIT-Bericht: 95 % der Pilotprojekte mit generativer KI in Unternehmen scheitern"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 109,
+     "lines": [
+      "Im August 2025 veröffentlichte",
+      "eine Forschungsgruppe"
+     ]
+    },
+    {
+     "from": 109,
+     "dur": 107,
+     "lines": [
+      "am MIT einen Bericht, der",
+      "die Branche aufschreckte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-03",
+   "from": 5388,
+   "dur": 205,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-03.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "waffle",
+     "from": 0,
+     "dur": 205,
+     "props": {
+      "lit": 5,
+      "label": "Nur etwa 5 von 100 Pilotprojekten zeigten messbaren Effekt auf Umsatz oder Gewinn",
+      "source": "MIT NANDA: The GenAI Divide, 2025"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 103,
+     "lines": [
+      "Bei rund 95 Prozent der",
+      "untersuchten KI-Pilotprojekte war"
+     ]
+    },
+    {
+     "from": 103,
+     "dur": 91,
+     "lines": [
+      "keine messbare Wirkung auf",
+      "den Gewinn zu erkennen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-04",
+   "from": 5593,
+   "dur": 229,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-04.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 229,
+     "props": {
+      "src": "ai/office_phone_ai.png",
+      "move": "left",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 126,
+     "lines": [
+      "Fairerweise: Die Studie betraf vor",
+      "allem selbst gebaute Firmenlösungen."
+     ]
+    },
+    {
+     "from": 126,
+     "dur": 92,
+     "lines": [
+      "Viele Mitarbeiter nutzen",
+      "KI längst auf eigene Faust."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-05",
+   "from": 5822,
+   "dur": 61,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-05.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 61,
+     "props": {
+      "src": "ai/call_center_empty.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 51,
+     "lines": [
+      "Aber das Muster wiederholt sich."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-06",
+   "from": 5883,
+   "dur": 284,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-06.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "number",
+     "from": 0,
+     "dur": 284,
+     "props": {
+      "value": 700,
+      "label": "Vollzeitstellen, deren Arbeit Klarnas KI-Assistent laut Firma 2024 übernahm",
+      "source": "Klarna, 2024"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 152,
+     "lines": [
+      "Der Zahlungsdienstleister Klarna",
+      "verkündete 2024 stolz, sein KI-Assistent"
+     ]
+    },
+    {
+     "from": 152,
+     "dur": 121,
+     "lines": [
+      "erledige die Arbeit von 700",
+      "Mitarbeitern im Kundenservice."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-07",
+   "from": 6167,
+   "dur": 245,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-07.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "quote",
+     "from": 0,
+     "dur": 245,
+     "props": {
+      "text": "Die Kosten waren ein zu dominanter Faktor. Am Ende steht dann eine geringere Qualität.",
+      "author": "Sebastian Siemiatkowski",
+      "role": "CEO von Klarna, Mai 2025 (sinngemäß übersetzt)"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 65,
+     "lines": [
+      "Ein Jahr später ruderte der Chef zurück."
+     ]
+    },
+    {
+     "from": 65,
+     "dur": 112,
+     "lines": [
+      "Man habe zu sehr auf die Kosten",
+      "geachtet, die Qualität habe gelitten."
+     ]
+    },
+    {
+     "from": 177,
+     "dur": 57,
+     "lines": [
+      "Klarna stellte wieder Menschen ein."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-08",
+   "from": 6412,
+   "dur": 194,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-08.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 194,
+     "props": {
+      "src": "ai/developer_night.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 129,
+     "lines": [
+      "Noch unangenehmer ist eine",
+      "Studie der Forschungsorganisation"
+     ]
+    },
+    {
+     "from": 129,
+     "dur": 55,
+     "lines": [
+      "METR aus dem Sommer 2025."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-09",
+   "from": 6606,
+   "dur": 207,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-09.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "rct",
+     "from": 0,
+     "dur": 207,
+     "props": {
+      "source": "METR, Juli 2025"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 115,
+     "lines": [
+      "Erfahrene Open-Source-Entwickler",
+      "bearbeiteten echte Aufgaben."
+     ]
+    },
+    {
+     "from": 115,
+     "dur": 81,
+     "lines": [
+      "Per Zufall mal mit",
+      "KI-Werkzeugen, mal ohne."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-10",
+   "from": 6813,
+   "dur": 128,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-10.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "metr",
+     "from": 0,
+     "dur": 128,
+     "props": {
+      "step": 1,
+      "source": "METR, Juli 2025"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 117,
+     "lines": [
+      "Vorher schätzten sie, die KI würde",
+      "sie um 24 Prozent schneller machen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-11",
+   "from": 6941,
+   "dur": 139,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-11.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "metr",
+     "from": 0,
+     "dur": 139,
+     "props": {
+      "step": 2,
+      "source": "METR, Juli 2025"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 129,
+     "lines": [
+      "Danach glaubten sie immer noch, sie",
+      "seien 20 Prozent schneller gewesen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-12",
+   "from": 7080,
+   "dur": 98,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-12.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "metr",
+     "from": 0,
+     "dur": 98,
+     "props": {
+      "step": 3,
+      "source": "METR, Juli 2025"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/boom.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 77,
+     "lines": [
+      "Gemessen waren sie: 19 Prozent langsamer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-13",
+   "from": 7178,
+   "dur": 211,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-13.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "kinetic",
+     "from": 0,
+     "dur": 211,
+     "props": {
+      "lines": [
+       "Gefühlte Produktivität",
+       "≠",
+       "Produktivität"
+      ],
+      "accent": 2
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 110,
+     "lines": [
+      "Vielleicht ist das der wichtigste",
+      "Satz über den KI-Hype: Das Gefühl"
+     ]
+    },
+    {
+     "from": 110,
+     "dur": 90,
+     "lines": [
+      "von Produktivität ist nicht",
+      "dasselbe wie Produktivität."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-14",
+   "from": 7389,
+   "dur": 199,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-14.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "hypecycle",
+     "from": 0,
+     "dur": 199,
+     "props": {
+      "label": "Generative KI",
+      "source": "Gartner Hype Cycle (Modell)"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 106,
+     "lines": [
+      "Auch die Analysten von Gartner",
+      "sehen generative KI inzwischen"
+     ]
+    },
+    {
+     "from": 106,
+     "dur": 83,
+     "lines": [
+      "auf dem Weg ins sogenannte",
+      "Tal der Enttäuschung."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-15",
+   "from": 7588,
+   "dur": 178,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-15.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "number",
+     "from": 0,
+     "dur": 178,
+     "props": {
+      "value": 17,
+      "suffix": " %",
+      "label": "der Unternehmen setzen KI-Agenten bereits ein",
+      "source": "Gartner Hype Cycle for Agentic AI, 2026"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 88,
+     "lines": [
+      "Und laut Gartner haben",
+      "bisher nur 17 Prozent der"
+     ]
+    },
+    {
+     "from": 88,
+     "dur": 80,
+     "lines": [
+      "Unternehmen überhaupt",
+      "KI-Agenten im Einsatz."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-16",
+   "from": 7766,
+   "dur": 310,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-16.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 175,
+     "props": {
+      "src": "ai/robot_laundry.png",
+      "move": "in",
+      "grade": "warm"
+     }
+    },
+    {
+     "type": "number",
+     "from": 175,
+     "dur": 135,
+     "props": {
+      "value": 12,
+      "suffix": " %",
+      "label": "Erfolgsquote von Robotern bei echten Haushaltsaufgaben",
+      "source": "Stanford AI Index 2026"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 114,
+     "lines": [
+      "Selbst die besten Systeme scheitern",
+      "an Dingen, die für uns banal sind."
+     ]
+    },
+    {
+     "from": 114,
+     "dur": 121,
+     "lines": [
+      "Roboter schaffen laut Stanford nur",
+      "zwölf Prozent echter Haushaltsaufgaben,"
+     ]
+    },
+    {
+     "from": 235,
+     "dur": 64,
+     "lines": [
+      "wie Wäsche falten oder Geschirr spülen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-17",
+   "from": 8076,
+   "dur": 150,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-17.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 150,
+     "props": {
+      "src": "ai/bubble.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 85,
+     "lines": [
+      "Bis hierhin klingt alles",
+      "nach einer klassischen Blase."
+     ]
+    },
+    {
+     "from": 85,
+     "dur": 55,
+     "lines": [
+      "Teure Versprechen, wenig Ergebnis."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-18",
+   "from": 8226,
+   "dur": 67,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch2-18.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 67,
+     "props": {
+      "src": "ai/ai_eye.png",
+      "move": "out",
+      "grade": "cold",
+      "fx": "glitch"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/glitch.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 49,
+     "lines": [
+      "Aber das ist nur die halbe Geschichte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-card",
+   "from": 8293,
+   "dur": 84,
+   "silent": true,
+   "vo": null,
+   "shots": [
+    {
+     "type": "chapter",
+     "from": 0,
+     "dur": 84,
+     "props": {
+      "num": "03",
+      "title": "Was die Skeptiker übersehen"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/whoosh.wav",
+     "missing": false
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "ch3-01",
+   "from": 8377,
+   "dur": 185,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-01.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 185,
+     "props": {
+      "src": "ai/chip_macro.png",
+      "move": "right",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 104,
+     "lines": [
+      "Denn während die Börse nervös",
+      "wird, passiert auf der technischen"
+     ]
+    },
+    {
+     "from": 104,
+     "dur": 71,
+     "lines": [
+      "Seite etwas, das man",
+      "kaum überschätzen kann."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-02",
+   "from": 8562,
+   "dur": 210,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-02.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "terminal",
+     "from": 0,
+     "dur": 210,
+     "props": {
+      "lines": [
+       "agent> Aufgabe: Fehler im Trainingsskript finden und beheben",
+       "agent> lese 14 Dateien …",
+       "agent> starte Tests … 3 fehlgeschlagen",
+       "agent> Patch angewendet",
+       "agent> Tests … alle bestanden ✓"
+      ]
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 103,
+     "lines": [
+      "Dieselben Forscher von METR",
+      "messen nämlich auch, wie lang die"
+     ]
+    },
+    {
+     "from": 103,
+     "dur": 97,
+     "lines": [
+      "Aufgaben sein dürfen, die",
+      "KI-Agenten selbstständig lösen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-03",
+   "from": 8772,
+   "dur": 247,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-03.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "horizon",
+     "from": 0,
+     "dur": 247,
+     "props": {
+      "until": "2023-03-14",
+      "source": "METR Time Horizon 1.1 (CC BY 4.0)"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 138,
+     "lines": [
+      "Im März 2023 schaffte GPT-4 in",
+      "der Hälfte der Fälle Aufgaben,"
+     ]
+    },
+    {
+     "from": 138,
+     "dur": 99,
+     "lines": [
+      "für die ein Profi etwa",
+      "vier Minuten braucht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-04",
+   "from": 9019,
+   "dur": 159,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-04.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "horizon",
+     "from": 0,
+     "dur": 159,
+     "props": {
+      "until": "2026-04-07",
+      "source": "METR Time Horizon 1.1 (CC BY 4.0)",
+      "prevUntil": "2023-03-14"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/riser.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 149,
+     "lines": [
+      "Im April 2026 lag dieser",
+      "Wert bei rund 17 Stunden."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-05",
+   "from": 9178,
+   "dur": 157,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-05.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "kinetic",
+     "from": 0,
+     "dur": 157,
+     "props": {
+      "lines": [
+       "× 2",
+       "etwa alle 4 Monate"
+      ],
+      "accent": 0,
+      "source": "METR Time Horizon 1.1 (CC BY 4.0)"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 146,
+     "lines": [
+      "Seit 2023 verdoppelt sich diese",
+      "Spanne etwa alle vier Monate."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-06",
+   "from": 9335,
+   "dur": 299,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-06.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 150,
+     "props": {
+      "src": "ai/car_highway.png",
+      "move": "left",
+      "grade": "cold"
+     }
+    },
+    {
+     "type": "number",
+     "from": 150,
+     "dur": 149,
+     "props": {
+      "value": 256000,
+      "suffix": " km",
+      "label": "500 km × 2⁹ – neun Verdopplungen in drei Jahren",
+      "source": "Rechenbeispiel"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 99,
+     "lines": [
+      "Würde die Reichweite eines",
+      "Autos so wachsen, käme es"
+     ]
+    },
+    {
+     "from": 99,
+     "dur": 105,
+     "lines": [
+      "nach drei Jahren nicht mehr",
+      "500 Kilometer weit, sondern"
+     ]
+    },
+    {
+     "from": 204,
+     "dur": 84,
+     "lines": [
+      "über 250 000. Mehr als",
+      "sechsmal um die Erde."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-07",
+   "from": 9634,
+   "dur": 334,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-07.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "bars",
+     "from": 0,
+     "dur": 334,
+     "props": {
+      "title": "Terminal-Bench: Erfolgsquote von KI-Agenten",
+      "unit": " %",
+      "bars": [
+       {
+        "label": "2025",
+        "value": 20
+       },
+       {
+        "label": "2026",
+        "value": 77.3,
+        "tone": "accent"
+       }
+      ],
+      "max": 100,
+      "source": "Stanford AI Index 2026"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 94,
+     "lines": [
+      "Der Stanford AI Index",
+      "zeigt denselben Sprung."
+     ]
+    },
+    {
+     "from": 94,
+     "dur": 121,
+     "lines": [
+      "Bei realen Aufgaben im Terminal",
+      "stieg die Erfolgsquote von"
+     ]
+    },
+    {
+     "from": 215,
+     "dur": 109,
+     "lines": [
+      "KI-Agenten in einem Jahr",
+      "von 20 auf über 77 Prozent."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-08",
+   "from": 9968,
+   "dur": 204,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-08.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "bars",
+     "from": 0,
+     "dur": 204,
+     "props": {
+      "title": "Cybersicherheits-Aufgaben: Lösungsquote",
+      "unit": " %",
+      "bars": [
+       {
+        "label": "2024",
+        "value": 15
+       },
+       {
+        "label": "2026",
+        "value": 93,
+        "tone": "accent"
+       }
+      ],
+      "max": 100,
+      "source": "Stanford AI Index 2026"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 193,
+     "lines": [
+      "Bei Aufgaben aus der Cybersicherheit von",
+      "15 Prozent im Jahr 2024 auf 93 Prozent."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-09",
+   "from": 10172,
+   "dur": 128,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-09.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 128,
+     "props": {
+      "src": "ai/crowd_phones.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 73,
+     "lines": [
+      "Und das ist kein Phänomen aus dem Labor."
+     ]
+    },
+    {
+     "from": 73,
+     "dur": 45,
+     "lines": [
+      "Die Menschen benutzen es."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-10",
+   "from": 10300,
+   "dur": 199,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-10.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "users",
+     "from": 0,
+     "dur": 199,
+     "props": {
+      "source": "OpenAI-Angaben · Axios · TechCrunch"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 154,
+     "lines": [
+      "Anfang 2026 nutzten 900",
+      "Millionen Menschen ChatGPT."
+     ]
+    },
+    {
+     "from": 154,
+     "dur": 34,
+     "lines": [
+      "Jede Woche."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-11",
+   "from": 10499,
+   "dur": 301,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-11.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "number",
+     "from": 0,
+     "dur": 301,
+     "props": {
+      "value": 53,
+      "suffix": " %",
+      "label": "Verbreitung generativer KI nach drei Jahren – schneller als PC und Internet",
+      "source": "Stanford AI Index 2026"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 103,
+     "lines": [
+      "Laut Stanford erreichte",
+      "generative KI innerhalb von"
+     ]
+    },
+    {
+     "from": 103,
+     "dur": 89,
+     "lines": [
+      "drei Jahren eine",
+      "Verbreitung von 53 Prozent."
+     ]
+    },
+    {
+     "from": 192,
+     "dur": 43,
+     "lines": [
+      "Schneller als der PC."
+     ]
+    },
+    {
+     "from": 235,
+     "dur": 56,
+     "lines": [
+      "Schneller als das Internet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-12",
+   "from": 10800,
+   "dur": 153,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-12.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 153,
+     "props": {
+      "src": "ai/robotaxi_night.png",
+      "move": "right",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 143,
+     "lines": [
+      "Selbstfahrende Autos galten jahrelang als",
+      "Paradebeispiel für leere KI-Versprechen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-13",
+   "from": 10953,
+   "dur": 239,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-13.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "number",
+     "from": 0,
+     "dur": 239,
+     "props": {
+      "value": 500000,
+      "suffix": "",
+      "label": "bezahlte Robotaxi-Fahrten pro Woche (Waymo, März 2026)",
+      "source": "TechCrunch, 27.03.2026"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 124,
+     "lines": [
+      "Im Frühjahr 2026 fuhr allein",
+      "Waymo in zehn US-Städten"
+     ]
+    },
+    {
+     "from": 124,
+     "dur": 80,
+     "lines": [
+      "mehr als 500 000 bezahlte Fahrten."
+     ]
+    },
+    {
+     "from": 204,
+     "dur": 24,
+     "lines": [
+      "Pro Woche."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-14",
+   "from": 11192,
+   "dur": 351,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-14.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 351,
+     "props": {
+      "src": "ai/protein_lab.png",
+      "move": "in",
+      "grade": "cold",
+      "caption": "Nobelpreis für Chemie 2024"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 122,
+     "lines": [
+      "In der Wissenschaft ging die",
+      "Hälfte des Chemie-Nobelpreises"
+     ]
+    },
+    {
+     "from": 122,
+     "dur": 82,
+     "lines": [
+      "2024 an Demis Hassabis und John Jumper."
+     ]
+    },
+    {
+     "from": 204,
+     "dur": 136,
+     "lines": [
+      "Für AlphaFold, eine KI, die die",
+      "Struktur von Proteinen vorhersagt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-15",
+   "from": 11543,
+   "dur": 214,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-15.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 214,
+     "props": {
+      "src": "ai/young_graduate.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 138,
+     "lines": [
+      "Und dann ist da noch eine Zahl, die zeigt,",
+      "dass KI die Arbeitswelt schon verändert."
+     ]
+    },
+    {
+     "from": 138,
+     "dur": 66,
+     "lines": [
+      "Nur nicht so, wie viele gehofft hatten."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-16",
+   "from": 11757,
+   "dur": 365,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-16.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "split",
+     "from": 0,
+     "dur": 365,
+     "props": {
+      "left": {
+       "value": "−20 %",
+       "label": "Softwareentwickler, 22–25 Jahre",
+       "tone": "down"
+      },
+      "right": {
+       "value": "↑",
+       "label": "ältere Softwareentwickler",
+       "tone": "up"
+      },
+      "source": "Stanford AI Index 2026 (seit 2024)"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 140,
+     "lines": [
+      "In den USA ist die Beschäftigung",
+      "von Softwareentwicklern zwischen"
+     ]
+    },
+    {
+     "from": 140,
+     "dur": 119,
+     "lines": [
+      "22 und 25 Jahren seit 2024",
+      "um fast 20 Prozent gefallen."
+     ]
+    },
+    {
+     "from": 259,
+     "dur": 96,
+     "lines": [
+      "Bei ihren älteren Kollegen",
+      "wächst sie weiter."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-17",
+   "from": 12122,
+   "dur": 121,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-17.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "kinetic",
+     "from": 0,
+     "dur": 121,
+     "props": {
+      "lines": [
+       "Eine Technologie, die nichts kann,",
+       "verdrängt keine Berufseinsteiger."
+      ],
+      "accent": 1
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/hit.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 111,
+     "lines": [
+      "Eine Technologie, die nichts kann,",
+      "verdrängt keine Berufseinsteiger."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-18",
+   "from": 12243,
+   "dur": 172,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch3-18.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 172,
+     "props": {
+      "src": "ai/crossroads.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 40,
+     "lines": [
+      "Wie passt das zusammen?"
+     ]
+    },
+    {
+     "from": 40,
+     "dur": 114,
+     "lines": [
+      "Eine Technologie, die gleichzeitig",
+      "enttäuscht und alles verändert?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-card",
+   "from": 12415,
+   "dur": 84,
+   "silent": true,
+   "vo": null,
+   "shots": [
+    {
+     "type": "chapter",
+     "from": 0,
+     "dur": 84,
+     "props": {
+      "num": "04",
+      "title": "Das Muster"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/whoosh.wav",
+     "missing": false
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "ch4-01",
+   "from": 12499,
+   "dur": 160,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-01.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 160,
+     "props": {
+      "src": "ai/newspaper_stack.png",
+      "move": "in",
+      "grade": "sepia"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 58,
+     "lines": [
+      "Die Antwort liegt in der Geschichte."
+     ]
+    },
+    {
+     "from": 58,
+     "dur": 91,
+     "lines": [
+      "Denn das, was wir gerade",
+      "erleben, ist schon oft passiert."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-02",
+   "from": 12659,
+   "dur": 280,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-02.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 140,
+     "props": {
+      "src": "commons/railway_juggernaut.jpg",
+      "move": "in",
+      "grade": "sepia",
+      "caption": "„The Railway Juggernaut of 1845“ – Punch",
+      "fit": "contain"
+     }
+    },
+    {
+     "type": "image",
+     "from": 140,
+     "dur": 140,
+     "props": {
+      "src": "ai/railway_1840s.png",
+      "move": "left",
+      "grade": "sepia"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 175,
+     "lines": [
+      "1846 genehmigte das britische Parlament",
+      "über 270 neue Eisenbahngesellschaften."
+     ]
+    },
+    {
+     "from": 175,
+     "dur": 95,
+     "lines": [
+      "Ganz Großbritannien",
+      "war im Eisenbahnfieber."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-03",
+   "from": 12939,
+   "dur": 140,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-03.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 140,
+     "props": {
+      "src": "ai/railway_panic.png",
+      "move": "in",
+      "grade": "sepia",
+      "caption": "Panik von 1847"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/hit.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 60,
+     "lines": [
+      "Ein Jahr später platzte die Blase."
+     ]
+    },
+    {
+     "from": 60,
+     "dur": 69,
+     "lines": [
+      "Tausende Anleger verloren ihr Vermögen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-04",
+   "from": 13079,
+   "dur": 122,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-04.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 122,
+     "props": {
+      "src": "ai/railway_viaduct.png",
+      "move": "right",
+      "grade": "sepia"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 37,
+     "lines": [
+      "Aber die Gleise blieben."
+     ]
+    },
+    {
+     "from": 37,
+     "dur": 74,
+     "lines": [
+      "Und auf ihnen rollte die",
+      "industrielle Revolution."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-05",
+   "from": 13201,
+   "dur": 89,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-05.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 89,
+     "props": {
+      "src": "ai/dotcom_office_2000.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 78,
+     "lines": [
+      "150 Jahre später: das Internet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-06",
+   "from": 13290,
+   "dur": 226,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-06.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "nasdaq",
+     "from": 0,
+     "dur": 226,
+     "props": {
+      "step": 1,
+      "source": "FRED: NASDAQ Composite Index (NASDAQCOM)"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 108,
+     "lines": [
+      "Vom Börsengang von Netscape",
+      "im August 1995 bis zum"
+     ]
+    },
+    {
+     "from": 108,
+     "dur": 108,
+     "lines": [
+      "Gipfel im März 2000",
+      "verfünffachte sich der Nasdaq."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-07",
+   "from": 13516,
+   "dur": 240,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-07.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "nasdaq",
+     "from": 0,
+     "dur": 240,
+     "props": {
+      "step": 2,
+      "source": "FRED: NASDAQ Composite Index (NASDAQCOM)"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/boom.wav",
+     "missing": false
+    }
+   ],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 75,
+     "lines": [
+      "Dann stürzte er um 78 Prozent ab."
+     ]
+    },
+    {
+     "from": 75,
+     "dur": 155,
+     "lines": [
+      "Erst 2015, also 15 Jahre später,",
+      "erreichte er wieder sein altes Hoch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-08",
+   "from": 13756,
+   "dur": 134,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-08.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "strike",
+     "from": 0,
+     "dur": 134,
+     "props": {
+      "items": [
+       "Pets.com",
+       "Webvan",
+       "eToys",
+       "Kozmo.com",
+       "theGlobe.com"
+      ]
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 56,
+     "lines": [
+      "Pets.com, Webvan, eToys."
+     ]
+    },
+    {
+     "from": 56,
+     "dur": 68,
+     "lines": [
+      "Hunderte Firmen verschwanden."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-09",
+   "from": 13890,
+   "dur": 211,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-09.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "number",
+     "from": 0,
+     "dur": 106,
+     "props": {
+      "value": -94,
+      "suffix": " %",
+      "label": "Amazon-Aktie, Dez. 1999 bis Sept. 2001",
+      "tone": "down",
+      "source": "historische Kursdaten"
+     }
+    },
+    {
+     "type": "image",
+     "from": 106,
+     "dur": 105,
+     "props": {
+      "src": "ai/warehouse.png",
+      "move": "in",
+      "grade": "warm"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 21,
+     "lines": [
+      "Und Amazon?"
+     ]
+    },
+    {
+     "from": 21,
+     "dur": 62,
+     "lines": [
+      "Die Aktie verlor über 90 Prozent."
+     ]
+    },
+    {
+     "from": 83,
+     "dur": 118,
+     "lines": [
+      "Trotzdem wurde das Unternehmen",
+      "eines der wertvollsten der Welt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-10",
+   "from": 14101,
+   "dur": 209,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-10.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "split",
+     "from": 0,
+     "dur": 209,
+     "props": {
+      "left": {
+       "value": "2000",
+       "label": "überhypt",
+       "tone": "down"
+      },
+      "right": {
+       "value": "2010",
+       "label": "unterschätzt",
+       "tone": "up"
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 78,
+     "lines": [
+      "Im Jahr 2000 war das Internet überhypt."
+     ]
+    },
+    {
+     "from": 78,
+     "dur": 65,
+     "lines": [
+      "Im Jahr 2010 war es unterschätzt."
+     ]
+    },
+    {
+     "from": 143,
+     "dur": 56,
+     "lines": [
+      "Es war dieselbe Technologie."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-11",
+   "from": 14310,
+   "dur": 93,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-11.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 93,
+     "props": {
+      "src": "commons/perceptron.jpg",
+      "move": "in",
+      "grade": "bw",
+      "caption": "Mark I Perceptron, 1958",
+      "fit": "contain"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 83,
+     "lines": [
+      "Übrigens hat auch die KI",
+      "selbst das schon erlebt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-12",
+   "from": 14403,
+   "dur": 339,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-12.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "headline",
+     "from": 0,
+     "dur": 339,
+     "props": {
+      "outlet": "The New York Times",
+      "date": "8. Juli 1958",
+      "title": "New Navy Device Learns By Doing",
+      "highlight": "Learns By Doing",
+      "de": "Neues Gerät der Marine lernt durch Tun",
+      "style": "paper"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 110,
+     "lines": [
+      "1958 berichtete die New York",
+      "Times über eine Maschine der"
+     ]
+    },
+    {
+     "from": 110,
+     "dur": 118,
+     "lines": [
+      "US-Marine, die eines Tages",
+      "laufen, sprechen, sehen, schreiben"
+     ]
+    },
+    {
+     "from": 228,
+     "dur": 100,
+     "lines": [
+      "und sich ihrer eigenen",
+      "Existenz bewusst sein sollte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-13",
+   "from": 14742,
+   "dur": 183,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-13.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "timeline",
+     "from": 0,
+     "dur": 183,
+     "props": {
+      "events": [
+       {
+        "year": "1958",
+        "label": "Perceptron-Hype"
+       },
+       {
+        "year": "1974",
+        "label": "1. KI-Winter",
+        "cold": true
+       },
+       {
+        "year": "1987",
+        "label": "2. KI-Winter",
+        "cold": true
+       },
+       {
+        "year": "2012",
+        "label": "Deep Learning"
+       },
+       {
+        "year": "2022",
+        "label": "ChatGPT"
+       },
+       {
+        "year": "2026",
+        "label": "Ausverkauf"
+       }
+      ]
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 64,
+     "lines": [
+      "Es folgten zwei sogenannte KI-Winter."
+     ]
+    },
+    {
+     "from": 64,
+     "dur": 108,
+     "lines": [
+      "Jahre, in denen kaum noch jemand",
+      "an die Technik glauben wollte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-14",
+   "from": 14925,
+   "dur": 161,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-14.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 161,
+     "props": {
+      "src": "ai/hourglass.png",
+      "move": "in",
+      "grade": "warm"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 82,
+     "lines": [
+      "Der Zukunftsforscher Roy",
+      "Amara hat dieses Muster"
+     ]
+    },
+    {
+     "from": 82,
+     "dur": 68,
+     "lines": [
+      "in einem einzigen Satz zusammengefasst."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-15",
+   "from": 15086,
+   "dur": 203,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch4-15.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "quote",
+     "from": 0,
+     "dur": 203,
+     "props": {
+      "text": "Wir neigen dazu, die Wirkung einer Technologie kurzfristig zu überschätzen und langfristig zu unterschätzen.",
+      "author": "Roy Amara",
+      "role": "„Amaras Gesetz“"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 97,
+     "lines": [
+      "Wir neigen dazu, die Wirkung",
+      "einer Technologie kurzfristig"
+     ]
+    },
+    {
+     "from": 97,
+     "dur": 82,
+     "lines": [
+      "zu überschätzen und",
+      "langfristig zu unterschätzen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-card",
+   "from": 15289,
+   "dur": 84,
+   "silent": true,
+   "vo": null,
+   "shots": [
+    {
+     "type": "chapter",
+     "from": 0,
+     "dur": 84,
+     "props": {
+      "num": "05",
+      "title": "Das Urteil"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "from": 0,
+     "src": "sfx/whoosh.wav",
+     "missing": false
+    }
+   ],
+   "subs": []
+  },
+  {
+   "id": "ch5-01",
+   "from": 15373,
+   "dur": 88,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-01.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 88,
+     "props": {
+      "src": "ai/crossroads.png",
+      "move": "out",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 78,
+     "lines": [
+      "Also: Ist KI überhypt oder unterschätzt?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-02",
+   "from": 15461,
+   "dur": 127,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-02.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "levels",
+     "from": 0,
+     "dur": 127,
+     "props": {
+      "active": 0
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 63,
+     "lines": [
+      "Die ehrliche Antwort lautet: beides."
+     ]
+    },
+    {
+     "from": 63,
+     "dur": 53,
+     "lines": [
+      "Aber auf verschiedenen Ebenen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-03",
+   "from": 15588,
+   "dur": 303,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-03.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "levels",
+     "from": 0,
+     "dur": 303,
+     "props": {
+      "active": 1
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 37,
+     "lines": [
+      "Ebene eins: die Börse."
+     ]
+    },
+    {
+     "from": 37,
+     "dur": 86,
+     "lines": [
+      "Die Erwartung, dass sich",
+      "Hunderte Milliarden schnell"
+     ]
+    },
+    {
+     "from": 123,
+     "dur": 67,
+     "lines": [
+      "auszahlen, war wahrscheinlich überzogen."
+     ]
+    },
+    {
+     "from": 190,
+     "dur": 103,
+     "lines": [
+      "Der Ausverkauf im November ist",
+      "die Korrektur dieser Erwartung."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-04",
+   "from": 15891,
+   "dur": 366,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-04.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "levels",
+     "from": 0,
+     "dur": 366,
+     "props": {
+      "active": 2
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 49,
+     "lines": [
+      "Ebene zwei: die Unternehmen."
+     ]
+    },
+    {
+     "from": 49,
+     "dur": 108,
+     "lines": [
+      "Hier klafft eine Lücke zwischen",
+      "Pilotprojekt und echtem Nutzen."
+     ]
+    },
+    {
+     "from": 157,
+     "dur": 79,
+     "lines": [
+      "Das beweist nicht, dass",
+      "KI nicht funktioniert,"
+     ]
+    },
+    {
+     "from": 236,
+     "dur": 63,
+     "lines": [
+      "sondern dass Einführung Zeit kostet."
+     ]
+    },
+    {
+     "from": 299,
+     "dur": 56,
+     "lines": [
+      "Wie bei jeder neuen Technologie."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-05",
+   "from": 16257,
+   "dur": 250,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-05.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "levels",
+     "from": 0,
+     "dur": 250,
+     "props": {
+      "active": 3
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 60,
+     "lines": [
+      "Ebene drei: die Technologie selbst."
+     ]
+    },
+    {
+     "from": 60,
+     "dur": 71,
+     "lines": [
+      "Hier sprechen die Daten",
+      "eine klare Sprache."
+     ]
+    },
+    {
+     "from": 131,
+     "dur": 109,
+     "lines": [
+      "Die Fähigkeiten wachsen schneller",
+      "als fast alles, was wir kennen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-06",
+   "from": 16507,
+   "dur": 272,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-06.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 136,
+     "props": {
+      "src": "ai/railway_viaduct.png",
+      "move": "left",
+      "grade": "sepia"
+     }
+    },
+    {
+     "type": "image",
+     "from": 136,
+     "dur": 136,
+     "props": {
+      "src": "ai/datacenter_corridor.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 91,
+     "lines": [
+      "Eine Blase an der Börse und",
+      "eine echte technologische"
+     ]
+    },
+    {
+     "from": 91,
+     "dur": 63,
+     "lines": [
+      "Revolution schließen sich nicht aus."
+     ]
+    },
+    {
+     "from": 154,
+     "dur": 85,
+     "lines": [
+      "Bei der Eisenbahn und beim",
+      "Internet gab es beides."
+     ]
+    },
+    {
+     "from": 239,
+     "dur": 23,
+     "lines": [
+      "Gleichzeitig."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-07",
+   "from": 16779,
+   "dur": 43,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-07.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 43,
+     "props": {
+      "src": "ai/fog_figure.png",
+      "move": "out",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 32,
+     "lines": [
+      "Was heißt das für dich?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-08",
+   "from": 16822,
+   "dur": 242,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-08.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "kinetic",
+     "from": 0,
+     "dur": 242,
+     "props": {
+      "lines": [
+       "„Alles nur Hype.“",
+       "„Nächstes Jahr ist alles gelöst.“"
+      ],
+      "accent": -1,
+      "strike": true
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 92,
+     "lines": [
+      "Misstraue jedem, der dir",
+      "erzählt, KI sei nur ein Hype."
+     ]
+    },
+    {
+     "from": 92,
+     "dur": 75,
+     "lines": [
+      "Und misstraue genauso",
+      "jedem, der verspricht,"
+     ]
+    },
+    {
+     "from": 167,
+     "dur": 65,
+     "lines": [
+      "sie löse nächstes Jahr alle Probleme."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-09",
+   "from": 17064,
+   "dur": 315,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-09.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "checklist",
+     "from": 0,
+     "dur": 315,
+     "props": {
+      "items": [
+       "Folgen den Investitionen echte Umsätze?",
+       "Halten Messungen, was Umfragen versprechen?",
+       "Was passiert mit Berufseinsteigern?"
+      ]
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 59,
+     "lines": [
+      "Achte stattdessen auf drei Dinge."
+     ]
+    },
+    {
+     "from": 59,
+     "dur": 75,
+     "lines": [
+      "Ob den Investitionen echte Umsätze folgen."
+     ]
+    },
+    {
+     "from": 134,
+     "dur": 101,
+     "lines": [
+      "Ob Produktivitätsstudien halten,",
+      "was Umfragen versprechen."
+     ]
+    },
+    {
+     "from": 235,
+     "dur": 70,
+     "lines": [
+      "Und was mit Berufseinsteigern passiert."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-10",
+   "from": 17379,
+   "dur": 103,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-10.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 103,
+     "props": {
+      "src": "ai/editing_suite.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 31,
+     "lines": [
+      "Und dieses Video?"
+     ]
+    },
+    {
+     "from": 31,
+     "dur": 61,
+     "lines": [
+      "Ist selbst ein kleiner Datenpunkt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-11",
+   "from": 17482,
+   "dur": 216,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-11.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "pipeline",
+     "from": 0,
+     "dur": 216,
+     "props": {}
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 136,
+     "lines": [
+      "Recherche, Skript, Diagramme, Bilder,",
+      "Schnitt und Stimme hat eine KI erstellt."
+     ]
+    },
+    {
+     "from": 136,
+     "dur": 69,
+     "lines": [
+      "Ein Mensch hat nur das Ziel vorgegeben."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-12",
+   "from": 17698,
+   "dur": 160,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-12.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 160,
+     "props": {
+      "src": "ai/ai_eye.png",
+      "move": "in",
+      "grade": "cold"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 63,
+     "lines": [
+      "Wo es holpert, siehst du die Grenzen."
+     ]
+    },
+    {
+     "from": 63,
+     "dur": 86,
+     "lines": [
+      "Wo nicht, siehst du, wie",
+      "weit die Technik schon ist."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5-13",
+   "from": 17858,
+   "dur": 259,
+   "silent": false,
+   "vo": {
+    "src": "vo/ch5-13.wav",
+    "missing": false
+   },
+   "shots": [
+    {
+     "type": "image",
+     "from": 0,
+     "dur": 259,
+     "props": {
+      "src": "ai/horizon_sunrise.png",
+      "move": "in",
+      "grade": "warm"
+     }
+    }
+   ],
+   "sfx": [],
+   "subs": [
+    {
+     "from": 0,
+     "dur": 42,
+     "lines": [
+      "Überhypt oder unterschätzt?"
+     ]
+    },
+    {
+     "from": 42,
+     "dur": 109,
+     "lines": [
+      "Vielleicht ist die beste Antwort:",
+      "Wir stehen nicht am Ende eines Hypes."
+     ]
+    },
+    {
+     "from": 151,
+     "dur": 72,
+     "lines": [
+      "Sondern am Anfang einer",
+      "sehr langen Geschichte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "from": 18117,
+   "dur": 180,
+   "silent": true,
+   "vo": null,
+   "shots": [
+    {
+     "type": "credits",
+     "from": 0,
+     "dur": 180,
+     "props": {}
+    }
+   ],
+   "sfx": [],
+   "subs": []
+  }
+ ],
+ "music": [
+  {
+   "src": "music/dark_fog.mp3",
+   "missing": false,
+   "from": 0,
+   "dur": 1822,
+   "vol": 0.2,
+   "fadeIn": 45,
+   "fadeOut": 45,
+   "loop": false,
+   "title": "Dark Fog"
+  },
+  {
+   "src": "music/crypto.mp3",
+   "missing": false,
+   "from": 1777,
+   "dur": 3197,
+   "vol": 0.16,
+   "fadeIn": 45,
+   "fadeOut": 45,
+   "loop": false,
+   "title": "Crypto"
+  },
+  {
+   "src": "music/ossuary_air.mp3",
+   "missing": false,
+   "from": 4929,
+   "dur": 3409,
+   "vol": 0.2,
+   "fadeIn": 45,
+   "fadeOut": 45,
+   "loop": false,
+   "title": "Ossuary 6 - Air"
+  },
+  {
+   "src": "music/rising_tide.mp3",
+   "missing": false,
+   "from": 8293,
+   "dur": 4167,
+   "vol": 0.18,
+   "fadeIn": 45,
+   "fadeOut": 45,
+   "loop": false,
+   "title": "Rising Tide"
+  },
+  {
+   "src": "music/long_note_four.mp3",
+   "missing": false,
+   "from": 12415,
+   "dur": 2919,
+   "vol": 0.2,
+   "fadeIn": 45,
+   "fadeOut": 45,
+   "loop": false,
+   "title": "Long Note Four"
+  },
+  {
+   "src": "music/floating_cities.mp3",
+   "missing": false,
+   "from": 15289,
+   "dur": 3008,
+   "vol": 0.17,
+   "fadeIn": 45,
+   "fadeOut": 90,
+   "loop": false,
+   "title": "Floating Cities"
+  }
+ ],
+ "musicBoost": {
+  "factor": 1.8,
+  "ranges": [
+   [
+    1651,
+    1777
+   ],
+   [
+    1777,
+    1861
+   ],
+   [
+    4929,
+    5013
+   ],
+   [
+    8293,
+    8377
+   ],
+   [
+    12415,
+    12499
+   ],
+   [
+    15289,
+    15373
+   ],
+   [
+    18117,
+    18297
+   ]
+  ]
+ },
+ "credits": {
+  "images": [
+   {
+    "file": "commons/railway_juggernaut.jpg",
+    "title": "The Railway Juggernaut of 1845 (John Leech, Punch 1845)",
+    "author": "John Leech",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://fineartamerica.com/featured/the-railway-juggernaut-of-1845-john-leech.html"
+   },
+   {
+    "file": "commons/altman.jpg",
+    "title": "Sam Altman TechCrunch SF 2019 Day 2 Oct 3 (cropped)",
+    "author": "TechCrunch",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sam_Altman_TechCrunch_SF_2019_Day_2_Oct_3_(cropped).jpg"
+   },
+   {
+    "file": "commons/perceptron.jpg",
+    "title": "Mark I Perceptron, Figure 2 of operator's manual",
+    "author": "John C. Hay, Albert E. Murray",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron,_Figure_2_of_operator%27s_manual.png"
+   },
+   {
+    "file": "ai/call_center_empty.png",
+    "title": "call_center_empty",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://vcc.live/blog/call-center-night-shift/"
+   },
+   {
+    "file": "ai/chart_wall.png",
+    "title": "chart_wall",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://ukdefencejournal.org.uk/how-conspiracy-theories-impact-communities-new-research/"
+   },
+   {
+    "file": "ai/dotcom_abandoned.png",
+    "title": "dotcom_abandoned",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.craiyon.com/en/image/XY-yIsEORvysM4Xj3frdRw"
+   },
+   {
+    "file": "ai/fog_figure.png",
+    "title": "fog_figure",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.reddit.com/r/itookapicture/comments/7qhmcn/itap_of_a_lone_man_on_a_foggy_night_street/"
+   },
+   {
+    "file": "ai/office_phone_ai.png",
+    "title": "office_phone_ai",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://hrinsider.ca/how-to-create-a-workplace-cell-phones-use-policy/"
+   },
+   {
+    "file": "ai/wall_street_rain.png",
+    "title": "wall_street_rain",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.bloomberg.com/jp/news/articles/2018-09-11/PEVFPC6JIJUO01"
+   },
+   {
+    "file": "ai/car_highway.png",
+    "title": "car_highway",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://pxhere.com/en/photo/397438"
+   },
+   {
+    "file": "ai/crowd_phones.png",
+    "title": "crowd_phones",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.pexels.com/photo/crowd-at-live-event-with-smartphones-37805454/"
+   },
+   {
+    "file": "ai/developer_night.png",
+    "title": "developer_night",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://stockcake.com/i/programando-no-escuro_1968152_1265662"
+   },
+   {
+    "file": "ai/robot_laundry.png",
+    "title": "robot_laundry",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://interestingengineering.com/videos/this-humanoid-robot-will-fold-your-laundry"
+   },
+   {
+    "file": "ai/robotaxi_night.png",
+    "title": "robotaxi_night",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://sfstandard.com/2025/03/05/tesla-zoox-robotaxis-waymo-driverless-cabs/"
+   },
+   {
+    "file": "ai/young_graduate.png",
+    "title": "young_graduate",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.pexels.com/photo/a-lonely-man-sitting-on-the-bench-15380599/"
+   },
+   {
+    "file": "ai/crossroads.png",
+    "title": "crossroads",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://pixabay.com/illustrations/fork-in-the-road-decision-direction-8116713/"
+   },
+   {
+    "file": "ai/dotcom_office_2000.png",
+    "title": "dotcom_office_2000",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.vipstructures.com/a-look-at-office-space-design-through-the-years/"
+   },
+   {
+    "file": "ai/horizon_sunrise.png",
+    "title": "horizon_sunrise",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://wallpapers.com/sunrise"
+   },
+   {
+    "file": "ai/hourglass.png",
+    "title": "hourglass",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://wallpaperaccess.com/hourglass"
+   },
+   {
+    "file": "ai/protein_lab.png",
+    "title": "protein_lab",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://wallpapertag.com/protein-wallpapers"
+   },
+   {
+    "file": "ai/railway_1840s.png",
+    "title": "railway_1840s",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://gratefulamericanfoundation.org/10204/"
+   },
+   {
+    "file": "ai/railway_panic.png",
+    "title": "railway_panic",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://market-bulls.com/the-panic-of-1873/"
+   },
+   {
+    "file": "ai/railway_viaduct.png",
+    "title": "railway_viaduct",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.periodpaper.com/products/1853-wood-engraving-thomas-viaduct-b-o-railroad-bridge-train-patapsco-river-238921-ygp3-18"
+   },
+   {
+    "file": "ai/warehouse.png",
+    "title": "warehouse",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.king5.com/article/entertainment/television/programs/evening/inside-amazons-largest-fulfillment-center-in-washington-state/281-ed20c71c-c4dd-4b9e-9184-35212b7016f4"
+   },
+   {
+    "file": "ai/newspaper_stack.png",
+    "title": "newspaper_stack",
+    "author": "unbekannt",
+    "license": "Web-Fund – nur intern, vor Veröffentlichung ersetzen",
+    "url": "https://www.newmexicopbs.org/productions/newmexicoinfocus/in-a-time-of-extreme-peril-burmese-journalists-tell-stories-from-the-shadows/"
+   }
+  ],
+  "music": [
+   {
+    "title": "Dark Fog",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "url": "incompetech.com"
+   },
+   {
+    "title": "Crypto",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "url": "incompetech.com"
+   },
+   {
+    "title": "Ossuary 6 - Air",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "url": "incompetech.com"
+   },
+   {
+    "title": "Rising Tide",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "url": "incompetech.com"
+   },
+   {
+    "title": "Long Note Four",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "url": "incompetech.com"
+   },
+   {
+    "title": "Floating Cities",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "url": "incompetech.com"
+   }
+  ],
+  "sources": [
+   "Yahoo Finance",
+   "Quartz",
+   "Reuters",
+   "InfoWorld",
+   "Bundesregierung",
+   "Stanford AI Index 2026",
+   "CNN",
+   "Bloomberg",
+   "Fortune",
+   "MIT NANDA: The GenAI Divide",
+   "Klarna",
+   "METR",
+   "Gartner Hype Cycle",
+   "Gartner Hype Cycle for Agentic AI",
+   "METR Time Horizon 1.1 (CC BY 4.0)",
+   "OpenAI-Angaben",
+   "Axios",
+   "TechCrunch",
+   "FRED: NASDAQ Composite Index",
+   "The New York Times"
+  ]
+ }
+}
