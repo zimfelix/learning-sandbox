@@ -1,5 +1,5 @@
 /**
- * Boden: nahtlose Grasfläche, abgedunkeltes Außen, Saum aus hohem Gras an der Farmkante, Atmosphäre.
+ * Boden: nahtlose Grasfläche mit großflächiger Variation (variation.ts), abgedunkeltes Außen, Saum aus hohem Gras an der Farmkante, Atmosphäre.
  * Das Zellraster bleibt unsichtbar; nur die Farmgrenze (0..farmSize) wird angedeutet.
  *
  *   draw(n) ─▶ shade (4 weiche Stufen außen) ─▶ Saum entlang der 4 Rautenkanten ─▶ Büschel/Blumen draußen
@@ -9,6 +9,7 @@ import { toWorld } from '../iso.ts';
 import { FLOWER_KEYS, TALL_KEYS, TUFT_KEYS } from './generated.ts';
 import { DEPTH, seeded, vectors } from './layout.ts';
 import { RES, createGrassPattern } from './textures.ts';
+import { addGrassVariation } from './variation.ts';
 
 /** Welt-Rechteck, das bei jeder erlaubten Kamera-Lage den Bildschirm füllt. */
 const AREA = { x0: -3400, y0: -3000, x1: 5400, y1: 3000 };
@@ -26,6 +27,7 @@ export class Ground {
     const h = AREA.y1 - AREA.y0;
     scene.add.tileSprite(AREA.x0, AREA.y0, w * RES, h * RES, key)
       .setOrigin(0, 0).setScale(1 / RES).setDepth(DEPTH.grass);
+    addGrassVariation(scene, AREA, DEPTH.variation);
   }
 
   /** Farmgrenze für Größe n neu zeichnen (beim Start und nach Erweiterung). */

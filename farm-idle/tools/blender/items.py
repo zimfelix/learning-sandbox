@@ -2,6 +2,8 @@
 Ernte (Weizengarbe, Karottenbund, Maiskolben) sowie Münze und Stern für die Anzeige.
 
 Aufruf:  blender -b -P tools/blender/items.py -- <ausgabeordner> [name ...]
+UI-Icons: blender -b -P tools/blender/items.py -- public/assets/icons --icons [name ...]
+  (ohne Schattenfänger, quadratisch, Kamera auf den Umriss des Motivs zugeschnitten, gleiches Licht)
 Jedes Produkt steht mit z = 0 auf dem Boden; im Spiel liegt es auf der Plattform der Tier-Basis
 (bases.PRODUCT_SPOT, angehoben um bases.PLATFORM_TOP). Übergroß, damit es auf 1×2 Zellen lesbar ist.
 """
@@ -17,6 +19,8 @@ import kit  # noqa: E402
 import parts  # noqa: E402
 
 SPRITE = dict(width=84, height=84, anchor_y=0.7)
+ICON_SIZE = 80  # 1×-Kantenlänge; Datei = ICON_SIZE * kit.RES (160 px)
+ICON_MARGIN = 0.04  # Rand je Seite als Anteil der Bildkante
 
 
 def mat(name, color, shadow, roughness=0.6, **kw):
@@ -209,10 +213,55 @@ OBJECTS = {'milk': milk, 'wool': wool, 'egg': egg, 'truffle': truffle, 'wheat': 
            'corn': corn_pair, 'coin': coin, 'star': star}
 
 
+def silhouette_box(cam):
+    """Umriss aller Meshes in Kamera-Koordinaten (x, y) nach Modifiern: (min_x, min_y, max_x, max_y)."""
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    to_cam = cam.matrix_world.inverted()
+    xs, ys = [], []
+    for obj in bpy.context.scene.objects:
+        if obj.type != 'MESH':
+            continue
+        evaluated = obj.evaluated_get(depsgraph)
+        mesh = evaluated.to_mesh()
+        for v in mesh.vertices:
+            co = to_cam @ (evaluated.matrix_world @ v.co)
+            xs.append(co.x)
+            ys.append(co.y)
+        evaluated.to_mesh_clear()
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def fit_camera_to_motif():
+    """Ortho-Kamera quadratisch auf den Umriss zuschneiden: Motiv mittig, ICON_MARGIN Rand an der längeren Seite."""
+    cam = bpy.context.scene.camera
+    x0, y0, x1, y1 = silhouette_box(cam)
+    side = max(x1 - x0, y1 - y0) / (1 - 2 * ICON_MARGIN)
+    cam.data.ortho_scale = side
+    cam.data.shift_x = (x0 + x1) / 2 / side
+    cam.data.shift_y = (y0 + y1) / 2 / side
+
+
+def render_icon(name, build, folder):
+    """Schattenlose UI-Variante: gleiches Motiv und Licht, kein Boden, quadratisch und zentriert."""
+    kit.reset()
+    build()
+    kit.camera(ICON_SIZE, ICON_SIZE, 0.5)
+    kit.lights()
+    fit_camera_to_motif()
+    path = os.path.join(folder, f'{name}.png')
+    kit.render(path, ICON_SIZE, ICON_SIZE, border_px=0)
+
+
 def main():
-    names = sys.argv[sys.argv.index('--') + 2:] if '--' in sys.argv else []
+    args = sys.argv[sys.argv.index('--') + 2:] if '--' in sys.argv else []
+    icons = '--icons' in args
+    names = [a for a in args if a != '--icons']
     for name, build in OBJECTS.items():
-        if not names or name in names:
+        if names and name not in names:
+            continue
+        if icons:
+            render_icon(name, build, parts.output_dir())
+        else:
             parts.render_still(name, build, SPRITE, border_px=8)
 
 

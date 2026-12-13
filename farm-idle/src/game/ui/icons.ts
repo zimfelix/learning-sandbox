@@ -36,3 +36,9 @@ export const ICONS = {
 } as const;
 
 export type IconName = keyof typeof ICONS;
+
+/**
+ * Schattenlose, quadratische Item-Icons für die Oberfläche (tools/blender/items.py --icons).
+ * Getrennt von den Welt-Sprites in assets/items/, die Bodenschatten und Fußpunkt-Anker haben.
+ */
+export const itemIconUrl = (id: string): string => `assets/icons/${id}.png`;

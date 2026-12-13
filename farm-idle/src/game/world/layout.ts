@@ -9,17 +9,21 @@ import { ANIMALS, BUILDINGS, DECOS } from '../config.ts';
 import { depthOf, toWorld } from '../iso.ts';
 import { footprint } from '../logic.ts';
 import type { AnimalId, BuildingId, DecoId, Kind, Placed } from '../types.ts';
+import spots from './spots.json';
 
-export const DEPTH = { grass: 0, shade: 1, tuft: 2, overlay: 20000, ghost: 40000, fx: 60000 };
+export const DEPTH = { grass: 0, variation: 0.5, shade: 1, tuft: 2, overlay: 20000, ghost: 40000, fx: 60000 };
 
 /** Bodenebene: unter allen stehenden Objekten, untereinander vorne über hinten. */
 export const groundDepth = (cx: number, cy: number): number => depthOf(cx, cy) - 9000;
 
-/** Tier-Fußpunkt und Plattform-Mitte relativ zur Basis-Mitte, in Zellen (tools/blender/bases.py). */
-export const ANIMAL_SPOT = { 'base-large': { x: -0.3, y: 0.3 }, 'base-small': { x: -0.3, y: 0.3 } };
-export const PRODUCT_SPOT = { 'base-large': { x: 1.0, y: -0.5 }, 'base-small': { x: 0.5, y: -0.5 } };
-/** Oberkante der Plattform-Bretter (bases.py PLATFORM_TOP) in Welt-Pixeln. */
-export const PLATFORM_LIFT = 4.5;
+/** Tier-Fußpunkt und Plattform-Mitte relativ zur Basis-Mitte, in Zellen (spots.json, auch von bases.py gelesen). */
+export const ANIMAL_SPOT = spots.ANIMAL_SPOT;
+export const PRODUCT_SPOT = spots.PRODUCT_SPOT;
+/**
+ * Oberkante der Plattform-Bretter in Welt-Pixeln (1×): Blender-Höhe z erscheint bei 30° Kamera-Neigung
+ * auf dem Bildschirm als z · (128/√2 px pro Einheit) · cos 30°. 0.058 → 4.546, auf 0.1 px gerundet = 4.5.
+ */
+export const PLATFORM_LIFT = Math.round(spots.PLATFORM_TOP * (128 / Math.SQRT2) * Math.cos(Math.PI / 6) * 10) / 10;
 
 /** Mitte der Grundfläche in Zellen. */
 export function centerCell(kind: Kind, type: string, x: number, y: number): { x: number; y: number } {

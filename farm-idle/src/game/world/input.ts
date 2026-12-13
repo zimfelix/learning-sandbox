@@ -3,11 +3,13 @@
  *
  *   down ─▶ pending ──bewegt > Schwelle──▶ swipe (Druck begann auf reifem Beet) │ pan (sonst)
  *              └──────── up ohne Bewegung ──▶ Tippen: Platzieren/Verschieben-Klick oder tapObject
+ *   2. Finger down ─▶ Pinch (pinch.ts): laufender Druck verworfen, kein Tippen/Wischen bis alle Finger oben
  */
 import type Phaser from 'phaser';
 import type { Placed } from '../types.ts';
 import { harvestBed, tapObject } from './actions.ts';
 import type { World } from './context.ts';
+import { PinchZoom } from './pinch.ts';
 import type { Placement } from './placement.ts';
 import { statusOf } from '../logic.ts';
 
@@ -26,9 +28,11 @@ interface Press {
 export class InputControl {
   private press?: Press;
   private hovered?: number;
+  private pinch: PinchZoom;
 
   constructor(private w: World, private placement: Placement) {
     const input = w.scene.input;
+    this.pinch = new PinchZoom(input, w.camera);
     input.mouse?.disableContextMenu();
     input.on('pointerdown', (p: Phaser.Input.Pointer) => this.down(p));
     input.on('pointermove', (p: Phaser.Input.Pointer) => this.move(p));
@@ -45,12 +49,21 @@ export class InputControl {
       this.placement.cancel();
       return;
     }
+    if (this.pinch.tryStart()) {
+      this.press = undefined; // erster Finger: kein Tippen, Schieben oder Ernten mehr
+      this.setHover(undefined);
+      return;
+    }
     const world = this.w.camera.worldAt(p.x, p.y);
     const target = this.placement.active ? undefined : this.w.objects.pick(this.w.store.state, world.x, world.y);
     this.press = { startX: p.x, startY: p.y, lastX: p.x, lastY: p.y, mode: 'pending', target, harvested: new Set() };
   }
 
   private move(p: Phaser.Input.Pointer): void {
+    if (this.pinch.active) {
+      this.pinch.update();
+      return;
+    }
     const world = this.w.camera.worldAt(p.x, p.y);
     if (this.placement.active) this.placement.pointerMove(world.x, world.y);
     const press = this.press;
@@ -87,6 +100,7 @@ export class InputControl {
   private up(p: Phaser.Input.Pointer): void {
     const press = this.press;
     this.press = undefined;
+    this.pinch.end();
     if (!press || press.mode !== 'pending' || p.rightButtonReleased()) return;
     const world = this.w.camera.worldAt(p.x, p.y);
     if (this.placement.active) this.placement.click(world.x, world.y);

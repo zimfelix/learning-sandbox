@@ -9,6 +9,7 @@ Weltursprung = Mitte der Basis = Sprite-Anker. Zellen (kit.CELL) zählen ab der 
 Bildschirm links = −x/−y, vorne = +x/−y. ANIMAL_SPOT ist der Fußpunkt des Tiers relativ zum Anker
 (in Zellen, wie die Spiel-Logik rechnet); die Plattform-Mitte PRODUCT_SPOT ist der Platz für die Items.
 """
+import json
 import math
 import os
 import sys
@@ -20,9 +21,20 @@ from kit import CELL, box  # noqa: E402
 
 LARGE = dict(width=224, height=132, anchor_y=0.55)
 SMALL = dict(width=160, height=112, anchor_y=0.6)
-ANIMAL_SPOT = {'base-large': (-0.3, 0.3), 'base-small': (-0.3, 0.3)}  # Zellen (x, y)
-PRODUCT_SPOT = {'base-large': (1.0, -0.5), 'base-small': (0.5, -0.5)}
-PLATFORM_TOP = 0.058  # Oberkante der Bretter in Einheiten (≈ 4.5 px bei 1×): so weit hebt das Spiel die Items an
+SPOTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'game', 'world', 'spots.json')
+
+
+def load_spots(path=SPOTS_FILE):
+    """Gemeinsame Konstanten mit dem Spiel (layout.ts): Spots als Zellen-Tupel (x, y), PLATFORM_TOP in Einheiten."""
+    with open(path, encoding='utf-8') as f:
+        data = json.load(f)
+    def as_tuples(spots):
+        return {name: (p['x'], p['y']) for name, p in spots.items()}
+    return as_tuples(data['ANIMAL_SPOT']), as_tuples(data['PRODUCT_SPOT']), data['PLATFORM_TOP']
+
+
+# PLATFORM_TOP: Oberkante der Bretter in Einheiten (≈ 4.5 px bei 1×): so weit hebt das Spiel die Items an
+ANIMAL_SPOT, PRODUCT_SPOT, PLATFORM_TOP = load_spots()
 
 
 def mat(name, color, shadow, roughness=0.7, **kw):
