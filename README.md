@@ -15,6 +15,7 @@ learning-sandbox/
 │   └── data/          künstliche Beispieldaten
 ├── python_learning/   Python-Basics: Uni-Kurs + Video-Tutorial, nutzt Root-`.venv/`
 ├── sales_research/    Recherche-Ablage zu Vertriebsthemen (Berichte, kein Code)
+├── game_research/     Recherche-Ablage für ein eigenes Helden-Idle-Mobile-Spiel (kein Code)
 ├── hausverwaltung-website/  Recherche + daraus erzeugte statische Website (Ausnahme, s. u.)
 ├── ki-video-pilot/      KI-produziertes Pilotvideo (Remotion, Piper, Whisper), siehe README
 ├── farm-idle/           eigenes Farm-Idle-Browserspiel (Phaser, Blender-Sprites), siehe README
@@ -35,6 +36,7 @@ Die bestehende doppelte Ebene `obsidian/obsidian/` bleibt vorerst erhalten; es w
 | `python_learning/` | Python-Grundlagen für den Uni-Kurs „Grundlagen der Programmierung“, mit Video-Tutorial zum Mitcoden | [Python](python_learning/README.md) |
 | `obsidian/` | Lernkarten, SVG-Vorschauen und Darstellung in Obsidian erproben | [Obsidian](obsidian/README.md) |
 | `sales_research/` | Recherche-Ablage zu Vertriebsthemen (z. B. Beschaffung von Entscheider-Nummern), kein Code | [Sales Research](sales_research/README.md) |
+| `game_research/` | Recherche-Ablage für ein eigenes Helden-Idle-Spiel mit Arena (Umfang, Referenzen, Setting, Vorgehen), kein Code; Prototyp später in eigenem Repo | [Game Research](game_research/README.md) |
 | `hausverwaltung-website/` | Recherche zur Website einer neu gegründeten Hausverwaltung mit Kurzfassung und statischer Website auf Cloudflare Pages (Ausnahme, s. u.) | [Hausverwaltungswebsite](hausverwaltung-website/README.md) |
 | `ki-video-pilot/` | Experiment (Liefermodus): 10-minütiges deutsches Aufklärungsvideo „Überhypt oder unterschätzt?“ weitgehend mit Claude produziert (Recherche, Skript, lokale Stimme, Remotion-Schnitt), mit Schlussanalyse zu Möglichkeiten und Grenzen; interner Pilot, nicht veröffentlicht | [KI-Video-Pilot](ki-video-pilot/README.md) |
 
@@ -46,7 +48,7 @@ Standard ist der Lernmodus (gilt für `SQL_learning/` und `obsidian/`): Problem 
 
 Vor einer Aufgabe bestimmen wir das aktive Vorhaben und den nächsten überprüfbaren Schritt. Andere Bereiche bleiben unberührt, sofern ihre Beteiligung nicht ausdrücklich vereinbart wird. Liefermodus ist auf ausdrücklichen Wunsch möglich.
 
-**Ausgelagert (30.10.2026):** Liefer-Vorhaben liegen nicht mehr hier. `sales_learning/` ist jetzt das private Repo [`zimfelix/sales-training`](https://github.com/zimfelix/sales-training) (lokal `~/Code/sales-training`, mit Historie); `lead-finder/` ist als Prototyp „Büroautomatisierung“ nach [`zimfelix/leadfinder`](https://github.com/zimfelix/leadfinder) unter `prototypes/bueroautomatisierung-jobsuche/` umgezogen. Die Sandbox enthält nur noch Lernvorhaben sowie mit `sales_research/` eine reine Recherche-Ablage (Berichte und Notizen, kein Code); Umsetzungen daraus gehören nicht in die Sandbox. **Ausnahme:** `hausverwaltung-website/` enthält neben der Recherche auch die daraus erzeugte statische Website (Build-Skripte, Cloudflare Pages) und bleibt auf ausdrücklichen Wunsch hier.
+**Ausgelagert (30.10.2026):** Liefer-Vorhaben liegen nicht mehr hier. `sales_learning/` ist jetzt das private Repo [`zimfelix/sales-training`](https://github.com/zimfelix/sales-training) (lokal `~/Code/sales-training`, mit Historie); `lead-finder/` ist als Prototyp „Büroautomatisierung“ nach [`zimfelix/leadfinder`](https://github.com/zimfelix/leadfinder) unter `prototypes/bueroautomatisierung-jobsuche/` umgezogen. Die Sandbox enthält nur noch Lernvorhaben sowie mit `sales_research/` und `game_research/` reine Recherche-Ablagen (Berichte und Notizen, kein Code); Umsetzungen daraus gehören nicht in die Sandbox. **Ausnahme:** `hausverwaltung-website/` enthält neben der Recherche auch die daraus erzeugte statische Website (Build-Skripte, Cloudflare Pages) und bleibt auf ausdrücklichen Wunsch hier.
 
 ## Regeln und Dokumentation
 
