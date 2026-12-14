@@ -6,7 +6,7 @@ Recherche-Ablage für ein eigenes Mobile-Spiel: **Helden-Idle mit echter Progres
 
 - Castle-Clash-artiger Basenbau verworfen: zu groß (12–20 Kontingente offline, 25–40 mit PvP).
 - Richtung: **Helden-Idle + asynchrone Arena**, Kernkreislauf ähnlich Bounty Bash, eigenes Setting.
-- Setting-Favorit: **Riesenschildkröte mit Panzer-Dorf** als „Fahrzeug“ der Helden (offen).
+- ~~Setting-Favorit Riesenschildkröte~~ **verworfen (14.12.2026):** ist nur ein umlackiertes Schiff (nur das Setting getauscht, keine eigene Mechanik). Neuer Weg: Konzept-Merge, siehe [04-vorgehen.md](04-vorgehen.md).
 - Stil: Casual-Cartoon, gesättigte Farben, high-key; Ausgangspunkt `farm-idle/STYLE.md`.
 - Look-Analyse Bounty Bash erledigt: 2D-Cartoon mit dicker Kontur, Seitenansicht, oben Kampf / unten UI. Unser Vorschlag: Blender mit Toon-Shading.
 - Roadmap mit 6 Phasen steht.
@@ -25,6 +25,6 @@ Recherche-Ablage für ein eigenes Mobile-Spiel: **Helden-Idle mit echter Progres
 
 ## Offene Fragen
 
-- Setting final (Schildkröte?) und Name
+- Konzept per Merge finden (Hauptaufgabe), danach Setting und Name
 - Arbeitsmodus für den Prototyp: Liefer- oder Lernmodus
 - Budget für Nutzergewinnung (Werbung) oder organisch (TikTok-Clips)
