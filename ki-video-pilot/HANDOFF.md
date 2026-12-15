@@ -1,5 +1,7 @@
 # Übergabe: Pilotvideo „Überhypt oder unterschätzt?“ (Stand 13.12.2026)
 
+**Abgelegt (15.12.2026):** Felix hat dieses Vorhaben an den Nagel gehängt. Nicht weiterentwickeln und nicht als aktives Vorhaben vorschlagen; nur auf ausdrücklichen Wunsch von Felix wieder aufnehmen. Inhalt bleibt als Archiv erhalten.
+
 Gemeinsame Grundlage für alle Agenten, die an diesem Vorhaben weiterarbeiten.
 
 ## Start

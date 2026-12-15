@@ -1,5 +1,7 @@
 # Farm Idle
 
+**Abgelegt (15.12.2026):** Felix hat dieses Vorhaben an den Nagel gehängt. Nicht weiterentwickeln und nicht als aktives Vorhaben vorschlagen; nur auf ausdrücklichen Wunsch von Felix wieder aufnehmen. Inhalt bleibt als Archiv erhalten.
+
 Eigenes, spielbares Farm-Idle-Spiel im Browser (Genre der Iso-Farmspiele, eigener Look). Grafik: vorgerenderte Blender-Sprites; Spiel: Phaser 4 + TypeScript + Vite.
 
 ## Starten

@@ -1,5 +1,7 @@
 # Pilotvideo „Überhypt oder unterschätzt?“
 
+**Abgelegt (15.12.2026):** Felix hat dieses Vorhaben an den Nagel gehängt. Nicht weiterentwickeln und nicht als aktives Vorhaben vorschlagen; nur auf ausdrücklichen Wunsch von Felix wieder aufnehmen. Inhalt bleibt als Archiv erhalten.
+
 Experiment: Wie weit kommt Claude (Claude Code mit lokalen Werkzeugen) bei der Produktion eines deutschen Aufklärungsvideos von rund 10 Minuten, im Stil des YouTube-Kanals Moon? Schwerpunkt ist die **Schnitt- und Editing-Technik**: Recherche, Bilder, Animationen, Ton, Montage. Das Ergebnis ist ein **interner, nicht veröffentlichter Pilot**. Am Ende steht eine Schlussanalyse mit den größten Lücken und Wegen, sie zu schließen.
 
 Arbeitsmodus: Liefermodus bzw. Experiment (Felix hat Ziel und Rahmen vorgegeben, die Agenten haben eigenständig umgesetzt). Den detaillierten Verlauf und alle Entscheidungen enthält [`HANDOFF.md`](HANDOFF.md), die Belege zu jeder Zahl [`research/sources.md`](research/sources.md).
