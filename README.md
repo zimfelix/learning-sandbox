@@ -2,6 +2,8 @@
 
 Gemeinsames Repository für unabhängige Lernprojekte und Experimente. Kleine Vorhaben bleiben in eigenen Unterordnern statt in vielen einzelnen Repositories. Die Sandbox ist keine gemeinsame Anwendung: Code, Daten und fachlicher Kontext bleiben beim jeweiligen Vorhaben.
 
+Sobald Projekte grösser werden, bekommen sie ihr eigenes Repo.
+
 ## Orientierung
 
 ```text
